@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Rum uses video from your selected capture card for local preview and frame interpolation.";
+"NSMicrophoneUsageDescription" = "Rum uses audio from your selected capture card for local playback and video sync.";
+"NSScreenCaptureUsageDescription" = "Rum captures your selected application window for local preview and frame interpolation.";

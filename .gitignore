@@ -43,3 +43,7 @@ id_ed25519
 *.jks
 *.mobileprovision
 *.provisionprofile
+
+/dist/
+*.dlssmodel/
+*.safetensors

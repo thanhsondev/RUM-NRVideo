@@ -1,3 +1,0 @@
-"NSCameraUsageDescription" = "PlayGlide uses video from your selected capture card for local preview and frame interpolation.";
-"NSMicrophoneUsageDescription" = "PlayGlide uses audio from your selected capture card for local playback and video sync.";
-"NSScreenCaptureUsageDescription" = "PlayGlide captures your selected application window for local preview and frame interpolation.";

@@ -1,0 +1,56 @@
+MLX-DLSS 7870371e8bf6c03967213f1a5d40db6c5a3bee38 (Apache-2.0), imported 2026-11-11 from https://github.com/iamwavecut/MLX-DLSS
+Local changes: diff -ru upstream/MLX-DLSS runtime (excluding .build)
+
+dlss5-metal changed the files below (Apache License 2.0, section 4(b)); the
+changes are licensed under Apache-2.0 as well (see ../LICENSE).
+
+Modified (15):
+  Package.resolved
+  Package.swift
+  README.md
+  Sources/DLSSMLX/MLXNeuralRenderingDeviceTemporalBackend.swift
+  Sources/DLSSMLX/MLXVideoFrame.swift
+  Sources/DLSSMLX/NeuralRenderingTransformerOperations.swift
+  Sources/DLSSMedia/MediaOptions.swift
+  Sources/DLSSMedia/NativeMediaPreview.swift
+  Sources/DLSSMedia/NativeMediaProcessor.swift
+  Sources/mlxdlss/FirstFramePipeline.swift
+  Sources/mlxdlss/ProcessMediaCommand.swift
+  Sources/mlxdlss/RenderImageCommand.swift
+  Tests/DLSSMLXTests/PerfSpikeKernelTimingTests.swift
+  python/README.md
+  scripts/prepare-mlx-metallib.sh
+
+Added (23):
+  Sources/DLSSCore/NeuralRenderingInternalResolution.swift
+  Sources/DLSSMLX/NeuralRenderingInternalResolutionMetal.swift
+  Sources/DLSSMLX/NeuralRenderingNativeE4M3.swift
+  Sources/DLSSMLX/NeuralRenderingTensorBranchedFeedForward.swift
+  Sources/DLSSMLX/NeuralRenderingTensorGlobalAttention.swift
+  Sources/DLSSMLX/NeuralRenderingTensorLinear.swift
+  Sources/DLSSMLX/NeuralRenderingTensorSplitGroupFeedForward.swift
+  Sources/DLSSMLX/NeuralRenderingTensorSupport.swift
+  Sources/DLSSMLX/NeuralRenderingTensorWindowAttention.swift
+  Sources/DLSSMLX/NeuralRenderingTensorWindowBlock.swift
+  Sources/NROverlay/FaceFinder.swift
+  Sources/NROverlay/FastTransfer.swift
+  Sources/NROverlay/RateController.swift
+  Sources/NROverlay/SelfTest.swift
+  Sources/NROverlay/Upscaler.swift
+  Sources/NROverlay/main.swift
+  Tests/DLSSMLXTests/HardwareProbeTests.swift
+  Tests/DLSSMLXTests/InternalResolutionTests.swift
+  Tests/DLSSMLXTests/NativeE4M3Tests.swift
+  Tests/DLSSMLXTests/TensorMultiHeadTests.swift
+  Tests/DLSSMLXTests/TensorOpsPrototypeTests.swift
+  UPSTREAM.txt
+  patches/mlx-dlss5.patch
+
+Removed (7):
+  docs/assets/frame-generation-validate.mp4
+  docs/assets/frame-generation-validate.png
+  docs/assets/native-app.png
+  docs/assets/neural-rendering-control.png
+  docs/assets/web-image.png
+  docs/assets/web-jobs.png
+  docs/assets/web-video.png

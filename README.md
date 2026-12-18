@@ -1,283 +1,93 @@
-<div align="center">
+# Rum - MACOS
 
-<img src="src/PlayGlide/Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" height="128" alt="PlayGlide App Icon" />
+Ứng dụng SwiftUI trên máy Mac dùng chip Apple, từ macOS 26. Rum hiển thị hình từ capture card USB hoặc cửa sổ bạn chọn, hỗ trợ xử lý bằng VideoToolbox, Metal và MetalFX.
 
-# PlayGlide
+**[Tải Rum cho Mac](https://github.com/thanhsondev/RUM-NRVideo/releases/latest)** · Apple Silicon · macOS 26 trở lên
 
-**Turn your Apple silicon Mac into a low-latency, 2× frame-interpolated display for consoles and HDMI devices.**
+Chọn bản DMG và kéo **Rum - MACOS** vào **Applications**, hoặc giải nén bản ZIP. Ứng dụng được ký ad-hoc và chưa được Apple công chứng. Xem [kết quả đo độ trễ](docs/LATENCY.md) và [giấy phép GPL-3.0](LICENSE).
 
-[English](README.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
+![Giao diện Rum trên macOS](docs/assets/rum-studio.jpg)
 
-[![Release](https://img.shields.io/github/v/release/eliosxie/PlayGlide?style=flat-square&color=0ea5e9&label=Release)](https://github.com/eliosxie/PlayGlide/releases) [![Platform](https://img.shields.io/badge/macOS-26%2B%20Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white)](#requirements) [![Swift](https://img.shields.io/badge/Swift-6.0%20%7C%20Metal%203.1-f97316?style=flat-square&logo=swift&logoColor=white)](#build-from-source) [![License](https://img.shields.io/badge/License-GPL--3.0-22c55e?style=flat-square)](LICENSE)
+## Bắt đầu
 
-[Features](#features) · [Quick Start](#quick-start) · [Shortcuts](#keyboard-shortcuts) · [Architecture](#architecture) · [Build from Source](#build-from-source) · [FAQ](#faq)
+1. Mở `dist/Rum - MACOS.app` sau khi build. Khi chưa có card, chọn **Run demo** để thử nguồn chuyển động 30 fps trên tín hiệu 60 Hz.
+2. Để thử HDMI thật, dừng demo, chọn **Source → Capture Card**, nối HDMI từ máy chơi game vào card rồi cắm USB vào Mac. Kiểm tra **Device** và **Format**. Nên bắt đầu ở 1080p60 nếu card hỗ trợ.
+3. Chọn **Start capture**. macOS dùng quyền Camera cho tín hiệu hình của card. Trong **Audio**, chỉ bật âm thanh nếu cần và chọn đúng thiết bị HDMI. macOS dùng quyền Microphone cho cả âm thanh HDMI qua USB. Khi bật Capture Audio, kiểm tra **Audio → Devices & Sync Offset → Audio Input** để biết chính xác thiết bị đang được dùng. Rum không tự chuyển sang mic tích hợp khi mất card. Bản ký cục bộ có thể được macOS hỏi lại quyền sau khi cập nhật. Có thể dừng phiên trong lúc chờ hộp thoại quyền truy cập.
+4. Với nguồn cửa sổ, chọn **Source → Window** rồi chọn một cửa sổ trong bộ chọn của macOS. Rum không thu âm ở chế độ này.
+5. Trong **Motion**, thử 2× High rồi Fast. So sánh độ trễ và FPS với **Off**. Nếu cần tự quản lý HDR của màn hình, chọn **Display → Display HDR → Manual**.
 
-</div>
+## Độ trễ, hình và âm thanh
 
----
+- Nhấn **⌘0** hoặc chọn **Passthrough · Video Effects Off** để tắt nội suy, nâng độ phân giải, MLX-DLSS và so sánh. Âm thanh và âm lượng được giữ nguyên. **Motion → Off** chỉ tắt nội suy.
+- Ở chế độ phát trực tiếp HDMI SDR, Rum giữ tối đa một khung chờ và gửi ảnh mới nhất tới Metal ngay khi sẵn sàng. Âm thanh theo mốc hình đã hiển thị. Cài đặt Steady Playback đã lưu cho nội suy không thêm độ trễ vào đường phát trực tiếp. HDR vẫn dùng nhịp đồng bộ màn hình cho chuyển đổi màu. Số đo p50/p95 tính từ khi ứng dụng nhận khung đến khi Metal báo đã hiển thị, chưa gồm máy chơi game, phần cứng thu và thời gian đáp ứng của tấm nền.
+- Với game 30 fps, **⌘2** tạo khung giữa bằng luồng chuyển động 720p, còn **⌘1** ưu tiên chi tiết ở 1080p. Nội suy cần chờ khung gốc tiếp theo nên có thêm độ trễ. Tín hiệu HDMI 60 Hz có thể chỉ chứa 30 khung khác nhau mỗi giây.
+- **⌘1** và **⌘2** chọn **Motion → Presentation → Low Latency**. Ở 2× SDR không nâng độ phân giải, Rum gửi khung theo thời điểm sẵn sàng và giữ nhịp giữa khung nội suy và khung gốc. Trên tín hiệu 60 Hz có đủ 60 khung gốc mỗi giây, Rum tự chuyển sang phát trực tiếp cho tới khi cần nội suy lại. Khi đó **FG +** sẽ về 0.
+- Trên màn hình tích hợp từ 100 Hz, Low Latency bỏ lần chờ đồng bộ bổ sung của CAMetalLayer. Nếu thấy xé hình khi nội suy, chọn **Steady Playback** để tăng bộ đệm và bật lại đồng bộ. Màn hình ngoài vẫn dùng đồng bộ. Nếu macOS bỏ nhiều khung liên tiếp, Rum tự bật lại đồng bộ lớp hiển thị cho phiên hiện tại. Xem **Settings → Performance details → Sync recovery after dropped frames**. Cơ chế này giữ nguyên hàng đợi và không bật Steady Playback.
+- **Display → Performance overlay → FPS only** thu bảng số liệu thành một dòng ở góc trên bên trái trong Minimal và toàn màn hình. Bạn có thể bật các số liệu phụ trên các dòng riêng. **Native** là tốc độ nội dung gốc sau lọc khung lặp, **FG +** là số khung tạo thêm mỗi giây, Số sau mũi tên là tốc độ trình chiếu thực tế. Bảng trực tiếp lấy khoảng 4 giây gần nhất ở nguồn 30–60 fps, mục chẩn đoán giữ tối đa 600 mẫu độ trễ. GPU và CPU là mức sử dụng toàn máy. RAM ước tính từ các trang đang hoạt động, bị khóa trong bộ nhớ và đã nén. Các đồng hồ cập nhật mỗi giây khi hiển thị. Dấu gạch ngang cho biết chưa có số đo.
+- Trong **Audio**, chọn đầu vào HDMI tương ứng với card. Khi đang phát, dùng thanh cạnh biểu tượng loa trong Minimal hoặc toàn màn hình để chỉnh 0–100% mà không thay đổi âm lượng hệ thống. Di chuột để hiện lại các nút khi toàn màn hình.
 
-**PlayGlide** is a native macOS app built with Swift 6, VideoToolbox, MetalFX, and Metal that turns your Mac into a responsive display for your **PlayStation, Xbox, Nintendo Switch**, or any other unencrypted HDMI source through a USB HDMI capture card.
+## Thanh công cụ nổi
 
-Play in a window, expanded viewport, or unobstructed fullscreen with **2× real-time frame interpolation (30 → 60 fps)**, **HDR10 (BT.2020 PQ)** preview, **MetalFX Spatial** upscaling, and **presentation-synced HDMI audio**.
+| Điều khiển | Chức năng |
+| --- | --- |
+| Tay cầm đặc | Về bảng nguồn, giữ phiên đang chạy |
+| TV | Chế độ Minimal, nhấn Esc để trở về |
+| Thanh trượt | Chế độ Pro với bảng Motion |
+| Mũi tên lên | Lưu ảnh chụp số liệu hiện thời dưới dạng CSV, chỉ khi đã có hình |
+| Bánh răng | Chọn Graphite, Dusk hoặc Paper, ngôn ngữ, cách ghim thanh và chẩn đoán |
+| Tay cầm nét viền | Xem danh sách tay cầm macOS nhận diện |
+| Đèn trạng thái | Xám khi nghỉ, cam khi chờ, xanh khi có hình |
+| Ba nút cuối | Thu nhỏ, bật hoặc tắt toàn màn hình, đóng cửa sổ |
 
-<p align="center">
-  <img src="docs/assets/preview.png" alt="PlayGlide 4K HDR10 2× Real-Time Interpolation Workspace" width="100%" />
-  <br />
-  <sub><em>4K HDR10 capture via Elgato 4K X on Apple silicon — real-time 30 → 60 fps interpolation, live telemetry strip, and presentation-synced HDMI audio.</em></sub>
-</p>
+Thanh mặc định ghim trong Pro. Khi bỏ ghim hoặc chuyển sang Minimal, đưa con trỏ tới mép trên để hiện thanh. Thanh tự thu sau 450 ms khi con trỏ rời đi. Các hiệu ứng tôn trọng cài đặt Reduce Motion.
 
----
+| Phím | Chức năng |
+| --- | --- |
+| ⌘↩ | Bắt đầu hoặc dừng |
+| ⌘0, ⌘1, ⌘2 | Phát trực tiếp và tắt hiệu ứng hình, 2× High, 2× Fast |
+| ⌥⌘D | Ghim hoặc bỏ ghim thanh nổi trong Pro |
+| ⌥⌘I | Ẩn hoặc hiện bảng bên phải |
+| ⌃⌘F | Bật hoặc tắt toàn màn hình trong Pro và Minimal |
+| ⇧⌘M | Mở rộng hoặc thu gọn vùng xem |
+| ⌥⌘C | So sánh ảnh gốc với ảnh đã xử lý |
+| ⌥⌘S | Bật hoặc tắt bảng số liệu trong Minimal và toàn màn hình |
+| ⌥⌘M | Tắt hoặc mở tiếng của capture card |
+| ⌥⌘↑, ⌥⌘↓ | Tăng hoặc giảm âm lượng của card 5 điểm phần trăm |
 
-## Features
+## MLX-DLSS thử nghiệm
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Real-Time 2× Frame Interpolation</h3>
-      <p>Turns 30 fps console gameplay into a smooth 60 fps preview. Even when a capture card delivers 30 fps games inside a 60 Hz or 59.94 Hz signal, PlayGlide detects repeated frames, compensates for USB burst slips, and passes native 60 fps menus or gameplay straight through automatically.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Hybrid 1080p / 1440p / 4K Pipeline</h3>
-      <p>Keeps original frames at full native resolution across 1080p, 1440p, and 4K while pairing VideoToolbox low-latency interpolation with concurrent media-engine motion estimation and forward-backward occlusion checks. Static HUDs and crisp UI text stay native and flicker-free, with anti-ringing, HUD dehalo protection, and confidence-modulated CAS sharpening.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>HDR10 (BT.2020 PQ) &amp; MetalFX Spatial</h3>
-      <p>Supports SDR (Rec.709), HDR10 (BT.2020 PQ), and automatic SDR/HDR signal detection with two tone styles (<strong>Enhanced Contrast</strong> and <strong>Reference BT.2100 PQ</strong>), built-in 8-bit UVC debanding, automatic display HDR switching, and 10-bit <strong>MetalFX Spatial</strong> upscaling up to 4K.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Presentation-Synced HDMI Audio</h3>
-      <p>Automatically pairs your capture card's companion USB HDMI audio (never hijacking your built-in microphone), routes to any CoreAudio output device, and anchors playback to actual frame presentation times with smooth clock slewing and live <code>-40 ms</code> to <code>+150 ms</code> offset control.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Low-Latency Direct Metal Display</h3>
-      <p>Renders directly to <code>CAMetalLayer</code> via <code>CAMetalDisplayLink</code> using precompiled Metal shaders, adaptive low-latency pacing that stays smooth under sustained load, and automatic cold-start black-screen recovery for USB capture cards. Fullscreen mode hides UI chrome and cursor after inactivity to preserve Direct-to-Display scanout.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Live Switching &amp; Split Comparison</h3>
-      <p>Toggle <strong>Compare with Original</strong> for an instant side-by-side split view, switch interpolation quality (<strong>1080p High Detail</strong> / <strong>720p Low Latency</strong> / <strong>Off</strong>) or upscaling live without dropping capture or audio, and monitor real-time FPS and p50/p95 in-app latency.</p>
-    </td>
-  </tr>
-</table>
+**Display → MLX-DLSS · NR** dùng [runtime MLX-DLSS của Laurent](https://github.com/Laurent00TT/dlss5-metal/tree/8297bf8674f5d3f4ccd69849774614bdddacd1e0/runtime) và MLX Swift 0.33.0 trên Apple Silicon. Với HDMI SDR hoặc demo, chọn **Detail** hoặc **Cinema** rồi nhấn **⌥⌘C** để so sánh. Có thể kéo cường độ 0–150%. **Light** chỉ điều chỉnh ánh sáng và màu. Hiệu ứng mặc định tắt mỗi lần mở ứng dụng. Lần đầu khởi động có thể mất vài giây.
 
----
+Rum phân tích ảnh 640 × 360 và ghép phần thay đổi lên hình gốc ở bước hiển thị. Chuyển động được ước lượng từ video, nên kết quả sẽ khác DLSS 5 tích hợp trong game. [Tài liệu đối chiếu với Veyra](docs/VEYRA-DLSS.md) giải thích chi tiết và có kết quả đo.
 
-## Requirements
+**Motion → Engine → Bridgeplay** cho phép chọn Performance, Balanced, Quality hoặc MetalFX 2×. Chọn 2× hoặc 3× trên nguồn SDR để hiện tùy chọn này. Hai công tắc giúp giữ HUD tĩnh và tránh tạo khung khi phát hiện chuyển động không đáng tin cậy. Dùng ⌘1 hoặc ⌘2 để quay lại bộ xử lý Rum. Tích hợp này chỉ xử lý video trong ứng dụng.
 
-| Requirement | Details |
-| :--- | :--- |
-| **Mac** | Apple silicon Mac (`arm64`) — developed and tested on M3 Max |
-| **OS** | macOS 26 or later |
-| **Capture Card** | Any USB HDMI capture card (UVC) recognized by macOS |
-| **HDMI Signal** | Unencrypted HDMI output (HDCP disabled on the console/source) |
-| **HDR10 (Optional)** | HDR source signal, capture card with HDR passthrough (hardware tone mapping off), and an HDR-capable display |
-
----
-
-## Quick Start
-
-### 1. Download and Install
-
-1. Download the latest `PlayGlide-v*-macOS-arm64.dmg` (or `.zip`) from [**GitHub Releases**](https://github.com/eliosxie/PlayGlide/releases).
-2. *(Optional)* Verify the download integrity using the accompanying `SHA256SUMS.txt`:
-   ```bash
-   shasum -a 256 -c SHA256SUMS.txt
-   ```
-3. Open the DMG and drag **PlayGlide.app** into **Applications**.
-
-> [!NOTE]
-> Release builds are currently ad-hoc signed with Hardened Runtime and are not yet notarized by Apple, so macOS Gatekeeper may block the first launch. Follow [Apple's guide to opening an app from an unidentified developer](https://support.apple.com/en-us/102445) to allow it once in **System Settings → Privacy & Security**.
-
-### 2. Connect Your Hardware
-
-1. Disable **HDCP** on your console if applicable (for example, on PlayStation: *Settings → System → HDMI → Enable HDCP → Off*).
-2. Connect the console's **HDMI Out** to the capture card's **HDMI In**.
-3. Plug the capture card into your Mac over **USB** (use a USB 3.2 Gen 2 / 10 Gbps port and cable for uncompressed 4K60 capture, or USB 3.0 / 5 Gbps+ for 1080p60).
-
-### 3. Configure Elgato Capture Cards (Recommended)
-
-If you use an **Elgato** capture card (such as **Elgato 4K X**), install **Elgato Capture Device Utility** *(Elgato Studio on macOS does not expose the manual `HDR Tonemapping` toggle)* — [**Direct Download (.app.zip)**](https://edge.elgato.com/egc/macos/ecdu/1.3.1/ElgatoCaptureDeviceUtility-1.3.1.684.app.zip) (unzip and drag into **Applications**), or install via Homebrew:
-
-```bash
-brew install --cask elgato-capture-device-utility
-```
-
-Open **Elgato Capture Device Utility**, select your device, and configure these two key switches:
-
-- **HDR Tonemapping → Off**: Keeps the console's raw **HDR10 (BT.2020 PQ)** signal intact instead of letting the card irreversibly compress it into SDR (Rec.709), preventing double color conversion and avoiding hardware tone-mapping jitter between duplicate 30 fps frames. (PlayGlide handles PQ → sRGB tone mapping automatically in windowed mode or on SDR displays.)
-- **USB 10 Gbps → On**: Enables USB 3.2 Gen 2 (10 Gbps) mode on macOS, required to expose uncompressed `4K @ 59.94 fps` (`420v`) capture formats.
-- Leave **Audio Input** set to **HDMI Audio** and **HDMI Color Range** set to **Bypass (same as input)**, then **quit** Elgato Capture Device Utility before launching capture in PlayGlide.
-
-<p align="center">
-  <img src="docs/assets/elgato-capture-device-utility.png" alt="Elgato Capture Device Utility recommended settings: HDR Tonemapping Off, USB 10 Gbps On" width="620" />
-  <br />
-  <sub><em>Recommended Elgato 4K X settings in Elgato Capture Device Utility — <strong>HDR Tonemapping Off</strong> and <strong>USB 10 Gbps On</strong>.</em></sub>
-</p>
-
-### 4. Start Playing
-
-1. Launch **PlayGlide**, pick your capture card and desired **Format** (for PlayStation/Xbox on Elgato 4K X, prefer uncompressed **`59.94 fps` · `420v`** over `60.00 fps` to avoid frame-rate beat jitter; or switch to **Window** to interpolate any macOS window), and click **Start Session** (`⌘ Return`).
-2. If your console outputs **HDR10** through a UVC capture card (such as Elgato 4K X), select **HDR10** manually in **Color Mode** — macOS UVC `420v` streams report Rec.709 metadata, so **Auto** cannot detect HDR10 automatically.
-3. Grant **Camera** permission when prompted so macOS allows video capture from the UVC device.
-4. For game audio, enable the **Audio** switch in the inspector and grant **Microphone** permission so PlayGlide can read the capture card's companion HDMI audio stream.
-
-> [!TIP]
-> You can switch the UI language between **English** and **简体中文** at any time from the toolbar globe menu or menu bar (**Language / 语言**) without restarting capture.
-
----
-
-## Picture, Motion & Sound Controls
-
-| Area | Options |
-| :--- | :--- |
-| **Signal Source** | **Capture Card** (USB HDMI UVC, including 120 Hz uncompressed modes and automatic cold-start recovery) or **Window** (native `ScreenCaptureKit` window picker with low-latency fused preview, live window switching, and seamless dynamic resizing) |
-| **Content Cadence** | **Detect Repeated Frames** (auto-deduplicates 30-over-60 / 29.97-over-59.94 and passes native 60/120 fps through) or **Keep All Input Frames** |
-| **Interpolation** | **Off (Passthrough)**, **2× (30 → 60 / 60 → 120)** with **High Detail (1080p Engine)** and **Low Latency (720p Engine)** tiers, **3× (40 → 120)** on 120 Hz inputs, and optional **Fast-Pan Guard** for extreme camera swings |
-| **Presentation & Power** | **Low Latency** / **Steady Playback** scheduling and **Low Latency (Performance Hold)** / **Power Saving** response preference |
-| **Color & HDR10** | **Auto (SDR / HDR10)** (default), **SDR · Rec.709**, or **HDR10 · BT.2020 PQ**; **Enhanced Contrast** or **Reference (BT.2100 PQ)** tone style; display HDR automation (**Fullscreen**, **During Capture**, or **Manual**) |
-| **Upscaling** | **Off (Source Resolution)** or **MetalFX Spatial** (`2×`, `2560 × 1440`, or `3840 × 2160` up to 4K) |
-| **Capture Audio** | Companion HDMI input auto-match, glitch-free live parameter switching, event-driven CoreAudio output routing & live default-device tracking, volume & mute, and live **Sync Offset** (`-40 ms` to `+150 ms`) |
-| **Live Status & Updates** | In-window live bottom strip (resolution, input → output FPS, p50 latency, HDR10/EDR status, audio sync offset), optional fullscreen HUD (`⌥ ⌘ S`), and automatic GitHub Release update checks |
-
----
-
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-| :--- | :--- |
-| `⌘ Return` | Start / Stop session |
-| `⌃ ⌘ F` | Enter / Exit fullscreen |
-| `⇧ ⌘ M` or Double-click | Expand preview inside window / Restore workspace (`Esc` to restore; double-click in fullscreen exits fullscreen) |
-| `⌥ ⌘ I` | Show / Hide inspector sidebar |
-| `⌥ ⌘ C` | Toggle side-by-side **Original / Processed** split comparison |
-| `⌥ ⌘ M` | Mute / Unmute capture audio |
-| `⌘ 0` | Switch live to **Passthrough · Interpolation Off** |
-| `⌘ 1` | Switch live to **2× High Detail (1080p Engine)** |
-| `⌘ 2` | Switch live to **2× Low Latency (720p Engine)** |
-| `⌥ ⌘ S` | Show / Hide minimal fullscreen FPS & latency HUD |
-
----
-
-## Architecture
-
-PlayGlide is built around a strict-concurrency **Swift 6** actor pipeline (`PlayGlide.pipeline.session` and `PlayGlide.frame.processor` running at `.userInteractive` QoS) paired with custom **Metal 3.1** compute and render shaders.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg" />
-    <img alt="PlayGlide Architecture Pipeline" src="docs/assets/architecture-light.svg" width="100%" />
-  </picture>
-</p>
-
-### Project Layout
+Bản dựng bằng `scripts/build-release.sh` kèm chương trình phụ RumNR và giấy phép thư viện. Chạy trực tiếp scheme Xcode chỉ có các tính năng xử lý tích hợp. Mô hình dùng thử trên máy phát triển lấy từ [DLSSMac v0.1.6](https://github.com/Mappsnet7/DLSSMac/releases/tag/v0.1.6). Quyền đối với trọng số tách biệt với giấy phép mã nguồn. Chỉ dùng mô hình bạn có quyền sử dụng. Git và gói ZIP không kèm trọng số, ứng dụng cũng không tự tải. Rum tìm `manifest.json` và `weights.safetensors` tại thư mục sau.
 
 ```text
-PlayGlide/
-├── project.yml                         # XcodeGen specification (Swift 6, macOS 26+, arm64)
-├── PlayGlide.xcodeproj/                # Ready-to-open Xcode project
-├── config/
-│   ├── Info.plist                      # App bundle metadata & camera/mic usage descriptions
-│   └── PlayGlide.entitlements          # App Sandbox, camera, audio-input & update-check entitlements
-├── scripts/
-│   └── build-preview.sh                # Standalone Swift + Metal CLI preview builder
-└── src/PlayGlide/
-    ├── App/                            # Launcher (single-instance lock), menu commands, WorkspaceModel
-    ├── Capture/                        # AVFoundation UVC + CoreAudio capture, dev test & window sources
-    ├── Domain/                         # SessionDraft, ContentCadence, PresentationLatency, update checker, l10n
-    ├── Features/Workspace/             # SwiftUI workspace, live bottom telemetry strip & SessionInspector
-    ├── Pipeline/                       # PipelineSession orchestration & PerformanceHold state keeper
-    ├── Presentation/                   # FrameMailbox, MetalPreviewSurface & CAMetalDisplayLink loop
-    ├── Processing/                     # VideoProcessingStage, HybridInterpolator, FlowInterpolator, SpatialUpscaler
-    └── Shaders/                        # HybridShaders.metal, PreviewShaders.metal, FlowShaders.metal
+~/Library/Containers/app.rum.macos/Data/Library/Application Support/Rum/NeuralRendering.dlssmodel/
 ```
 
----
+## Phát triển
 
-## Build from Source
+Mở `Rum - MACOS.xcodeproj`, chọn scheme **Rum**. Đã kiểm tra trên Xcode 27.3. Để tạo bản cục bộ và ZIP có SHA-256, chạy từ thư mục dự án.
 
-### Prerequisites
-
-- **Apple silicon Mac** running **macOS 26** or later
-- **Xcode 26** or later with the **macOS 26 SDK** (or Xcode 27 / macOS 27 SDK; optional Metal Toolchain to precompile `default.metallib`; bundled `.metal` shaders are used automatically as fallback)
-
-### Build with Xcode
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/eliosxie/PlayGlide.git
-   cd PlayGlide
-   ```
-2. Open [PlayGlide.xcodeproj](PlayGlide.xcodeproj) in Xcode.
-3. Select the **PlayGlide** scheme and press **`⌘ R`**.
-
-> [!NOTE]
-> `PlayGlide.xcodeproj` is generated from [project.yml](project.yml) (XcodeGen ≥ 2.46.0). If you add or reorganize source files, run `xcodegen generate` to refresh the Xcode project.
-
-### Build from the Command Line
-
-You can also compile a local `.app` bundle directly with the Swift toolchain (no Xcode IDE required):
-
-```bash
-# Standard local preview build -> .build/preview/PlayGlide.app
-./scripts/build-preview.sh
-
-# Development build with diagnostic tools -> .build/development/PlayGlide.app
-./scripts/build-preview.sh --development
+```sh
+./scripts/build-release.sh
 ```
 
-Passing `--development` defines `PLAYGLIDE_DEVELOPMENT`. Launch with `PLAYGLIDE_DEV_UI=1` to surface developer-only controls in the UI:
-- **Built-In Synthetic Test Patterns** (30-over-60, 29.97-over-59.94, hitches, dynamic 30↔60 cadence, scene cuts — testable without a capture card)
-- **4× Interpolation (30 → 120)** and explicit backend selectors (**VideoToolbox Low Latency**, **VideoToolbox Native FRC**, **Vision Optical Flow**)
-- **Developer Diagnostics** sheet (full stage-by-stage timing, discard attribution, and frame pacing breakdown)
+Để chạy kiểm thử, kiểm tra định dạng mã và phát nguồn giả lập trong cửa sổ QA riêng, chạy lệnh sau. Giữ cửa sổ QA ở phía trước trong khoảng 45 giây. macOS có thể giảm số lần trình chiếu khi ứng dụng bị che.
 
----
+```sh
+./scripts/test-studio.sh
+```
 
-## FAQ
+Kết quả hiện trong Terminal và phần thử giao diện được ghi tại `.build/qa/smoke.log`. Chỉ số p50 và p95 tính từ lúc Rum nhận khung hình đến lúc trình chiếu. Độ trễ từ tay cầm, bộ đệm trong card và phản hồi của tấm nền nằm ngoài phép đo. CSV chỉ gồm số liệu của thời điểm xuất, không lưu video hoặc âm thanh.
 
-<details>
-<summary><strong>macOS says PlayGlide cannot be opened or is from an unidentified developer</strong></summary>
+## Nguồn gốc
 
-Release builds currently use an ad-hoc signature and are not notarized by Apple. Open **System Settings → Privacy & Security**, scroll down to the Security section, and click **Open Anyway**, or follow [Apple's instructions](https://support.apple.com/en-us/102445).
+Rum phát triển từ [PlayGlide](https://github.com/eliosxie/PlayGlide/tree/949b8d0ca77a34d4aff30e3de0fc82f709c37955) của eliosxie theo [GPL-3.0](LICENSE). Giao diện Pro và hành vi của thanh công cụ tham khảo [Veyra](https://github.com/Likely7/Veyra-NRVideo/blob/a9d5e0bac7531af2fb0958c6f930e61a5824d831/qml/Veyra/TopDock.qml). Các tài liệu PlayGlide trong docs lưu lại lịch sử upstream. Xem thêm [14 kho tham khảo về giao diện và chuyển động](docs/MOTION-REFERENCES.md).
 
-</details>
+Biểu tượng ứng dụng là chữ R. Logo đội ngũ ở dòng “Developed by PSVIETHOA Team” lấy từ [hồ sơ PSVIETHOA](https://github.com/psviethoa).
 
-<details>
-<summary><strong>I get a black screen or "waiting for input" when connecting my console</strong></summary>
-
-1. Verify that **HDCP** is turned off in your console's HDMI settings — PlayGlide can only capture unencrypted HDMI signals.
-2. Confirm the capture card is connected to a sufficiently fast USB port (USB 3.0 / 5 Gbps+ recommended) and try clicking **Refresh Devices and Formats**.
-3. If your console just switched resolution or SDR/HDR mode, allow a moment for HDMI handshake re-negotiation.
-
-</details>
-
-<details>
-<summary><strong>HDR10 looks washed out or clips highlights</strong></summary>
-
-1. Disable any **hardware HDR-to-SDR tone mapping** in your capture card's own utility (for Elgato cards, turn **HDR Tonemapping → Off** in **Elgato Capture Device Utility**) so raw BT.2020 PQ reaches macOS.
-2. Select **HDR10** in PlayGlide's **Color Mode** (UVC `420v` cards like Elgato 4K X report Rec.709 metadata on macOS, so **Auto** will not trigger HDR10 automatically), and make sure your Mac display has HDR enabled (or leave **Display HDR** set to *Enable in Fullscreen*).
-3. Switch between **Enhanced** and **Reference** under **HDR Tone** to match your preference.
-
-</details>
-
-<details>
-<summary><strong>How do I fix slight audio lag or early sound?</strong></summary>
-
-Enable the **Audio** switch in the inspector, expand **Devices & Sync Offset** to confirm **Audio Output**, and adjust the **Sync Offset** slider (`-40 ms` to `+150 ms`). Positive values delay audio (useful for higher-latency external displays/TVs); negative values advance audio. Changes apply immediately without restarting capture.
-
-</details>
-
----
-
-## Contributing
-
-Bug reports, capture-card compatibility notes, and pull requests are welcome!
-- Open an [Issue](https://github.com/eliosxie/PlayGlide/issues) with your Mac model, macOS version, capture card model, and input format when reporting bugs.
-- Before opening a PR, please ensure the app builds cleanly with Swift 6 strict concurrency enabled (`.github/workflows/macos.yml` runs on pull requests) and matches `.swift-format` / `.editorconfig`.
-
-## License
-
-PlayGlide is free software licensed under the **[GNU General Public License v3.0](LICENSE)**.
+Bản dựng cục bộ ký ad-hoc, chưa qua Apple notarization. Rum dùng định danh riêng `app.rum.macos`, App Sandbox và Hardened Runtime. Chỉ cho phép đọc ghi tệp người dùng trực tiếp chọn qua hộp thoại hệ thống. Bản ứng dụng này không yêu cầu quyền kết nối mạng đi ra và không tự cập nhật từ PlayGlide.

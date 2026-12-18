@@ -1,18 +1,21 @@
 // swift-tools-version: 6.0
 // Public, hardware-independent core unit tests for CI (`swift test`).
-// The shipping app is still built from `PlayGlide.xcodeproj` (generated from `project.yml`).
+// The shipping app is still built from `Rum - MACOS.xcodeproj` (generated from `project.yml`).
 import PackageDescription
 
 let package = Package(
-    name: "PlayGlide",
+    name: "Rum",
     defaultLocalization: "en",
     platforms: [.macOS("26.0")],
     targets: [
+        .target(
+            name: "RumBridge", path: "src/RumBridge", cSettings: [.unsafeFlags(["-fno-objc-arc"])],
+            linkerSettings: [.linkedFramework("MetalFX")]),
         .executableTarget(
-            name: "PlayGlide",
-            path: "src/PlayGlide",
+            name: "Rum",
+            dependencies: ["RumBridge"], path: "src/Rum",
             resources: [.process("Resources"), .copy("Shaders")]
         ),
-        .testTarget(name: "PlayGlideCoreTests", dependencies: ["PlayGlide"], path: "Tests/PlayGlideCoreTests"),
+        .testTarget(name: "RumCoreTests", dependencies: ["Rum"], path: "Tests/RumCoreTests"),
     ]
 )

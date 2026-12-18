@@ -1,4 +1,4 @@
-"""Offline 4K NV12 comparison with existing PlayGlide diagnostic captures.
+"""Offline 4K NV12 comparison with existing Rum diagnostic captures.
 
 Requires NumPy, OpenCV, macOS 27 with Metal and VideoToolbox, and Xcode.
 Run python3 scripts/icon-replay/replay.py parity --base /path/to/old.metal
@@ -17,7 +17,7 @@ from motion import frames, components, load, verified
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SOURCE = ROOT / "src/PlayGlide/Shaders/HybridShaders.metal"
+SOURCE = ROOT / "src/Rum/Shaders/HybridShaders.metal"
 SIZE = np.array([3840, 2160])
 
 

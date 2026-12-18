@@ -1,0 +1,14 @@
+Bridgeplay
+Copyright (C) 2026 NotProtonNot and the NotProton contributors
+Copyright (C) 2026 Leon Seemann (NotProton-WineHQ)
+Copyright (C) 2026 Raymond Chin and the Bridgeplay contributors
+https://github.com/raymondchins/Bridgeplay
+Standalone frame generation code from overlay-shim/framegen.m, commit
+7839e2c13b4280bc0aee0cb52864fdf7ae82862f, under GNU GPL version 3.
+Adapted 2026-12-18 for Core Video, MetalFX and Rum's presentation clock.
+Only the standalone compute engine is used.
+
+The guided reconstruction in PreviewShaders.metal was inspired by
+Veyra's NrResidualComposite.hlsl at a9d5e0bac7531af2fb0958c6f930e61a5824d831.
+Copyright (c) 2026 Likely7 and Veyra contributors, GPL-3.0-only
+https://github.com/Likely7/Veyra-NRVideo
