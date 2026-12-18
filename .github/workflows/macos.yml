@@ -20,7 +20,9 @@ concurrency:
 jobs:
   build:
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 45
+    env:
+      MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -35,8 +37,32 @@ jobs:
             xcodebuild -downloadComponent MetalToolchain
           fi
           ./scripts/build-neural.sh
+      - name: Import Developer ID certificate
+        if: github.event_name != 'pull_request' && env.MACOS_CERTIFICATE_P12 != ''
+        shell: bash
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password="$(uuidgen)"
+          echo "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -k "$keychain_password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/cert.p12"
+          identity="$(security find-identity -v -p codesigning "$keychain" | grep -m1 -o '"Developer ID Application: .*"' | tr -d '"')"
+          test -n "$identity"
+          echo "RUM_SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
       - name: Build and package Rum
         shell: bash
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
         run: |
           build_settings=(CODE_SIGNING_ALLOWED=NO SWIFT_ACTIVE_COMPILATION_CONDITIONS=
             "CURRENT_PROJECT_VERSION=$GITHUB_RUN_NUMBER")
@@ -81,12 +107,32 @@ jobs:
             test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${semantic_version%%-*}"
           fi
 
+          notarize() {
+            xcrun notarytool submit "$1" --key "$RUNNER_TEMP/notary.p8" \
+              --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" --wait
+          }
+          if [[ -n "${RUM_SIGN_IDENTITY:-}" && -n "$NOTARY_KEY_P8" ]]; then
+            echo "$NOTARY_KEY_P8" > "$RUNNER_TEMP/notary.p8"
+            ditto -c -k --keepParent "$app" "$RUNNER_TEMP/notarize.zip"
+            notarize "$RUNNER_TEMP/notarize.zip"
+            xcrun stapler staple "$app"
+          fi
+
           image_root="$RUNNER_TEMP/dmg-root"
           mkdir -p "$image_root" dist
           ditto "$app" "$image_root/Rum - MACOS.app"
           ln -s /Applications "$image_root/Applications"
           hdiutil create -volname Rum -srcfolder "$image_root" -format UDZO "dist/$package.dmg"
           hdiutil verify "dist/$package.dmg"
+          if [[ -n "${RUM_SIGN_IDENTITY:-}" ]]; then
+            codesign --sign "$RUM_SIGN_IDENTITY" --timestamp "dist/$package.dmg"
+            if [[ -n "$NOTARY_KEY_P8" ]]; then
+              notarize "dist/$package.dmg"
+              xcrun stapler staple "dist/$package.dmg"
+              spctl -a -t open --context context:primary-signature -v "dist/$package.dmg"
+            fi
+            rm -f "$RUNNER_TEMP/notary.p8"
+          fi
           ditto -c -k --sequesterRsrc --keepParent "$app" "dist/$package.zip"
           if [[ "$GITHUB_REF_TYPE" == tag && -f "docs/releases/$GITHUB_REF_NAME.md" ]]; then
             cp "docs/releases/$GITHUB_REF_NAME.md" dist/RELEASE_NOTES.md

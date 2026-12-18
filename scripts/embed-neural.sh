@@ -16,5 +16,10 @@ done
 cp -f .build/neural/checkouts/swift-numerics/LICENSE.txt "$notices/swift-numerics-LICENSE"
 cp -f .build/neural/checkouts/mlx-swift/ACKNOWLEDGMENTS.md "$notices/mlx-swift-acknowledgments.md"
 cp -f .build/neural/checkouts/mlx-swift/Source/Cmlx/mlx/LICENSE "$notices/mlx-LICENSE"
-codesign --force --sign - --entitlements config/Rum.entitlements --options runtime "$app"
+# RUM_SIGN_IDENTITY: a "Developer ID Application" identity for a signed release; ad-hoc when unset.
+identity="${RUM_SIGN_IDENTITY:--}"
+sign=(codesign --force --sign "$identity" --options runtime)
+[[ "$identity" == - ]] || sign+=(--timestamp)
+"${sign[@]}" --entitlements config/RumNR.entitlements "$app/Contents/MacOS/RumNR"
+"${sign[@]}" --entitlements config/Rum.entitlements "$app"
 codesign --verify --deep --strict "$app"
