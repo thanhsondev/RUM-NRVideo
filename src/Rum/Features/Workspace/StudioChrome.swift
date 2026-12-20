@@ -46,8 +46,15 @@ enum StudioTheme: String, CaseIterable {
     }
 }
 
+private struct StudioThemeEnvironmentKey: EnvironmentKey {
+    static let defaultValue = StudioTheme.graphite
+}
+
 extension EnvironmentValues {
-    @Entry var studioTheme: StudioTheme = .graphite
+    var studioTheme: StudioTheme {
+        get { self[StudioThemeEnvironmentKey.self] }
+        set { self[StudioThemeEnvironmentKey.self] = newValue }
+    }
 }
 
 extension Color {
