@@ -41,6 +41,7 @@ struct RumApp: App {
     @AppStorage("app.rum.macos.dockPinned") private var dockPinned = true
     @AppStorage(AppLanguage.preferenceKey) private var language = AppLanguage.system
     @AppStorage("app.rum.macos.theme") private var theme: StudioTheme = .graphite
+    @State private var updateController = AppUpdateController()
 
     var body: some Scene {
         let interfaceLanguage = language.resolved
@@ -53,8 +54,16 @@ struct RumApp: App {
             .environment(\.studioTheme, theme)
             .preferredColorScheme(theme == .paper ? .light : .dark)
             .frame(minWidth: 990, minHeight: 640)
+            .sheet(
+                isPresented: Binding(
+                    get: { updateController.presentsResult },
+                    set: { if !$0 { updateController.dismissResult() } })
+            ) {
+                UpdateResultView(controller: updateController, language: interfaceLanguage)
+            }
             .task {
                 SystemDisplayHDRController.shared.restoreOrphanedManagedDisplays()
+                updateController.checkAutomaticallyIfNeeded()
                 #if RUM_QA
                     if ProcessInfo.processInfo.arguments.contains("--smoke-test") {
                         await smokeTest()
@@ -73,6 +82,12 @@ struct RumApp: App {
         .windowToolbarStyle(.unified(showsTitle: false))
         .restorationBehavior(.disabled)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button(interfaceLanguage.text("检查更新…", "Check for Updates…")) {
+                    updateController.checkNow()
+                }
+                .disabled(updateController.state == .checking)
+            }
             CommandMenu("Language / 语言") {
                 Picker("Language / 语言", selection: $language) {
                     ForEach(AppLanguage.allCases, id: \.self) { option in
@@ -176,6 +191,96 @@ struct RumApp: App {
                     }
                 }
             }
+        }
+    }
+}
+
+private struct UpdateResultView: View {
+    let controller: AppUpdateController
+    let language: AppLanguage
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 10) {
+                Image(systemName: iconName)
+                    .font(.title2)
+                    .foregroundStyle(iconColor)
+                Text(language.text("Rum cập nhật", "Rum Updates"))
+                    .font(.title2.weight(.semibold))
+            }
+            content
+            HStack {
+                Spacer()
+                if case .available = controller.state {
+                    Button(language.text("Mở GitHub Release", "Open GitHub Release")) {
+                        controller.openRelease()
+                    }
+                    .keyboardShortcut(.defaultAction)
+                }
+                Button(language.text("Đóng", "Close")) {
+                    controller.dismissResult()
+                }
+                .keyboardShortcut(.cancelAction)
+            }
+        }
+        .padding(24)
+        .frame(width: 430)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch controller.state {
+        case .idle, .checking:
+            HStack(spacing: 10) {
+                ProgressView().controlSize(.small)
+                Text(language.text("Đang kiểm tra GitHub Releases…", "Checking GitHub Releases…"))
+            }
+        case .upToDate:
+            Text(
+                language.text(
+                    "Bạn đang dùng bản mới nhất (\(controller.currentVersion.displayLabel)).",
+                    "You are using the latest release (\(controller.currentVersion.displayLabel))."))
+        case .available(let update):
+            VStack(alignment: .leading, spacing: 8) {
+                Text(
+                    language.text(
+                        "Có bản mới \(update.version.description).",
+                        "Version \(update.version.description) is available.")
+                )
+                .font(.headline)
+                if let notes = update.notesSummary {
+                    Text(notes).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                Text(update.releaseURL.absoluteString)
+                    .font(.caption.monospaced())
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
+        case .failed(let message):
+            VStack(alignment: .leading, spacing: 8) {
+                Text(language.text("Không thể kiểm tra bản mới.", "Could not check for updates."))
+                    .font(.headline)
+                Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Button(language.text("Thử lại", "Try Again")) { controller.checkNow() }
+            }
+        }
+    }
+
+    private var iconName: String {
+        switch controller.state {
+        case .available: "arrow.down.circle.fill"
+        case .failed: "exclamationmark.triangle.fill"
+        case .upToDate: "checkmark.circle.fill"
+        case .idle, .checking: "arrow.triangle.2.circlepath"
+        }
+    }
+
+    private var iconColor: Color {
+        switch controller.state {
+        case .available: .green
+        case .failed: .orange
+        case .upToDate: .green
+        case .idle, .checking: .accentColor
         }
     }
 }

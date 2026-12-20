@@ -226,6 +226,7 @@ private struct PreviewPanel: View {
                 roundedCorners: !model.previewOnly,
                 hdr10Active: model.effectiveHDR10Active,
                 hdrDisplayStyle: model.draft.hdrDisplayStyle,
+                colorAdjustments: model.draft.colorAdjustments,
                 onPointerMove: { nearTopChrome, revealsChrome in
                     if revealsChrome {
                         model.revealFullscreenControls(pointerNearTopChrome: nearTopChrome)

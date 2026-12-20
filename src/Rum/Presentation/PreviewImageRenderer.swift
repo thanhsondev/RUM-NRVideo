@@ -71,6 +71,7 @@ final class PreviewImageRenderer {
         var original: SourceUniforms
         var split: SIMD4<Float>
         var post: SIMD4<Float>
+        var color: SIMD4<Float>
     }
     private struct HybridPreviewUniforms {
         var primary: SourceUniforms
@@ -78,6 +79,7 @@ final class PreviewImageRenderer {
         var offsets: SIMD4<Float>
         var weights: SIMD4<Float>
         var post: SIMD4<Float>
+        var color: SIMD4<Float>
     }
     private struct PreviewSpecialization: Hashable {
         let windowAA: Bool
@@ -208,6 +210,7 @@ final class PreviewImageRenderer {
     var globalRCASOverride: Float?
     var hdr10ReferencePQOverride: Bool?
     var spatialSymmetricSharpenOverride: Bool?
+    var colorAdjustments: ColorAdjustments = .neutral
     private var resolvedReferencePQ: Bool { hdr10ReferencePQOverride ?? Self.hdr10ReferencePQEnabled }
     /// The frame whose MetalFX output is still in the upscaler's output texture.
     private var spatialKey: Key?
@@ -398,7 +401,8 @@ final class PreviewImageRenderer {
         } else {
             texture = nil
             intermediate =
-                !isHDR10Input && !pqOutput && !linearEDROutput && destination.usage.contains(.shaderWrite)
+                !isHDR10Input && !pqOutput && !linearEDROutput && colorAdjustments.isNeutral
+                    && destination.usage.contains(.shaderWrite)
                     && destination.pixelFormat == ciFormat
                 ? nil : makeIntermediateTexture(size: size, format: ciFormat)
         }
@@ -821,7 +825,7 @@ final class PreviewImageRenderer {
         var uniforms = PreviewUniforms(
             primary: primaryUniforms, original: originalUniforms,
             split: SIMD4<Float>(compare ? 1 : 0, floor(Float(destination.width) * 0.5), ditherScale, 0),
-            post: SIMD4<Float>(rcasStrength, postFlags, 0, 0))
+            post: SIMD4<Float>(rcasStrength, postFlags, 0, 0), color: colorAdjustments.shaderVector)
         encoder.setRenderPipelineState(pipeline)
         encoder.setFragmentTexture(primary.primary, index: 0)
         encoder.setFragmentTexture(primary.chroma ?? primary.primary, index: 1)
@@ -1160,7 +1164,7 @@ final class PreviewImageRenderer {
             weights: SIMD4<Float>(
                 recipe.phase, recipe.restoresStaticPixels ? 1 : 0, effectiveSharpenStrength,
                 Float(qualityFlags)),
-            post: SIMD4<Float>(rcasStrength, postFlags, 0, 0))
+            post: SIMD4<Float>(rcasStrength, postFlags, 0, 0), color: colorAdjustments.shaderVector)
         encoder.setRenderPipelineState(pipeline)
         if recipe.isBGRA {
             encoder.setFragmentTexture(srcA.primary, index: 0)

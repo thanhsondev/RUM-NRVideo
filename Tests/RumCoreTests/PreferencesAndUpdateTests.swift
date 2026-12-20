@@ -94,6 +94,27 @@ struct PreferencesAndUpdateTests {
         #expect(!decoded.fastPanGuardEnabled)
     }
 
+    @Test func colorAdjustmentsClampAndPersistWithoutChangingNeutralDefaults() throws {
+        #expect(ColorAdjustments.neutral.isNeutral)
+        let clamped = ColorAdjustments(brightness: 2, contrast: -1, saturation: .infinity, hue: 1).clamped
+        #expect(clamped.brightness == 1)
+        #expect(clamped.contrast == 0)
+        #expect(clamped.saturation == 1)
+        #expect(clamped.hue == 0.5)
+
+        let defaults = UserDefaults(suiteName: "rum-color-tests")!
+        defaults.removePersistentDomain(forName: "rum-color-tests")
+        var draft = SessionDraft()
+        draft.colorAdjustments = ColorAdjustments(brightness: 0.12, contrast: 1.18, saturation: 0.82, hue: -0.2)
+        SessionPreferences.save(draft: draft, audioControls: .init(), to: defaults)
+        let restored = try #require(SessionPreferences.load(from: defaults))
+        #expect(restored.colorAdjustments == draft.colorAdjustments)
+        var applied = SessionDraft()
+        restored.apply(to: &applied)
+        #expect(applied.colorAdjustments == draft.colorAdjustments)
+        defaults.removePersistentDomain(forName: "rum-color-tests")
+    }
+
     @Test func windowCaptureSizingClampsToEvenMinimumDimensions() {
         let tiny = WindowCaptureSizing.target(
             preview: VideoSize(width: 20, height: 20), native: VideoSize(width: 10, height: 12),

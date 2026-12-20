@@ -479,6 +479,65 @@ struct SessionInspector: View {
             } else {
                 note(language.text("窗口和测试源使用 SDR。", "Window capture and the built-in demo use SDR."))
             }
+
+            Divider().opacity(0.55)
+            HStack {
+                Text(language.text("画面调整", "Picture adjustments"))
+                    .font(.callout.weight(.medium))
+                Spacer()
+                Button(language.text("重置", "Reset")) {
+                    model.draft.colorAdjustments = .neutral
+                }
+                .buttonStyle(.link)
+                .disabled(model.draft.colorAdjustments.isNeutral)
+            }
+            colorSlider(
+                title: language.text("亮度", "Brightness"),
+                value: colorBinding(\.brightness), range: -1...1,
+                display: percentLabel(model.draft.colorAdjustments.brightness))
+            colorSlider(
+                title: language.text("对比度", "Contrast"),
+                value: colorBinding(\.contrast), range: 0...2,
+                display: percentLabel(model.draft.colorAdjustments.contrast - 1))
+            colorSlider(
+                title: language.text("饱和度", "Saturation"),
+                value: colorBinding(\.saturation), range: 0...2,
+                display: percentLabel(model.draft.colorAdjustments.saturation - 1))
+            colorSlider(
+                title: language.text("色相", "Hue"),
+                value: colorBinding(\.hue), range: -0.5...0.5,
+                display: String(format: "%+.0f°", model.draft.colorAdjustments.hue * 360))
+        }
+    }
+
+    private func colorBinding(_ keyPath: WritableKeyPath<ColorAdjustments, Float>) -> Binding<Double> {
+        Binding(
+            get: {
+                let adjustments = model.draft.colorAdjustments.clamped
+                return Double(adjustments[keyPath: keyPath])
+            },
+            set: { next in
+                var adjustments = model.draft.colorAdjustments
+                adjustments[keyPath: keyPath] = Float(next)
+                model.draft.colorAdjustments = adjustments.clamped
+            })
+    }
+
+    private func percentLabel(_ value: Float) -> String {
+        String(format: "%+.0f%%", value * 100)
+    }
+
+    private func colorSlider(title: String, value: Binding<Double>, range: ClosedRange<Double>, display: String)
+        -> some View
+    {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text(title).font(.caption)
+                Spacer()
+                Text(display).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            }
+            Slider(value: value, in: range)
+                .controlSize(.small)
         }
     }
 

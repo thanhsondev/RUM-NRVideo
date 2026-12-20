@@ -2,9 +2,9 @@
 
 Ứng dụng SwiftUI trên máy Mac dùng chip Apple, từ macOS 26. Rum hiển thị hình từ capture card USB hoặc cửa sổ bạn chọn, hỗ trợ xử lý bằng VideoToolbox, Metal và MetalFX.
 
-**[Tải Rum cho Mac](https://github.com/thanhsondev/RUM-NRVideo/releases/latest)** · Apple Silicon · macOS 26 trở lên
+**[Tải Rum cho Mac](https://github.com/thanhsondev/RUM-NRVideo/releases/latest)** · Rum 1.1.0 · Apple Silicon · macOS 26 trở lên
 
-Chọn bản DMG và kéo **Rum - MACOS** vào **Applications**, hoặc giải nén bản ZIP. Ứng dụng được ký ad-hoc và chưa được Apple công chứng. Xem [kết quả đo độ trễ](docs/LATENCY.md) và [giấy phép GPL-3.0](LICENSE).
+Chọn bản DMG và kéo **Rum - MACOS** vào **Applications**, hoặc giải nén bản ZIP. Vào **Rum → Check for Updates…** để kiểm tra bản stable mới trên GitHub Releases. Xem [kết quả đo độ trễ](docs/LATENCY.md) và [giấy phép GPL-3.0](LICENSE).
 
 ![Giao diện Rum trên macOS](docs/assets/rum-studio.jpg)
 
@@ -25,6 +25,7 @@ Chọn bản DMG và kéo **Rum - MACOS** vào **Applications**, hoặc giải n
 - Trên màn hình tích hợp từ 100 Hz, Low Latency bỏ lần chờ đồng bộ bổ sung của CAMetalLayer. Nếu thấy xé hình khi nội suy, chọn **Steady Playback** để tăng bộ đệm và bật lại đồng bộ. Màn hình ngoài vẫn dùng đồng bộ. Nếu macOS bỏ nhiều khung liên tiếp, Rum tự bật lại đồng bộ lớp hiển thị cho phiên hiện tại. Xem **Settings → Performance details → Sync recovery after dropped frames**. Cơ chế này giữ nguyên hàng đợi và không bật Steady Playback.
 - **Display → Performance overlay → FPS only** thu bảng số liệu thành một dòng ở góc trên bên trái trong Minimal và toàn màn hình. Bạn có thể bật các số liệu phụ trên các dòng riêng. **Native** là tốc độ nội dung gốc sau lọc khung lặp, **FG +** là số khung tạo thêm mỗi giây, Số sau mũi tên là tốc độ trình chiếu thực tế. Bảng trực tiếp lấy khoảng 4 giây gần nhất ở nguồn 30–60 fps, mục chẩn đoán giữ tối đa 600 mẫu độ trễ. GPU và CPU là mức sử dụng toàn máy. RAM ước tính từ các trang đang hoạt động, bị khóa trong bộ nhớ và đã nén. Các đồng hồ cập nhật mỗi giây khi hiển thị. Dấu gạch ngang cho biết chưa có số đo.
 - Trong **Audio**, chọn đầu vào HDMI tương ứng với card. Khi đang phát, dùng thanh cạnh biểu tượng loa trong Minimal hoặc toàn màn hình để chỉnh 0–100% mà không thay đổi âm lượng hệ thống. Di chuột để hiện lại các nút khi toàn màn hình.
+- Trong **Display → Color**, có thể chỉnh **Brightness**, **Contrast**, **Saturation** và **Hue**. Các giá trị mặc định là trung tính. Thay đổi được áp dụng trực tiếp trong Metal mà không khởi động lại capture card, frame generation hoặc HDMI audio.
 
 ## Thanh công cụ nổi
 
@@ -90,4 +91,4 @@ Rum phát triển từ [PlayGlide](https://github.com/eliosxie/PlayGlide/tree/94
 
 Biểu tượng ứng dụng là chữ R. Logo đội ngũ ở dòng “Developed by PSVIETHOA Team” lấy từ [hồ sơ PSVIETHOA](https://github.com/psviethoa).
 
-Bản dựng cục bộ ký ad-hoc, chưa qua Apple notarization. Rum dùng định danh riêng `app.rum.macos`, App Sandbox và Hardened Runtime. Chỉ cho phép đọc ghi tệp người dùng trực tiếp chọn qua hộp thoại hệ thống. Bản ứng dụng này không yêu cầu quyền kết nối mạng đi ra và không tự cập nhật từ PlayGlide.
+Rum dùng định danh riêng `app.rum.macos`, App Sandbox và Hardened Runtime. Chỉ cho phép đọc ghi tệp người dùng trực tiếp chọn qua hộp thoại hệ thống. Bộ kiểm tra cập nhật chỉ gọi GitHub Releases của dự án, chạy tối đa một lần mỗi 24 giờ và không tự tải hay thay thế ứng dụng.

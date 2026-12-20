@@ -11,6 +11,7 @@ struct PreviewUniforms {
     SourceUniforms original;
     float4 split;
     float4 post;
+    float4 color;
 };
 struct HybridPreviewUniforms {
     SourceUniforms primary;
@@ -18,6 +19,7 @@ struct HybridPreviewUniforms {
     float4 offsets;
     float4 weights;
     float4 post;
+    float4 color;
 };
 constant bool previewHasMotion [[function_constant(0)]];
 constant bool previewHasForwardMotion [[function_constant(1)]];
@@ -165,6 +167,38 @@ static inline half3 finalizePreviewColor(half3 rgb, float colorMode) {
         return rec709ToSRGB(rgb);
     }
     return rgb;
+}
+static inline half3 applyPreviewColorAdjustments(half3 rgb, float4 adjustment) {
+    float brightness = clamp(adjustment.x, -1.0f, 1.0f);
+    float contrast = clamp(adjustment.y, 0.0f, 2.0f);
+    float saturation = clamp(adjustment.z, 0.0f, 2.0f);
+    float hue = clamp(adjustment.w, -0.5f, 0.5f) * 6.28318530718f;
+    if (abs(brightness) < 0.0001f && abs(contrast - 1.0f) < 0.0001f
+        && abs(saturation - 1.0f) < 0.0001f && abs(hue) < 0.0001f) {
+        return rgb;
+    }
+    float3 value = float3(rgb);
+    bool extended = max(value.r, max(value.g, value.b)) > 1.001f;
+    value = (value - 0.5f) * contrast + 0.5f + brightness;
+    float luma = dot(value, float3(0.2126f, 0.7152f, 0.0722f));
+    value = mix(float3(luma), value, saturation);
+    if (abs(hue) > 0.0001f) {
+        float s = sin(hue);
+        float c = cos(hue);
+        // YIQ hue rotation keeps luminance stable while avoiding an HSV round trip.
+        float3 yiq = float3(
+            dot(value, float3(0.299f, 0.587f, 0.114f)),
+            dot(value, float3(0.596f, -0.274f, -0.322f)),
+            dot(value, float3(0.211f, -0.523f, 0.312f)));
+        float i = yiq.y * c - yiq.z * s;
+        float q = yiq.y * s + yiq.z * c;
+        value = float3(
+            yiq.x + 0.956f * i + 0.621f * q,
+            yiq.x - 0.272f * i - 0.647f * q,
+            yiq.x - 1.106f * i + 1.703f * q);
+    }
+    value = max(value, 0.0f);
+    return half3(extended ? min(value, float3(100.0f)) : saturate(value));
 }
 static inline half3 decodeYCbCr(half y, half2 cbcr, uint hdrMode) {
     return decodeLowYCbCr(y, cbcr, hdrMode);
@@ -342,6 +376,7 @@ fragment half4 previewFragment(
         rgb = previewApplyRCAS(rgb, n, s, e, w, half(uniforms.post.x), bt2020);
     }
     rgb = finalizePreviewColor(rgb, sampleSpec ? float(previewSpecColorMode) : activeSrc.flags.y);
+    rgb = applyPreviewColorAdjustments(rgb, uniforms.color);
     if ((!previewUseSpec || previewSpecDitherEnabled) && uniforms.split.z > 0.0f) {
         rgb = saturate(rgb + half3(triangularDither(px) * half(uniforms.split.z)));
     }
@@ -556,6 +591,7 @@ fragment half4 previewHybridFragment(
             orig = previewApplyRCAS(orig, n, s, e, w, half(u.post.x), src.flags.x > 1.5f || src.flags.x < -0.5f);
         }
         orig = finalizePreviewColor(orig, previewUseSpec ? float(previewSpecColorMode) : src.flags.y);
+        orig = applyPreviewColorAdjustments(orig, u.color);
         if ((!previewUseSpec || previewSpecDitherEnabled) && u.split.z > 0.0f) {
             orig = saturate(orig + half3(triangularDither(px) * half(u.split.z)));
         }
@@ -672,6 +708,7 @@ fragment half4 previewHybridFragment(
             }
             half2 cbcrStatic = fma(rawStaticUV, half(255.0 / 224.0), half(-128.0 / 224.0));
             half3 rgb = finalizePreviewColor(decodeYCbCr(yStatic, cbcrStatic, hdrMode), colorMode);
+            rgb = applyPreviewColorAdjustments(rgb, u.color);
             if ((!previewUseSpec || previewSpecDitherEnabled) && u.split.z > 0.0f) {
                 rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
             }
@@ -1478,6 +1515,7 @@ fragment half4 previewHybridFragment(
     }
     half2 cbcr = fma(outChroma, half(255.0 / 224.0), half(-128.0 / 224.0));
     half3 rgb = finalizePreviewColor(decodeYCbCr(y, cbcr, hdrMode), colorMode);
+    rgb = applyPreviewColorAdjustments(rgb, u.color);
     if ((!previewUseSpec || previewSpecDitherEnabled) && u.split.z > 0.0f) {
         rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
     }
@@ -1533,6 +1571,7 @@ fragment half4 previewHybridBGRAFragment(
             orig = previewApplyRCAS(orig, n, s, e, w, rcasStrength, bt2020);
         }
         orig = finalizePreviewColor(orig, colorMode);
+        orig = applyPreviewColorAdjustments(orig, u.color);
         if (u.split.z > 0.0f) orig = saturate(orig + half3(triangularDither(px) * half(u.split.z)));
         return half4(orig, half(1.0));
     }
@@ -1591,6 +1630,7 @@ fragment half4 previewHybridBGRAFragment(
                 outStatic = previewApplyRCAS(outStatic, cN, cS, cE, cW, rcasStrength, bt2020);
             }
             half3 rgb = finalizePreviewColor(outStatic, colorMode);
+            rgb = applyPreviewColorAdjustments(rgb, u.color);
             if (u.split.z > 0.0f) rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
             return half4(rgb, half(1.0));
         }
@@ -1664,6 +1704,7 @@ fragment half4 previewHybridBGRAFragment(
         color = mix(color, staticRGB, staticW);
     }
     half3 rgb = finalizePreviewColor(color, colorMode);
+    rgb = applyPreviewColorAdjustments(rgb, u.color);
     if (u.split.z > 0.0f) rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
     return half4(rgb, half(1.0));
 }

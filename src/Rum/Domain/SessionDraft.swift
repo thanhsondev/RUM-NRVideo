@@ -14,6 +14,46 @@ enum BuildFeatures {
         developmentTools && ProcessInfo.processInfo.environment["RUM_DEV_UI"] == "1"
 }
 
+/// User-controlled post-processing adjustments applied in the final Metal preview pass.
+/// Neutral values are intentionally identity transforms so the low-latency path stays unchanged.
+struct ColorAdjustments: Sendable, Codable, Equatable, Hashable {
+    static let neutral = Self()
+
+    var brightness: Float = 0.0
+    var contrast: Float = 1.0
+    var saturation: Float = 1.0
+    /// Hue rotation in turns. `0.5` is 180 degrees.
+    var hue: Float = 0.0
+
+    init(brightness: Float = 0.0, contrast: Float = 1.0, saturation: Float = 1.0, hue: Float = 0.0) {
+        self.brightness = brightness
+        self.contrast = contrast
+        self.saturation = saturation
+        self.hue = hue
+    }
+
+    var clamped: Self {
+        Self(
+            brightness: brightness.isFinite ? min(1, max(-1, brightness)) : 0,
+            contrast: contrast.isFinite ? min(2, max(0, contrast)) : 1,
+            saturation: saturation.isFinite ? min(2, max(0, saturation)) : 1,
+            hue: hue.isFinite ? min(0.5, max(-0.5, hue)) : 0)
+    }
+
+    var isNeutral: Bool {
+        let value = clamped
+        return abs(value.brightness) < 0.0001
+            && abs(value.contrast - 1) < 0.0001
+            && abs(value.saturation - 1) < 0.0001
+            && abs(value.hue) < 0.0001
+    }
+
+    var shaderVector: SIMD4<Float> {
+        let value = clamped
+        return SIMD4(value.brightness, value.contrast, value.saturation, value.hue)
+    }
+}
+
 struct SessionDraft: Sendable, Equatable {
     var source: InputSource = .captureCard
     var deviceID = ""
@@ -21,6 +61,7 @@ struct SessionDraft: Sendable, Equatable {
     var colorMode: InputColorMode = .automatic
     var hdrDisplayStyle: HDRDisplayStyle = .defaultStyle
     var systemHDRPolicy: SystemHDRPolicy = .fullscreen
+    var colorAdjustments = ColorAdjustments.neutral
     var audioEnabled = false
     // Empty selects the chosen video device's own audio ports, never the default microphone.
     var audioDeviceID = ""
@@ -187,6 +228,7 @@ struct SessionPreferences: Sendable, Equatable, Codable {
     var colorMode: InputColorMode = .automatic
     var hdrDisplayStyle: HDRDisplayStyle = .defaultStyle
     var systemHDRPolicy: SystemHDRPolicy = .fullscreen
+    var colorAdjustments = ColorAdjustments.neutral
     var audioEnabled = false
     var audioDeviceID = ""
     var contentMode: ContentMode = .automatic
@@ -221,6 +263,7 @@ struct SessionPreferences: Sendable, Equatable, Codable {
         colorMode = draft.colorMode
         hdrDisplayStyle = draft.hdrDisplayStyle
         systemHDRPolicy = draft.systemHDRPolicy
+        colorAdjustments = draft.colorAdjustments.clamped
         audioEnabled = draft.audioEnabled
         audioDeviceID = draft.audioDeviceID
         contentMode = draft.contentMode
@@ -256,6 +299,9 @@ struct SessionPreferences: Sendable, Equatable, Codable {
             ?? HDRDisplayStyle.defaultStyle
         systemHDRPolicy =
             (try? container.decodeIfPresent(SystemHDRPolicy.self, forKey: .systemHDRPolicy)) ?? .fullscreen
+        colorAdjustments =
+            (try? container.decodeIfPresent(ColorAdjustments.self, forKey: .colorAdjustments))?.clamped
+            ?? .neutral
         audioEnabled = (try? container.decodeIfPresent(Bool.self, forKey: .audioEnabled)) ?? false
         audioDeviceID = (try? container.decodeIfPresent(String.self, forKey: .audioDeviceID)) ?? ""
         contentMode = (try? container.decodeIfPresent(ContentMode.self, forKey: .contentMode)) ?? .automatic
@@ -283,6 +329,7 @@ struct SessionPreferences: Sendable, Equatable, Codable {
         draft.colorMode = colorMode
         draft.hdrDisplayStyle = hdrDisplayStyle
         draft.systemHDRPolicy = systemHDRPolicy
+        draft.colorAdjustments = colorAdjustments.clamped
         draft.audioEnabled = audioEnabled
         draft.audioDeviceID = audioDeviceID
         draft.contentMode = contentMode
