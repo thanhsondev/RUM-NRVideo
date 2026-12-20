@@ -1314,8 +1314,8 @@ final class HybridInterpolator {
         if let motionLow = try? motionLowFrame(frame), let motionPlanes = try? planes(motionLow, size: motionSize) {
             try output.withUnsafeBuffer { destination in
                 PixelConverter.attach709(to: destination)
-                let luma = try texture(destination, format: .r8Unorm, size: low, usage: .shaderWrite)
-                let half = VideoSize(width: low.width / 2, height: low.height / 2)
+                let luma = try texture(destination, format: .r8Unorm, size: self.low, usage: .shaderWrite)
+                let half = VideoSize(width: self.low.width / 2, height: self.low.height / 2)
                 let lowChroma = try texture(destination, format: .rg8Unorm, size: half, plane: 1, usage: .shaderWrite)
                 guard let command = queue.makeCommandBuffer(),
                     let encoder = command.makeComputeCommandEncoder(dispatchType: .concurrent),
@@ -1328,7 +1328,7 @@ final class HybridInterpolator {
                 encoder.setTexture(motionPlanes.luma, index: 0)
                 encoder.setTexture(lumaTexture, index: 1)
                 encoder.dispatchThreads(
-                    MTLSize(width: low.width, height: low.height, depth: 1),
+                    MTLSize(width: self.low.width, height: self.low.height, depth: 1),
                     threadsPerThreadgroup: MTLSize(width: 16, height: 16, depth: 1))
                 encoder.setComputePipelineState(shrinkChroma)
                 encoder.setTexture(motionPlanes.chroma, index: 0)
@@ -1361,8 +1361,8 @@ final class HybridInterpolator {
         if input != low, let source = try reference(frame), let chroma = source.chroma {
             try output.withUnsafeBuffer { destination in
                 PixelConverter.attach709(to: destination)
-                let luma = try texture(destination, format: .r8Unorm, size: low, usage: .shaderWrite)
-                let half = VideoSize(width: low.width / 2, height: low.height / 2)
+                let luma = try texture(destination, format: .r8Unorm, size: self.low, usage: .shaderWrite)
+                let half = VideoSize(width: self.low.width / 2, height: self.low.height / 2)
                 let lowChroma = try texture(destination, format: .rg8Unorm, size: half, plane: 1, usage: .shaderWrite)
                 guard let command = queue.makeCommandBuffer(),
                     let encoder = command.makeComputeCommandEncoder(dispatchType: .concurrent),
@@ -1375,7 +1375,7 @@ final class HybridInterpolator {
                 encoder.setTexture(source.image, index: 0)
                 encoder.setTexture(lumaTexture, index: 1)
                 encoder.dispatchThreads(
-                    MTLSize(width: low.width, height: low.height, depth: 1),
+                    MTLSize(width: self.low.width, height: self.low.height, depth: 1),
                     threadsPerThreadgroup: MTLSize(width: 16, height: 16, depth: 1))
                 encoder.setComputePipelineState(shrinkChroma)
                 encoder.setTexture(chroma, index: 0)
