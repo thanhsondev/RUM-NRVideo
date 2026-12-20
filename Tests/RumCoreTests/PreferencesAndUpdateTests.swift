@@ -106,6 +106,7 @@ struct PreferencesAndUpdateTests {
         defaults.removePersistentDomain(forName: "rum-color-tests")
         var draft = SessionDraft()
         draft.colorAdjustments = ColorAdjustments(brightness: 0.12, contrast: 1.18, saturation: 0.82, hue: -0.2)
+        #expect(!draft.hasRelevantChanges(comparedTo: SessionDraft()))
         SessionPreferences.save(draft: draft, audioControls: .init(), to: defaults)
         let restored = try #require(SessionPreferences.load(from: defaults))
         #expect(restored.colorAdjustments == draft.colorAdjustments)
