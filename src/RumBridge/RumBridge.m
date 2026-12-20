@@ -488,8 +488,14 @@ static int fg_engine_build_metalfx(struct fg_engine *engine)
 	[descriptor setOutputWidth:engine->width];
 	[descriptor setOutputHeight:engine->height];
 	// macOS 27 defaults to managing the previous colour itself, which would
-	// pair the new frame with a stale copy; we hand it the real previous frame
-	if (@available(macOS 27, *)) descriptor.requiresPrevColorTexture = YES;
+	// pair the new frame with a stale copy. Use KVC so this source also builds
+	// with SDKs that predate the optional descriptor property.
+	if (@available(macOS 27, *)) {
+		SEL selector = NSSelectorFromString(@"setRequiresPrevColorTexture:");
+		if ([descriptor respondsToSelector:selector]) {
+			[descriptor setValue:@YES forKey:@"requiresPrevColorTexture"];
+		}
+	}
     id<MTLFXFrameInterpolator> interpolator = [descriptor newFrameInterpolatorWithDevice:engine->device];
 	[descriptor release];
 	if (interpolator == nil) {
