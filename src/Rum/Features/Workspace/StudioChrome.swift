@@ -135,6 +135,9 @@ struct StudioHeader: View {
                         Text("Rum").font(.system(size: 21, weight: .bold, design: .rounded)).tracking(-0.8)
                         Text("MACOS").font(.system(size: 9, weight: .bold)).tracking(1.3)
                             .foregroundStyle(.secondary)
+                        Text(model.appVersion.displayLabel)
+                            .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                            .foregroundStyle(theme.accent)
                     }
                     Text("Developed by PSVIETHOA Team")
                         .font(.system(size: 9, weight: .medium)).foregroundStyle(.secondary)
