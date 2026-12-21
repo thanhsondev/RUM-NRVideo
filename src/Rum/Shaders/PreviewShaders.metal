@@ -58,16 +58,26 @@ vertex PreviewVertex previewVertex(uint vid [[vertex_id]]) {
 }
 static inline half3 rec709ToSRGB(half3 value) {
     float3 v = clamp(float3(value), 0.0f, 1.0f);
-    // Match macOS CGColorSpace.itur_709 (BT.1886 gamma 2.4) -> sRGB to <= 1/255 across 0..255.
-    float3 low = 12.92f * powr(v, 2.4f);
-    float3 high = fma(1.055f, v, -0.055f);
-    return half3(saturate(select(high, low, v <= 0.0906066f)));
+    // Decode the actual Rec.709 OETF before encoding sRGB. NV12 video-range
+    // expansion has already happened in decodeLowYCbCr.
+    float3 rec709Low = v * (1.0f / 4.5f);
+    float3 rec709High = powr((v + 0.099f) * (1.0f / 1.099f), float3(1.0f / 0.45f));
+    float3 linear = select(rec709High, rec709Low, v < 0.081f);
+    float3 sRGBLow = linear * 12.92f;
+    float3 sRGBHigh = fma(1.055f, powr(linear, float3(1.0f / 2.4f)), -0.055f);
+    return half3(saturate(select(sRGBHigh, sRGBLow, linear <= 0.0031308f)));
+}
+static inline float3 rec709ToLinear(float3 value) {
+    float3 v = clamp(value, 0.0f, 1.0f);
+    float3 low = v * (1.0f / 4.5f);
+    float3 high = powr((v + 0.099f) * (1.0f / 1.099f), float3(1.0f / 0.45f));
+    return select(high, low, v < 0.081f);
 }
 static inline half3 encodeSDRToBT2020PQ(half3 rgb, bool fromRec709) {
     float3 v = clamp(float3(rgb), 0.0f, 1.0f);
     float3 lin709;
     if (fromRec709) {
-        lin709 = powr(v, float3(2.4f));
+        lin709 = rec709ToLinear(v);
     } else {
         float3 low = v * (1.0f / 12.92f);
         float3 high = powr((v + 0.055f) * (1.0f / 1.055f), float3(2.4f));
@@ -118,7 +128,7 @@ static inline half3 encodeSDRToLinearBT2020(half3 rgb, bool fromRec709) {
     float3 v = clamp(float3(rgb), 0.0f, 1.0f);
     float3 lin709;
     if (fromRec709) {
-        lin709 = powr(v, float3(2.4f));
+        lin709 = rec709ToLinear(v);
     } else {
         float3 low = v * (1.0f / 12.92f);
         float3 high = powr((v + 0.055f) * (1.0f / 1.055f), float3(2.4f));

@@ -47,4 +47,24 @@ struct ShaderIncludeLoaderTests {
         #expect(unresolved.isEmpty)
         #expect(expanded.contains("kernel void"))
     }
+
+    @Test func previewUsesRec709TransferForSDRShadows() throws {
+        let source = try String(
+            contentsOf: Self.shaderDirectory.appendingPathComponent("PreviewShaders.metal"), encoding: .utf8)
+
+        // HD60 X SDR frames arrive as video-range 420v. The NV12 decoder produces
+        // Rec.709 OETF values, so preview must decode Rec.709 before encoding sRGB.
+        #expect(source.contains("float3 rec709Low = v * (1.0f / 4.5f);"))
+        #expect(source.contains("float3 rec709High = powr((v + 0.099f) * (1.0f / 1.099f)"))
+        #expect(source.contains("float3 linear = select(rec709High, rec709Low, v < 0.081f);"))
+        #expect(source.contains("float3 sRGBHigh = fma(1.055f, powr(linear"))
+
+        // This was the shadow-crushing implementation. Keep the check local to
+        // the Rec.709 helper so unrelated transfer functions can still use 2.4.
+        let helperStart = try #require(source.range(of: "static inline half3 rec709ToSRGB"))
+        let helperEnd = try #require(
+            source.range(of: "static inline float3 rec709ToLinear", range: helperStart.upperBound..<source.endIndex))
+        let rec709Helper = source[helperStart.lowerBound..<helperEnd.lowerBound]
+        #expect(!rec709Helper.contains("powr(v, 2.4f)"))
+    }
 }
