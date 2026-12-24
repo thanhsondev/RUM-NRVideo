@@ -209,6 +209,9 @@ final class WorkspaceModel {
     @ObservationIgnored private var applyingDiscoveredDevices = false
     @ObservationIgnored private var preferredCaptureDeviceID = ""
     @ObservationIgnored private var preferredFormatByDeviceID: [String: String] = [:]
+    @ObservationIgnored private var formatByCard: [String: String] = [:]
+    /// A format Rum chose by itself. It never replaces the remembered choice of the user.
+    @ObservationIgnored private var automaticFormatID: String?
     @ObservationIgnored private var sessionStartedAt: Double = 0
     @ObservationIgnored nonisolated(unsafe) private var audioOutputObserver: (any NSObjectProtocol)?
     @ObservationIgnored nonisolated(unsafe) private var idleAudioOutputObserver: CoreAudioOutputObserver?
@@ -261,6 +264,7 @@ final class WorkspaceModel {
                 audioControls = saved.audioControls
                 preferredCaptureDeviceID = saved.deviceID
                 preferredFormatByDeviceID = saved.preferredFormatByDeviceID
+                formatByCard = saved.formatByCard
                 if !saved.deviceID.isEmpty, !saved.formatID.isEmpty {
                     preferredFormatByDeviceID[saved.deviceID] = saved.formatID
                 }
@@ -308,6 +312,10 @@ final class WorkspaceModel {
             preferredCaptureDeviceID = draft.deviceID
             if !draft.formatID.isEmpty {
                 preferredFormatByDeviceID[draft.deviceID] = draft.formatID
+                if draft.formatID != automaticFormatID, let device = selectedDevice, let format = selectedFormat {
+                    automaticFormatID = nil
+                    formatByCard[device.name] = format.signature
+                }
             }
         }
         guard let defaults else { return }
@@ -315,7 +323,7 @@ final class WorkspaceModel {
             draft: draft, audioControls: audioControls,
             preferredDeviceID: preferredCaptureDeviceID,
             preferredFormatByDeviceID: preferredFormatByDeviceID,
-            to: defaults)
+            formatByCard: formatByCard, to: defaults)
     }
 
     private func scheduleHotApplyIfPossible() {
@@ -459,7 +467,7 @@ final class WorkspaceModel {
             }
             return language.text("原生 60 fps", "Native 60 fps")
         }
-        if settings.usesBridge { return "Bridgeplay · \(settings.interpolation.rawValue)×" }
+        if settings.usesBridge { return "\(settings.bridge.engineName) · \(settings.interpolation.rawValue)×" }
         switch settings.interpolation {
         case .off:
             return language.text("原画直通", "Passthrough")
@@ -493,7 +501,7 @@ final class WorkspaceModel {
                 mode = language.text("1× 原生直通", "1× Native")
             }
         } else if settings.usesBridge {
-            mode = "Bridgeplay \(settings.interpolation.rawValue)×"
+            mode = "\(settings.bridge.engineName) \(settings.interpolation.rawValue)×"
         } else if settings.interpolation == .double {
             if settings.backend == .automatic && settings.source != .window {
                 mode =
@@ -697,45 +705,48 @@ final class WorkspaceModel {
             if draft.deviceID != preferredDevice.id {
                 draft.deviceID = preferredDevice.id
             }
-            if let savedFormat = preferredFormatByDeviceID[preferredDevice.id],
-                preferredDevice.formats.contains(where: { $0.id == savedFormat })
-            {
-                draft.formatID = savedFormat
-            } else if selectedFormat == nil {
-                draft.formatID = preferredDevice.preferredFormat?.id ?? ""
-            }
+            settleFormat(keepsCurrent: true)
         } else if !result.contains(where: { $0.id == draft.deviceID }) {
-            draft.deviceID = result.first?.id ?? ""
-            if let device = selectedDevice,
-                let savedFormat = preferredFormatByDeviceID[device.id],
-                device.formats.contains(where: { $0.id == savedFormat })
-            {
-                draft.formatID = savedFormat
-            } else {
-                draft.formatID = selectedDevice?.preferredFormat?.id ?? ""
-            }
+            // Another port gives the same card another ID. Look for a card Rum already knows by name.
+            draft.deviceID = (result.first { formatByCard[$0.name] != nil } ?? result.first)?.id ?? ""
+            settleFormat(keepsCurrent: false)
         } else if selectedFormat == nil {
-            if let device = selectedDevice,
-                let savedFormat = preferredFormatByDeviceID[device.id],
-                device.formats.contains(where: { $0.id == savedFormat })
-            {
-                draft.formatID = savedFormat
-            } else {
-                draft.formatID = selectedDevice?.preferredFormat?.id ?? ""
-            }
+            settleFormat(keepsCurrent: false)
         }
         autoMatchCompanionAudioIfNeeded()
     }
 
-    func deviceChanged() {
-        if let device = selectedDevice,
-            let savedFormat = preferredFormatByDeviceID[device.id],
-            device.formats.contains(where: { $0.id == savedFormat })
-        {
-            draft.formatID = savedFormat
-        } else if selectedFormat == nil {
-            draft.formatID = selectedDevice?.preferredFormat?.id ?? ""
+    /// Restores the user's format for the selected card, or picks the best start for it.
+    private func settleFormat(keepsCurrent: Bool) {
+        guard let device = selectedDevice else {
+            draft.formatID = ""
+            return
         }
+        let signature = formatByCard[device.name]
+        let remembered =
+            if let signature {
+                device.formats.first { $0.signature == signature }
+            } else {
+                device.formats.first { $0.id == preferredFormatByDeviceID[device.id] }
+            }
+        if let remembered {
+            formatByCard[device.name] = remembered.signature
+            automaticFormatID = nil
+            draft.formatID = remembered.id
+            return
+        }
+        // An unknown card may keep a valid selection. A known card without its format may not: the same list
+        // position can now hold another size.
+        if keepsCurrent, signature == nil, selectedFormat != nil { return }
+        let format = CaptureCardProfile(device).recommendedFormat ?? device.preferredFormat
+        automaticFormatID = format?.id
+        draft.formatID = format?.id ?? ""
+    }
+
+    var cardProfile: CaptureCardProfile? { selectedDevice.map(CaptureCardProfile.init) }
+
+    func deviceChanged() {
+        settleFormat(keepsCurrent: true)
         if let device = selectedDevice,
             let matched = CaptureAudioDeviceDescriptor.recommendedMatch(for: device, in: audioDevices)
         {
@@ -805,6 +816,25 @@ final class WorkspaceModel {
         guard !active, !choosingWindow else { return }
         draft.source = .testPattern
         start()
+    }
+
+    /// Opened from Finder or the Demo panel. Replaces whatever is running.
+    func openVideo(_ url: URL) {
+        guard url.isFileURL, !choosingWindow else { return }
+        draft.source = .testPattern
+        draft.videoFile = url
+        if active {
+            Task { await restart() }
+        } else {
+            start()
+        }
+    }
+
+    func chooseVideo() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.movie]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        openVideo(url)
     }
 
     func start() {

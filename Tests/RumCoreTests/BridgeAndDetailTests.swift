@@ -38,7 +38,7 @@ struct BridgeAndDetailTests {
         #expect(abs(missed.strength - 0.5) < 0.001)
     }
 
-    @Test func guidedDetailPreservesSplitAndRejectsWrongPixels() throws {
+    @Test func neuralDetailPreservesSplitBlackAndWhite() throws {
         guard let device = MTLCreateSystemDefaultDevice() else { return }
         let queue = try #require(device.makeCommandQueue())
         let library = try MetalLibraryLoader.loadLibrary(
@@ -54,26 +54,19 @@ struct BridgeAndDetailTests {
         desc.storageMode = .shared
         desc.usage = .renderTarget
         let target = try #require(device.makeTexture(descriptor: desc))
-        desc.textureType = .type2DArray
-        desc.arrayLength = 2
-        desc.usage = .shaderRead
         let region = MTLRegionMake2D(0, 0, 64, 8)
-        func pair(_ corrected: UInt32) throws -> any MTLTexture {
-            let t = try #require(device.makeTexture(descriptor: desc))
-            for (i, color) in [UInt32(0xff80_8080), corrected].enumerated() {
-                var pixels = [UInt32](repeating: color, count: 512)
-                for p in pixels.indices where p % 64 >= 48 { pixels[p] = i == 0 ? 0xff00_0000 : 0xffff_ffff }
-                pixels.withUnsafeBytes {
-                    t.replace(
-                        region: region, mipmapLevel: 0, slice: i, withBytes: $0.baseAddress!, bytesPerRow: 256,
-                        bytesPerImage: 2048)
-                }
-            }
-            return t
+        // A map that shifts every color by the same amount, in both directions.
+        func map(_ change: Int) throws -> any MTLTexture {
+            let source = Data(repeating: 0x80, count: 64 * 64 * 4)
+            let enhanced = Data(repeating: UInt8(0x80 + change), count: 64 * 64 * 4)
+            let transfer = try #require(
+                NeuralTransfer(source: source, enhanced: enhanced, width: 64, height: 64, previous: nil))
+            return try #require(transfer.texture(device: device))
         }
-        let a = try pair(0xffa0_a0a0)
-        let b = try pair(0xff60_6060)
-        for fraction: Float in [0, 0.5, 1] {
+        let a = try map(32)
+        let b = try map(-32)
+        // The correction must not weaken under the user's own brightness, which goes on after it.
+        for (fraction, brightness) in [(Float(0), Float(0)), (0.5, 0), (1, 0), (0, 0.2), (1, 0.2)] {
             var pixels = [UInt32](repeating: 0xff80_8080, count: 512)
             pixels[44] = 0xffff_ffff
             pixels[45] = 0xff00_0000
@@ -98,6 +91,8 @@ struct BridgeAndDetailTests {
                 encoder.setFragmentBytes($0.baseAddress!, length: $0.count, index: 2)
             }
             encoder.setFragmentBytes(&strength, length: 16, index: 3)
+            var grade = [ColorAdjustments(brightness: brightness).shaderVector, SIMD4<Float>.zero]
+            encoder.setFragmentBytes(&grade, length: 32, index: 4)
             encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
             encoder.endEncoding()
             command.commit()
@@ -106,11 +101,16 @@ struct BridgeAndDetailTests {
             pixels.withUnsafeMutableBytes {
                 target.getBytes($0.baseAddress!, bytesPerRow: 256, from: region, mipmapLevel: 0)
             }
+            let lift = Int(brightness * 255)
+            #expect(abs(Int(pixels[40] & 255) - (160 - Int(fraction * 64)) - lift) <= 2)
+            #expect(abs(Int(pixels[12] & 255) - 128 - lift) <= 1)
+            guard brightness == 0 else { continue }
             #expect(pixels[12] == 0xff80_8080)
-            #expect(pixels[55] == 0xff80_8080)
+            // The map is smooth, so every gray pixel on this side changes alike.
+            #expect(pixels[55] == pixels[40])
             #expect(pixels[44] == 0xffff_ffff)
             #expect(pixels[45] == 0xff00_0000)
-            #expect(abs(Int(pixels[40] & 255) - (156 - Int(fraction * 56))) <= 1)
+            #expect(abs(Int(pixels[40] & 255) - (160 - Int(fraction * 64))) <= 1)
         }
     }
 

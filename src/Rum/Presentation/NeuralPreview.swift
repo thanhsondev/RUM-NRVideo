@@ -258,7 +258,7 @@ final class NeuralPreview: Sendable {
         return age >= 0 && age <= 0.051
     }
 
-    private struct Drawing: @unchecked Sendable {
+    fileprivate struct Drawing: @unchecked Sendable {
         let id: UUID
         let lighting: NeuralLighting
         let pair: (any MTLTexture)?
@@ -266,18 +266,22 @@ final class NeuralPreview: Sendable {
         let blend: Blend?
     }
 
-    func encode(
-        _ frame: PresentationFrame, target: any MTLTexture, command: any MTLCommandBuffer,
-        compare: Bool, colorMode: Float
-    ) {
+    /// A correction that is ready for one frame. The preview leaves the picture ungraded when it gets one.
+    struct Prepared {
+        fileprivate let drawing: Drawing
+        fileprivate let pipeline: any MTLRenderPipelineState
+        fileprivate let strength: Float
+    }
+
+    func prepare(_ frame: PresentationFrame, format: MTLPixelFormat) -> Prepared? {
         let pts = frame.video.presentationTime.seconds
-        let adjustment = state.withLock { s -> (Drawing, any MTLRenderPipelineState, Float)? in
+        return state.withLock { s -> Prepared? in
             guard s.generation == frame.generation, !s.status.failed, !s.results.isEmpty,
                 s.profile == .light || s.strength > 0,
-                let pipeline = s.pipelines[target.pixelFormat.rawValue]
+                let pipeline = s.pipelines[format.rawValue]
             else { return nil }
             if let cached = s.lastDrawing, cached.id == frame.id {
-                return (cached, pipeline, s.strength)
+                return Prepared(drawing: cached, pipeline: pipeline, strength: s.strength)
             }
             let old = s.results.last { $0.pts <= pts }
             let new = frame.generated ? s.results.first { $0.pts > pts } : nil
@@ -288,9 +292,16 @@ final class NeuralPreview: Sendable {
             guard s.profile == .light || pair != nil else { return nil }
             let drawing = Drawing(id: frame.id, lighting: lighting, pair: pair, next: new?.pair ?? pair, blend: blend)
             s.lastDrawing = drawing
-            return (drawing, pipeline, s.strength)
+            return Prepared(drawing: drawing, pipeline: pipeline, strength: s.strength)
         }
-        guard let (drawing, pipeline, strength) = adjustment else { return }
+    }
+
+    func encode(
+        _ prepared: Prepared, frame: PresentationFrame, target: any MTLTexture, command: any MTLCommandBuffer,
+        compare: Bool, colorMode: Float, adjustments: ColorAdjustments
+    ) {
+        let drawing = prepared.drawing
+        let strength = prepared.strength
         let lighting = drawing.lighting
         let size = frame.original.size
         let scale = min(Float(target.width) / Float(size.width), Float(target.height) / Float(size.height))
@@ -303,7 +314,7 @@ final class NeuralPreview: Sendable {
         pass.colorAttachments[0].loadAction = .load
         pass.colorAttachments[0].storeAction = .store
         guard let encoder = command.makeRenderCommandEncoder(descriptor: pass) else { return }
-        encoder.setRenderPipelineState(pipeline)
+        encoder.setRenderPipelineState(prepared.pipeline)
         if let pair = drawing.pair, let next = drawing.next {
             encoder.setFragmentTexture(pair, index: 0)
             encoder.setFragmentTexture(next, index: 1)
@@ -315,6 +326,9 @@ final class NeuralPreview: Sendable {
         }
         encoder.setFragmentBytes(&bounds, length: MemoryLayout.size(ofValue: bounds), index: 0)
         encoder.setFragmentBytes(&options, length: MemoryLayout.size(ofValue: options), index: 1)
+        let look = colorMode == 0 ? adjustments.look.curve : .zero
+        var grade = [adjustments.shaderVector, SIMD4<Float>(lowHalf: look, highHalf: .zero)]
+        encoder.setFragmentBytes(&grade, length: 32, index: 4)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         encoder.endEncoding()
         state.withLock {
@@ -338,6 +352,7 @@ final class NeuralPreview: Sendable {
         var lastRevision: UInt64?
         var lastTime = -Double.infinity
         var detailPipelines: [UInt: any MTLRenderPipelineState] = [:]
+        private var transfer: NeuralTransfer?
 
         init() throws {
             guard let device = MTLCreateSystemDefaultDevice(), let executable, available else {
@@ -405,21 +420,12 @@ final class NeuralPreview: Sendable {
             }
             var pair: (any MTLTexture)?
             if profile != .light {
-                let descriptor = MTLTextureDescriptor.texture2DDescriptor(
-                    pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false)
-                descriptor.textureType = .type2DArray
-                descriptor.arrayLength = 2
-                descriptor.usage = .shaderRead
-                descriptor.storageMode = .shared
-                guard let texture = device.makeTexture(descriptor: descriptor) else { throw Failure.unavailable }
-                for (layer, data) in [image, response].enumerated() {
-                    data.withUnsafeBytes {
-                        texture.replace(
-                            region: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0,
-                            slice: layer, withBytes: $0.baseAddress!, bytesPerRow: row, bytesPerImage: bytes)
-                    }
-                }
+                transfer = NeuralTransfer(
+                    source: image, enhanced: response, width: width, height: height, previous: reset ? nil : transfer)
+                guard let texture = transfer?.texture(device: device) else { throw Failure.unavailable }
                 pair = texture
+            } else {
+                transfer = nil
             }
             return Result(
                 pts: pts,

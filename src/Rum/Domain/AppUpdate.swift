@@ -100,7 +100,7 @@ struct AppVersionInfo: Sendable, Equatable {
         let semanticRaw = (info?[semanticVersionInfoKey] as? String)?.trimmingCharacters(
             in: .whitespacesAndNewlines)
         let build = (info?["CFBundleVersion"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let resolvedMarketing = (marketing?.isEmpty == false ? marketing! : "1.1.0")
+        let resolvedMarketing = (marketing?.isEmpty == false ? marketing! : "1.2.0")
         let resolvedBuild = (build?.isEmpty == false ? build! : "1")
         let parsedSemantic =
             semanticRaw.flatMap { $0.isEmpty ? nil : SemanticVersion(parsing: $0) }

@@ -429,7 +429,7 @@ struct PresentationRun: Sendable {
             "output": statistics.outputSize?.description ?? "",
             "presentation_mode": settings?.effectivePresentationMode.rawValue ?? "",
         ]
-        if let settings, settings.source == .testPattern {
+        if let settings, settings.source == .testPattern, settings.videoFile == nil {
             let signal = settings.testSignal
             let transport = signal.transportDuration
             let repeats = settings.contentMode == .automatic ? signal.repeats : 1

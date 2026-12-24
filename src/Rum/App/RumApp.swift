@@ -53,6 +53,7 @@ struct RumApp: App {
             .environment(\.locale, language.locale)
             .environment(\.studioTheme, theme)
             .preferredColorScheme(theme == .paper ? .light : .dark)
+            .onOpenURL { workspace.openVideo($0) }
             .frame(minWidth: 990, minHeight: 640)
             .sheet(
                 isPresented: Binding(
@@ -331,13 +332,15 @@ private struct UpdateResultView: View {
                     ? .native60
                     : args.contains("--dynamic")
                         ? .dynamic30to60 : args.contains("--fractional") ? .fractional : .game30over60
+                w.draft.inputPreset = args.contains("--uhd") ? .uhd4K : args.contains("--qhd") ? .qhd1440 : .hd1080
                 w.draft.upscaling = .off
                 w.selectQuickProfile(
                     interpolation: .double, hybridQuality: args.contains("--fast") ? .fast720 : .hd1080)
                 w.draft.presentationMode = direct || args.contains("--steady") ? .steady : .responsive
                 if direct { w.selectQuickProfile(interpolation: .off) }
                 w.neuralEnabled = args.contains("--neural")
-                w.draft.bridge.enabled = args.contains("--bridge")
+                w.draft.bridge.enabled = args.contains("--bridge") || args.contains("--lsfg")
+                w.draft.bridge.lsfg = args.contains("--lsfg")
                 w.draft.bridge.mode = ProcessInfo.processInfo.arguments.contains("--bridge-fx") ? .metalFX : .balanced
                 if ProcessInfo.processInfo.arguments.contains("--cinema") { w.neuralProfile = .cinema }
                 w.runDemo()

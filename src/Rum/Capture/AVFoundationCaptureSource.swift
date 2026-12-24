@@ -294,7 +294,8 @@ actor CaptureCatalog {
                 }
                 return CaptureDeviceDescriptor(
                     id: device.uniqueID, name: device.localizedName, formats: choices,
-                    hasBuiltInAudio: device.hasMediaType(.audio))
+                    hasBuiltInAudio: device.hasMediaType(.audio),
+                    linkBitsPerSecond: USBLink.bitsPerSecond(uniqueID: device.uniqueID))
             }
     }
 }

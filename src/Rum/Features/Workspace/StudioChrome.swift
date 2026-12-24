@@ -116,7 +116,7 @@ struct StudioHeader: View {
     let showStatus: Bool
 
     private var preset: String {
-        if model.draft.usesBridge { return "Bridgeplay \(model.draft.interpolation.rawValue)×" }
+        if model.draft.usesBridge { return "\(model.draft.bridge.engineName) \(model.draft.interpolation.rawValue)×" }
         return switch model.draft.interpolation {
         case .off: language.text("直通", "Passthrough")
         case .double:
@@ -273,7 +273,8 @@ struct StudioTransport: View {
     private var sourceName: String {
         switch (model.applied ?? model.draft).source {
         case .window: model.windowTitle.localized(in: language)
-        case .testPattern: language.text("动态测试源", "Motion test")
+        case .testPattern:
+            (model.applied ?? model.draft).videoFile?.lastPathComponent ?? language.text("动态测试源", "Motion test")
         case .captureCard:
             model.devices.first(where: { $0.id == (model.applied ?? model.draft).deviceID })?.name
                 ?? language.text("未连接采集卡", "No capture card connected")

@@ -178,6 +178,18 @@ static inline half3 finalizePreviewColor(half3 rgb, float colorMode) {
     }
     return rgb;
 }
+// Contrast curve and vibrance from FGNG's shaders/post/sharpen.comp (GPL-3.0-or-later, github.com/Swordpdf/ps5-fgng).
+// The curve keeps black and white in place. Vibrance lifts dull colors more than vivid ones.
+static inline half3 applyPreviewLook(half3 rgb, float2 look) {
+    if (look.x <= 0.0f && look.y <= 0.0f) {
+        return rgb;
+    }
+    float3 c = saturate(float3(rgb));
+    c = saturate(c + look.x * c * (1.0f - c) * (c - 0.5f) * 4.0f);
+    float luma = dot(c, float3(0.2126f, 0.7152f, 0.0722f));
+    float range = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+    return half3(saturate(mix(float3(luma), c, 1.0f + look.y * (1.0f - range))));
+}
 static inline half3 applyPreviewColorAdjustments(half3 rgb, float4 adjustment) {
     float brightness = clamp(adjustment.x, -1.0f, 1.0f);
     float contrast = clamp(adjustment.y, 0.0f, 2.0f);
@@ -386,7 +398,7 @@ fragment half4 previewFragment(
         rgb = previewApplyRCAS(rgb, n, s, e, w, half(uniforms.post.x), bt2020);
     }
     rgb = finalizePreviewColor(rgb, sampleSpec ? float(previewSpecColorMode) : activeSrc.flags.y);
-    rgb = applyPreviewColorAdjustments(rgb, uniforms.color);
+    rgb = applyPreviewColorAdjustments(applyPreviewLook(rgb, uniforms.post.zw), uniforms.color);
     if ((!previewUseSpec || previewSpecDitherEnabled) && uniforms.split.z > 0.0f) {
         rgb = saturate(rgb + half3(triangularDither(px) * half(uniforms.split.z)));
     }
@@ -601,7 +613,7 @@ fragment half4 previewHybridFragment(
             orig = previewApplyRCAS(orig, n, s, e, w, half(u.post.x), src.flags.x > 1.5f || src.flags.x < -0.5f);
         }
         orig = finalizePreviewColor(orig, previewUseSpec ? float(previewSpecColorMode) : src.flags.y);
-        orig = applyPreviewColorAdjustments(orig, u.color);
+        orig = applyPreviewColorAdjustments(applyPreviewLook(orig, u.post.zw), u.color);
         if ((!previewUseSpec || previewSpecDitherEnabled) && u.split.z > 0.0f) {
             orig = saturate(orig + half3(triangularDither(px) * half(u.split.z)));
         }
@@ -718,7 +730,7 @@ fragment half4 previewHybridFragment(
             }
             half2 cbcrStatic = fma(rawStaticUV, half(255.0 / 224.0), half(-128.0 / 224.0));
             half3 rgb = finalizePreviewColor(decodeYCbCr(yStatic, cbcrStatic, hdrMode), colorMode);
-            rgb = applyPreviewColorAdjustments(rgb, u.color);
+            rgb = applyPreviewColorAdjustments(applyPreviewLook(rgb, u.post.zw), u.color);
             if ((!previewUseSpec || previewSpecDitherEnabled) && u.split.z > 0.0f) {
                 rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
             }
@@ -1525,7 +1537,7 @@ fragment half4 previewHybridFragment(
     }
     half2 cbcr = fma(outChroma, half(255.0 / 224.0), half(-128.0 / 224.0));
     half3 rgb = finalizePreviewColor(decodeYCbCr(y, cbcr, hdrMode), colorMode);
-    rgb = applyPreviewColorAdjustments(rgb, u.color);
+    rgb = applyPreviewColorAdjustments(applyPreviewLook(rgb, u.post.zw), u.color);
     if ((!previewUseSpec || previewSpecDitherEnabled) && u.split.z > 0.0f) {
         rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
     }
@@ -1581,7 +1593,7 @@ fragment half4 previewHybridBGRAFragment(
             orig = previewApplyRCAS(orig, n, s, e, w, rcasStrength, bt2020);
         }
         orig = finalizePreviewColor(orig, colorMode);
-        orig = applyPreviewColorAdjustments(orig, u.color);
+        orig = applyPreviewColorAdjustments(applyPreviewLook(orig, u.post.zw), u.color);
         if (u.split.z > 0.0f) orig = saturate(orig + half3(triangularDither(px) * half(u.split.z)));
         return half4(orig, half(1.0));
     }
@@ -1640,7 +1652,7 @@ fragment half4 previewHybridBGRAFragment(
                 outStatic = previewApplyRCAS(outStatic, cN, cS, cE, cW, rcasStrength, bt2020);
             }
             half3 rgb = finalizePreviewColor(outStatic, colorMode);
-            rgb = applyPreviewColorAdjustments(rgb, u.color);
+            rgb = applyPreviewColorAdjustments(applyPreviewLook(rgb, u.post.zw), u.color);
             if (u.split.z > 0.0f) rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
             return half4(rgb, half(1.0));
         }
@@ -1714,19 +1726,23 @@ fragment half4 previewHybridBGRAFragment(
         color = mix(color, staticRGB, staticW);
     }
     half3 rgb = finalizePreviewColor(color, colorMode);
-    rgb = applyPreviewColorAdjustments(rgb, u.color);
+    rgb = applyPreviewColorAdjustments(applyPreviewLook(rgb, u.post.zw), u.color);
     if (u.split.z > 0.0f) rgb = saturate(rgb + half3(triangularDither(px) * half(u.split.z)));
     return half4(rgb, half(1.0));
 }
 
 // Apply a temporally stabilized lighting field to the current image. Neither
 // motion nor small differences between native and FG pixels toggle the effect.
+// The model and its guided residual need the picture's own colors. The user's look goes on after them.
+static inline half4 rumGrade(half3 rgb, constant float4 *grade) {
+    return half4(applyPreviewColorAdjustments(applyPreviewLook(rgb, grade[1].xy), grade[0]), half(1.0));
+}
 fragment half4 rumNeuralBlend(
     PreviewVertex in [[stage_in]], half4 original [[color(0)]],
     constant float4 &fit [[buffer(0)]], constant float2 &options [[buffer(1)]],
-    constant float4 *lighting [[buffer(2)]]) {
+    constant float4 *lighting [[buffer(2)]], constant float4 *grade [[buffer(4)]]) {
     float2 uv = (in.position.xy - fit.xy) * fit.zw;
-    if (any(uv < 0.0f) || any(uv > 1.0f) || (options.y > 0.5f && uv.x < 0.5f)) return original;
+    if (any(uv < 0.0f) || any(uv > 1.0f) || (options.y > 0.5f && uv.x < 0.5f)) return rumGrade(original.rgb, grade);
 
     // 17 luma knots and 8 x 5 local light samples, matching NeuralLighting.
     half y = saturate(dot(original.rgb, half3(0.2126h, 0.7152h, 0.0722h)));
@@ -1748,38 +1764,26 @@ fragment half4 rumNeuralBlend(
         half3 base = half3(y);
         delta = finalizePreviewColor(saturate(base + delta), options.x) - finalizePreviewColor(base, options.x);
     }
-    return half4(saturate(original.rgb + gain * delta), original.a);
+    return rumGrade(saturate(original.rgb + gain * delta), grade);
 }
 
 // Guided reconstruction inspired by Veyra's NrResidualComposite.hlsl (GPL-3.0).
 // The two slices belong to the SAME inference. Transfer only their difference.
 // An unrelated sample (e.g. a newly exposed surface) has negligible influence.
-static inline half4 rumGuidedResidual(texture2d_array<half> pair, float2 uv, half3 base) {
-    int2 size = int2(pair.get_width(), pair.get_height());
-    float2 position = uv * float2(size) - 0.5f;
-    int2 cell = int2(floor(position));
-    half2 fraction = half2(fract(position));
-    half4 result = 0;
-    for (int i = 0; i < 4; ++i) {
-        int2 offset = int2(i & 1, i >> 1);
-        uint2 tap = uint2(clamp(cell + offset, int2(0), size - 1));
-        half3 src = pair.read(tap, 0).rgb;
-        half3 diff = pair.read(tap, 1).rgb - src;
-        half2 bilinear = select(1.0h - fraction, fraction, bool2(offset));
-        half distance = dot(abs(src - base), half3(0.25h, 0.60h, 0.15h));
-        half weight = bilinear.x * bilinear.y / (1.0h + 130.0h * distance * distance);
-        result += half4(diff, 1.0h) * weight;
-    }
-    return result;
+// NeuralTransfer's map: each slice holds one output channel's row of the local color transform.
+static inline half3 rumTransfer(texture2d_array<half> map, float2 uv, half3 base) {
+    half4 color = half4(base, 1.0h);
+    return half3(dot(map.sample(previewSampler, uv, 0), color), dot(map.sample(previewSampler, uv, 1), color),
+                 dot(map.sample(previewSampler, uv, 2), color));
 }
-
 fragment half4 rumNeuralDetail(
     PreviewVertex in [[stage_in]], half4 original [[color(0)]],
     constant float4 &fit [[buffer(0)]], constant float2 &options [[buffer(1)]],
     constant float4 *lighting [[buffer(2)]], constant float4 &settings [[buffer(3)]],
+    constant float4 *grade [[buffer(4)]],
     texture2d_array<half> a [[texture(0)]], texture2d_array<half> b [[texture(1)]]) {
     float2 uv = (in.position.xy - fit.xy) * fit.zw;
-    if (any(uv < 0.0f) || any(uv > 1.0f) || (options.y > 0.5f && uv.x < 0.5f)) return original;
+    if (any(uv < 0.0f) || any(uv > 1.0f) || (options.y > 0.5f && uv.x < 0.5f)) return rumGrade(original.rgb, grade);
     half3 base = saturate(original.rgb);
     if (options.x > 5.5f) base = sqrt(base);
     else if (options.x > 1.5f) base = decodeBT2020PQToSRGB(base);
@@ -1787,16 +1791,14 @@ fragment half4 rumNeuralDetail(
     float t = float(y) * 16.0f;
     uint k = min(uint(t), 15u);
     half3 tone = half3(mix(lighting[k].xyz, lighting[k+1].xyz, t - float(k)));
-    half4 delta = rumGuidedResidual(a, uv, base);
-    if (settings.x > 0.0f) delta = mix(delta, rumGuidedResidual(b, uv, base), half(settings.x));
-    half confidence = smoothstep(0.12h, 0.72h, delta.a) * half(settings.y);
-    half3 residual = delta.rgb / max(0.01h, delta.a);
-    // Fade to the slowly varying tone when a prediction is late or uncertain.
+    half3 residual = rumTransfer(a, uv, base);
+    if (settings.x > 0.0f) residual = mix(residual, rumTransfer(b, uv, base), half(settings.x));
+    // Fade to the slowly varying tone when a prediction is late.
     // Preserve true black, white UI and the source's native fine texture.
-    half3 shift = mix(tone, residual, confidence * 0.88h);
+    half3 shift = mix(tone, residual, half(settings.y));
     half protection = smoothstep(0.005h, 0.095h, y) * (1.0h - smoothstep(0.84h, 0.995h, y));
     half3 change = protection * clamp(shift * half(settings.z), -0.20h, 0.20h);
     if (options.x > 1.5f)
         change = finalizePreviewColor(saturate(base + change), options.x) - finalizePreviewColor(base, options.x);
-    return half4(saturate(original.rgb + change), original.a);
+    return rumGrade(saturate(original.rgb + change), grade);
 }

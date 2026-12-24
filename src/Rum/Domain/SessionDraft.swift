@@ -24,12 +24,31 @@ struct ColorAdjustments: Sendable, Codable, Equatable, Hashable {
     var saturation: Float = 1.0
     /// Hue rotation in turns. `0.5` is 180 degrees.
     var hue: Float = 0.0
+    /// Strength of the preview's contrast-adaptive sharpening, `0` through `1`.
+    var sharpness: Float = 0.0
+    var look: PictureLook = .off
 
-    init(brightness: Float = 0.0, contrast: Float = 1.0, saturation: Float = 1.0, hue: Float = 0.0) {
+    init(
+        brightness: Float = 0.0, contrast: Float = 1.0, saturation: Float = 1.0, hue: Float = 0.0,
+        sharpness: Float = 0.0, look: PictureLook = .off
+    ) {
         self.brightness = brightness
         self.contrast = contrast
         self.saturation = saturation
         self.hue = hue
+        self.sharpness = sharpness
+        self.look = look
+    }
+
+    // Settings saved before sharpening and looks existed lack those keys. They must keep their other values.
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            brightness: try c.decode(Float.self, forKey: .brightness),
+            contrast: try c.decode(Float.self, forKey: .contrast),
+            saturation: try c.decode(Float.self, forKey: .saturation), hue: try c.decode(Float.self, forKey: .hue),
+            sharpness: try c.decodeIfPresent(Float.self, forKey: .sharpness) ?? 0,
+            look: (try? c.decodeIfPresent(PictureLook.self, forKey: .look)) ?? .off)
     }
 
     var clamped: Self {
@@ -37,7 +56,8 @@ struct ColorAdjustments: Sendable, Codable, Equatable, Hashable {
             brightness: brightness.isFinite ? min(1, max(-1, brightness)) : 0,
             contrast: contrast.isFinite ? min(2, max(0, contrast)) : 1,
             saturation: saturation.isFinite ? min(2, max(0, saturation)) : 1,
-            hue: hue.isFinite ? min(0.5, max(-0.5, hue)) : 0)
+            hue: hue.isFinite ? min(0.5, max(-0.5, hue)) : 0,
+            sharpness: sharpness.isFinite ? min(1, max(0, sharpness)) : 0, look: look)
     }
 
     var isNeutral: Bool {
@@ -45,12 +65,37 @@ struct ColorAdjustments: Sendable, Codable, Equatable, Hashable {
         return abs(value.brightness) < 0.0001
             && abs(value.contrast - 1) < 0.0001
             && abs(value.saturation - 1) < 0.0001
-            && abs(value.hue) < 0.0001
+            && abs(value.hue) < 0.0001 && value.sharpness < 0.001 && look == .off
     }
+
+    /// What the preview still does by itself when a later pass grades the picture.
+    var sharpeningOnly: Self { Self(sharpness: clamped.sharpness) }
 
     var shaderVector: SIMD4<Float> {
         let value = clamped
         return SIMD4(value.brightness, value.contrast, value.saturation, value.hue)
+    }
+}
+
+/// Contrast curve and vibrance presets from FGNG's post/sharpen.comp (GPL-3.0-or-later).
+enum PictureLook: String, Codable, CaseIterable, Sendable {
+    case off, subtle, vivid, cinema
+    /// Strength of the S-shaped contrast curve, then of vibrance.
+    var curve: SIMD2<Float> {
+        switch self {
+        case .off: SIMD2(0, 0)
+        case .subtle: SIMD2(0.06, 0.14)
+        case .vivid: SIMD2(0.12, 0.28)
+        case .cinema: SIMD2(0.18, 0.10)
+        }
+    }
+    var title: AppText {
+        switch self {
+        case .off: AppText("关闭", "Off")
+        case .subtle: AppText("轻微", "Subtle")
+        case .vivid: AppText("鲜艳", "Vivid")
+        case .cinema: AppText("电影", "Cinema")
+        }
     }
 }
 
@@ -71,6 +116,8 @@ struct SessionDraft: Sendable, Equatable {
     var windowResolution: WindowResolutionMode = .nativePixels
     var inputPreset: InputPreset = .hd1080
     var testSignal: TestSignal = .game30over60
+    /// Plays in the pattern's place. Not saved: the sandbox grants access to a chosen file for this run only.
+    var videoFile: URL?
     var contentMode: ContentMode = .automatic
     var interpolation: InterpolationStrategy = .double
     var backend: ProcessingBackend = .automatic
@@ -132,7 +179,7 @@ struct SessionDraft: Sendable, Equatable {
 
     var preservesRepeatedTransportCadence: Bool {
         contentMode == .automatic && interpolation == .double && presentationMode == .responsive
-            && (source == .captureCard || (source == .testPattern && testSignal.repeats == 2))
+            && (source == .captureCard || (source == .testPattern && (videoFile != nil || testSignal.repeats == 2)))
     }
 
     /// True when switching to `next` changes any setting relevant to the active input source.
@@ -158,6 +205,7 @@ struct SessionDraft: Sendable, Equatable {
             return windowSelectionID != other.windowSelectionID || windowSampling != other.windowSampling
                 || windowPreset != other.windowPreset || windowResolution != other.windowResolution
         case .testPattern:
+            if videoFile != nil || other.videoFile != nil { return videoFile != other.videoFile }
             return inputPreset != other.inputPreset || testSignal != other.testSignal
         }
     }
@@ -176,6 +224,7 @@ struct SessionDraft: Sendable, Equatable {
             return windowSelectionID == next.windowSelectionID && windowSampling == next.windowSampling
                 && windowPreset == next.windowPreset && windowResolution == next.windowResolution
         case .testPattern:
+            if videoFile != nil || next.videoFile != nil { return videoFile == next.videoFile }
             return inputPreset == next.inputPreset && testSignal == next.testSignal
         }
     }
@@ -225,6 +274,8 @@ struct SessionPreferences: Sendable, Equatable, Codable {
     var deviceID = ""
     var formatID = ""
     var preferredFormatByDeviceID: [String: String] = [:]
+    /// Format signature by card name. Survives another port, cable or USB speed.
+    var formatByCard: [String: String] = [:]
     var colorMode: InputColorMode = .automatic
     var hdrDisplayStyle: HDRDisplayStyle = .defaultStyle
     var systemHDRPolicy: SystemHDRPolicy = .fullscreen
@@ -247,7 +298,8 @@ struct SessionPreferences: Sendable, Equatable, Codable {
 
     init(
         draft: SessionDraft, audioControls: AudioPlaybackControls,
-        preferredDeviceID: String? = nil, preferredFormatByDeviceID: [String: String] = [:]
+        preferredDeviceID: String? = nil, preferredFormatByDeviceID: [String: String] = [:],
+        formatByCard: [String: String] = [:]
     ) {
         // Window sharing sessions do not persist across launches.
         source = draft.source == .window ? .captureCard : draft.source
@@ -260,6 +312,7 @@ struct SessionPreferences: Sendable, Equatable, Codable {
         deviceID = savedDeviceID
         formatID = !draft.formatID.isEmpty ? draft.formatID : (savedFormats[savedDeviceID] ?? "")
         self.preferredFormatByDeviceID = savedFormats
+        self.formatByCard = formatByCard
         colorMode = draft.colorMode
         hdrDisplayStyle = draft.hdrDisplayStyle
         systemHDRPolicy = draft.systemHDRPolicy
@@ -290,6 +343,7 @@ struct SessionPreferences: Sendable, Equatable, Codable {
         formatID = (try? container.decodeIfPresent(String.self, forKey: .formatID)) ?? ""
         preferredFormatByDeviceID =
             (try? container.decodeIfPresent([String: String].self, forKey: .preferredFormatByDeviceID)) ?? [:]
+        formatByCard = (try? container.decodeIfPresent([String: String].self, forKey: .formatByCard)) ?? [:]
         if !deviceID.isEmpty, !formatID.isEmpty, preferredFormatByDeviceID[deviceID] == nil {
             preferredFormatByDeviceID[deviceID] = formatID
         }
@@ -354,11 +408,12 @@ struct SessionPreferences: Sendable, Equatable, Codable {
     static func save(
         draft: SessionDraft, audioControls: AudioPlaybackControls,
         preferredDeviceID: String? = nil, preferredFormatByDeviceID: [String: String] = [:],
-        to defaults: UserDefaults
+        formatByCard: [String: String] = [:], to defaults: UserDefaults
     ) {
         let snapshot = Self(
             draft: draft, audioControls: audioControls,
-            preferredDeviceID: preferredDeviceID, preferredFormatByDeviceID: preferredFormatByDeviceID)
+            preferredDeviceID: preferredDeviceID, preferredFormatByDeviceID: preferredFormatByDeviceID,
+            formatByCard: formatByCard)
         guard let data = try? JSONEncoder().encode(snapshot) else { return }
         defaults.set(data, forKey: storageKey)
     }
@@ -714,6 +769,52 @@ struct BridgeSettings: Codable, Equatable, Sendable {
     var mode: Mode = .balanced
     var protectHUD = true
     var fastFallback = true
+    /// Selects the local LSFG 4 pack in Bridgeplay's place. Meaningful only while `enabled`.
+    var lsfg = false
+    var lsfgQuality: LSFGQuality = .balanced
+
+    enum Engine: Hashable { case rum, bridgeplay, lsfg }
+    var engine: Engine {
+        get { !enabled ? .rum : lsfg ? .lsfg : .bridgeplay }
+        set {
+            enabled = newValue != .rum
+            lsfg = newValue == .lsfg
+        }
+    }
+    var engineName: String { lsfg ? "LSFG 4" : "Bridgeplay" }
+}
+
+extension BridgeSettings {
+    // Preferences saved before LSFG existed lack its keys. They must keep their other values.
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        enabled = try c.decode(Bool.self, forKey: .enabled)
+        mode = try c.decode(Mode.self, forKey: .mode)
+        protectHUD = try c.decode(Bool.self, forKey: .protectHUD)
+        fastFallback = try c.decode(Bool.self, forKey: .fastFallback)
+        lsfg = try c.decodeIfPresent(Bool.self, forKey: .lsfg) ?? false
+        lsfgQuality = (try? c.decodeIfPresent(LSFGQuality.self, forKey: .lsfgQuality)) ?? .balanced
+    }
+}
+
+/// Size of LSFG's flow image. The picture itself always keeps the capture's full resolution.
+enum LSFGQuality: String, Codable, CaseIterable, Sendable {
+    case performance, balanced, quality
+    var flowHeight: Int {
+        switch self {
+        case .performance: 270
+        case .balanced: 540
+        case .quality: 720
+        }
+    }
+    var title: String {
+        switch self {
+        case .performance: "Performance"
+        case .balanced: "Balanced"
+        case .quality: "Quality"
+        }
+    }
 }
 
 enum HybridQuality: String, CaseIterable, Identifiable, Sendable, Codable {

@@ -236,6 +236,7 @@ actor FrameProcessor: VideoProcessingStage {
     private var plan: ProcessingPlan?
     private var processor: VTFrameProcessor?
     private var bridge: BridgeInterpolator?
+    private var lsfg: LSFGInterpolator?
     private var bridgeHDR = false
     private var flowInterpolator: FlowInterpolator?
     /// Automatic 1440p/4K 2×: native originals with VT midpoints from downscaled copies. Chosen over
@@ -282,6 +283,7 @@ actor FrameProcessor: VideoProcessingStage {
     var activeHybridLowFallbackCount: Int { hybridLowFallbackCount }
     var activeBackendObjectID: ObjectIdentifier? {
         if let hybrid { return ObjectIdentifier(hybrid) }
+        if let lsfg { return ObjectIdentifier(lsfg) }
         if let bridge { return ObjectIdentifier(bridge) }
         if let flowInterpolator { return ObjectIdentifier(flowInterpolator) }
         if let processor { return ObjectIdentifier(processor) }
@@ -340,13 +342,22 @@ actor FrameProcessor: VideoProcessingStage {
             $0.opticalFlowLatencies = OpticalFlowLatencies()
         }
         bridge = nil
+        lsfg = nil
         flowInterpolator = nil
         hybrid?.endSessions()
         hybrid = nil
         sourcePool = nil
         destinationPool = nil
         readOnlyOutputPool = nil
-        if settings.usesBridge && !bridgeHDR {
+        if settings.usesBridge && settings.bridge.lsfg {
+            // Without a pack, or for HDR and sizes that are not 16:9, the Rum engine below takes over.
+            if !bridgeHDR, let engine = try? LSFGInterpolator(size: size, quality: settings.bridge.lsfgQuality) {
+                lsfg = engine
+                let label = "LSFG 4 · " + settings.bridge.lsfgQuality.title
+                mailbox.mutate(generation) { $0.backend = AppText(label, label) }
+                return
+            }
+        } else if settings.usesBridge && !bridgeHDR {
             var options = settings.bridge
             if options.mode == .metalFX && plan.multiplier != 2 { options.mode = .balanced }
             if let engine = BridgeInterpolator(size: size, settings: options, multiplier: plan.multiplier) {
@@ -598,6 +609,7 @@ actor FrameProcessor: VideoProcessingStage {
             previous = nil
             submittedPair = false
             bridge?.reset()
+            lsfg?.reset()
             flowInterpolator?.reset()
             hybrid?.reset()
             fastPanGuard.reset()
@@ -641,7 +653,7 @@ actor FrameProcessor: VideoProcessingStage {
                         plan: plan))
             }
         }
-        if flowInterpolator != nil || hybrid != nil || bridge != nil {
+        if flowInterpolator != nil || hybrid != nil || bridge != nil || lsfg != nil {
             defer { previous = (frame, frame) }
             guard let previous else {
                 // Warm the first downscaled reference during the gap before frame B arrives.
@@ -685,10 +697,12 @@ actor FrameProcessor: VideoProcessingStage {
                 if !probe { emit(packet(endpoint, original: frame, generated: false, plan: plan)) }
                 return
             }
-            if let bridge {
+            if bridge != nil || lsfg != nil {
                 do {
-                    let frames = try bridge.interpolate(
-                        previous: previous.original, current: frame, phases: placements.map(\.phase))
+                    let phases = placements.map(\.phase)
+                    let frames =
+                        try lsfg?.interpolate(previous: previous.original, current: frame, phases: phases)
+                        ?? bridge?.interpolate(previous: previous.original, current: frame, phases: phases) ?? []
                     if !probe {
                         for (pixels, placement) in zip(frames, placements) {
                             let generated = VideoFrame(
@@ -699,7 +713,8 @@ actor FrameProcessor: VideoProcessingStage {
                     }
                 } catch {
                     // A transient allocation or GPU error must not stop capture or audio.
-                    bridge.reset()
+                    bridge?.reset()
+                    lsfg?.reset()
                 }
                 if !probe { emit(packet(endpoint, original: frame, generated: false, plan: plan)) }
                 completed = true
@@ -1620,7 +1635,7 @@ actor FrameProcessor: VideoProcessingStage {
                 presentation.resetTiming(retainingReadinessAt: nil)
                 mailbox.mutate(generation) { $0.phaseSamples = presentation.sampleCount }
             }
-            if bridge == nil && hybrid == nil && flowInterpolator == nil {
+            if bridge == nil && lsfg == nil && hybrid == nil && flowInterpolator == nil {
                 mailbox.mutate(generation) { $0.backend = updatedPlan.title }
             }
             resetting = false
@@ -1629,6 +1644,7 @@ actor FrameProcessor: VideoProcessingStage {
         processor?.endSession()
         processor = nil
         bridge = nil
+        lsfg = nil
         flowInterpolator = nil
         hybrid?.endSessions()
         hybrid = nil
@@ -1660,6 +1676,7 @@ actor FrameProcessor: VideoProcessingStage {
         processor?.endSession()
         processor = nil
         bridge = nil
+        lsfg = nil
         flowInterpolator = nil
         hybrid?.endSessions()
         hybrid = nil

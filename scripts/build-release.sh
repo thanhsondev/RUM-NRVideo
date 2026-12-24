@@ -16,6 +16,10 @@ codesign --verify --strict --deep "$product"
 stage="$(mktemp -d "$PWD/.build/package.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 ditto "$product" "$stage/$app"
+# A test build shows its full version, such as RUM_SEMANTIC_VERSION=1.2.0-beta.1. Tagged CI builds do the same.
+if [[ -n "${RUM_SEMANTIC_VERSION:-}" ]]; then
+    /usr/bin/plutil -replace RumSemanticVersion -string "$RUM_SEMANTIC_VERSION" "$stage/$app/Contents/Info.plist"
+fi
 ./scripts/embed-neural.sh "$stage/$app"
 ditto -c -k --sequesterRsrc --keepParent "$stage/$app" "$stage/Rum-macOS-arm64.zip"
 if [[ -e "dist/$app" ]]; then

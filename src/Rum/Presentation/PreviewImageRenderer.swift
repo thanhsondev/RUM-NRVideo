@@ -211,6 +211,7 @@ final class PreviewImageRenderer {
     var hdr10ReferencePQOverride: Bool?
     var spatialSymmetricSharpenOverride: Bool?
     var colorAdjustments: ColorAdjustments = .neutral
+    private var sharpening: Float { max(Self.globalRCASStrength, colorAdjustments.sharpness) }
     private var resolvedReferencePQ: Bool { hdr10ReferencePQOverride ?? Self.hdr10ReferencePQEnabled }
     /// The frame whose MetalFX output is still in the upscaler's output texture.
     private var spatialKey: Key?
@@ -794,7 +795,7 @@ final class PreviewImageRenderer {
         } else {
             ditherScale = 0
         }
-        let rcasStrength = suppressRCAS ? 0 : min(1, max(0, globalRCASOverride ?? Self.globalRCASStrength))
+        let rcasStrength = suppressRCAS ? 0 : min(1, max(0, globalRCASOverride ?? sharpening))
         let hdr10Deband = !suppressDeband
         let previewSpec: PreviewSpecialization?
         if !compare {
@@ -822,10 +823,14 @@ final class PreviewImageRenderer {
             throw PipelineError(AppText("无法编码 Metal 预览渲染", "Could not encode Metal preview rendering."))
         }
         let postFlags: Float = Float(hdr10Deband ? 2 : 0)
+        // The pass that feeds MetalFX stays neutral. The pass after it adjusts the picture once.
+        let picture = suppressRCAS ? ColorAdjustments.neutral : colorAdjustments
+        // The curve is made for display-coded SDR. PQ and linear EDR output keep their own tone.
+        let tone = pqOutput || linearEDROutput ? .zero : picture.look.curve
         var uniforms = PreviewUniforms(
             primary: primaryUniforms, original: originalUniforms,
             split: SIMD4<Float>(compare ? 1 : 0, floor(Float(destination.width) * 0.5), ditherScale, 0),
-            post: SIMD4<Float>(rcasStrength, postFlags, 0, 0), color: colorAdjustments.shaderVector)
+            post: SIMD4<Float>(lowHalf: SIMD2(rcasStrength, postFlags), highHalf: tone), color: picture.shaderVector)
         encoder.setRenderPipelineState(pipeline)
         encoder.setFragmentTexture(primary.primary, index: 0)
         encoder.setFragmentTexture(primary.chroma ?? primary.primary, index: 1)
@@ -989,9 +994,13 @@ final class PreviewImageRenderer {
             ditherScale = 0
         }
         let stabilizesSpatialDetail = frame.spatial
-        let rcasStrength = suppressRCAS ? 0 : min(1, max(0, globalRCASOverride ?? Self.globalRCASStrength))
+        let rcasStrength = suppressRCAS ? 0 : min(1, max(0, globalRCASOverride ?? sharpening))
         let hdr10Deband = !suppressDeband
         let postFlags: Float = Float(hdr10Deband ? 2 : 0)
+        // The pass that feeds MetalFX stays neutral. The pass after it adjusts the picture once.
+        let picture = suppressRCAS ? ColorAdjustments.neutral : colorAdjustments
+        // The curve is made for display-coded SDR. PQ and linear EDR output keep their own tone.
+        let tone = pqOutput || linearEDROutput ? .zero : picture.look.curve
         let identityLow = recipe.lowSize == recipe.inputSize
         let windowAA = primaryUniforms.fitMax.z > 0
         let hdrMode: UInt32 =
@@ -1164,7 +1173,7 @@ final class PreviewImageRenderer {
             weights: SIMD4<Float>(
                 recipe.phase, recipe.restoresStaticPixels ? 1 : 0, effectiveSharpenStrength,
                 Float(qualityFlags)),
-            post: SIMD4<Float>(rcasStrength, postFlags, 0, 0), color: colorAdjustments.shaderVector)
+            post: SIMD4<Float>(lowHalf: SIMD2(rcasStrength, postFlags), highHalf: tone), color: picture.shaderVector)
         encoder.setRenderPipelineState(pipeline)
         if recipe.isBGRA {
             encoder.setFragmentTexture(srcA.primary, index: 0)
@@ -1214,7 +1223,7 @@ final class PreviewImageRenderer {
     func prewarmPipelines(pixelFormats: [MTLPixelFormat] = [.bgr10a2Unorm, .bgra8Unorm]) {
         var seen: Set<UInt> = []
         let hdrBits = UInt32(Self.hdr10ShaderModeBits(referencePQ: resolvedReferencePQ))
-        let hasRCAS = (globalRCASOverride ?? Self.globalRCASStrength) > 0.001
+        let hasRCAS = (globalRCASOverride ?? sharpening) > 0.001
         for format in pixelFormats where seen.insert(format.rawValue).inserted {
             _ = try? renderPipeline(for: format, specialization: nil)
             let ditherEnabled = format == .bgra8Unorm || format == .bgr10a2Unorm || format == .rgb10a2Unorm

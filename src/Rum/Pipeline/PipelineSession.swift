@@ -104,9 +104,13 @@ actor PipelineSession {
         } else {
             switch settings.source {
             case .testPattern:
-                source = SyntheticVideoSource(
-                    size: settings.inputPreset.size, signal: settings.testSignal,
-                    mailbox: mailbox, generation: generation)
+                if let file = settings.videoFile {
+                    source = VideoFileSource(url: file, mailbox: mailbox, generation: generation)
+                } else {
+                    source = SyntheticVideoSource(
+                        size: settings.inputPreset.size, signal: settings.testSignal,
+                        mailbox: mailbox, generation: generation)
+                }
             case .window:
                 guard let windowSource, settings.windowSelectionID == windowSource.id else {
                     throw PipelineError(

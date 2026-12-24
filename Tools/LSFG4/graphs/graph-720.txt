@@ -1,0 +1,5239 @@
+# LSFG 4 pass graph, flow image height 720. From FGNG (github.com/Swordpdf/ps5-fgng), GPL-3.0-or-later.
+ngpack 1
+frame 2560 1440
+states 2
+block 0000000000000000000000000000000000000040000000000000000000000000 phase 20
+image NEWER rgba8 2560 1440 newer
+image SCRATCH rgba8 2560 1440 scratch
+image PYR[0] rgba8 1280 720 work
+image PYR[1] rgba8 640 360 work
+image PYR[2] rgba8 320 180 work
+image PYR[3] rgba8 160 90 work
+image PYR[4] rgba8 80 45 work
+image PYR[5] rgba8 40 23 work
+image PYR[6] rgba8 20 12 work
+image PYR[7] rgba8 10 6 work
+image SINK0.rgba8.10x6 rgba8 10 6 work
+image SINK1.rgba8.10x6 rgba8 10 6 work
+image TMP[7][0] rgba8 5 3 work
+image TMP[7][1] rgba8 5 3 work
+image TMP[7][2] rgba8 5 3 work
+image TMP[7][3] rgba8 5 3 work
+image TMP[7][4] rgba8 5 3 work
+image TMP[7][5] rgba8 5 3 work
+image TMP[8][0] rgba8 3 2 work
+image TMP[8][1] rgba8 3 2 work
+image TMP[8][2] rgba8 3 2 work
+image TMP[8][3] rgba8 3 2 work
+image TMP[8][4] rgba8 3 2 work
+image TMP[8][5] rgba8 3 2 work
+image TMP[8][6] rgba8 3 2 work
+image TMP[8][7] rgba8 3 2 work
+image FEAT[0][7][0] rgba8 3 2 work
+image FEAT[0][7][1] rgba8 3 2 work
+image FEAT[0][7][2] rgba8 3 2 work
+image FEAT[0][7][3] rgba8 3 2 work
+image TMP[6][0] rgba8 10 6 work
+image TMP[6][1] rgba8 10 6 work
+image TMP[6][2] rgba8 10 6 work
+image TMP[6][3] rgba8 10 6 work
+image TMP[6][4] rgba8 10 6 work
+image TMP[6][5] rgba8 10 6 work
+image TMP[7][6] rgba8 5 3 work
+image TMP[7][7] rgba8 5 3 work
+image FEAT[0][6][0] rgba8 5 3 work
+image FEAT[0][6][1] rgba8 5 3 work
+image FEAT[0][6][2] rgba8 5 3 work
+image FEAT[0][6][3] rgba8 5 3 work
+image TMP[5][0] rgba8 20 12 work
+image TMP[5][1] rgba8 20 12 work
+image TMP[5][2] rgba8 20 12 work
+image TMP[5][3] rgba8 20 12 work
+image TMP[5][4] rgba8 20 12 work
+image TMP[5][5] rgba8 20 12 work
+image TMP[6][6] rgba8 10 6 work
+image TMP[6][7] rgba8 10 6 work
+image FEAT[0][5][0] rgba8 10 6 work
+image FEAT[0][5][1] rgba8 10 6 work
+image FEAT[0][5][2] rgba8 10 6 work
+image FEAT[0][5][3] rgba8 10 6 work
+image TMP[4][0] rgba8 40 23 work
+image TMP[4][1] rgba8 40 23 work
+image TMP[4][2] rgba8 40 23 work
+image TMP[4][3] rgba8 40 23 work
+image TMP[4][4] rgba8 40 23 work
+image TMP[4][5] rgba8 40 23 work
+image TMP[5][6] rgba8 20 12 work
+image TMP[5][7] rgba8 20 12 work
+image FEAT[0][4][0] rgba8 20 12 work
+image FEAT[0][4][1] rgba8 20 12 work
+image FEAT[0][4][2] rgba8 20 12 work
+image FEAT[0][4][3] rgba8 20 12 work
+image TMP[3][0] rgba8 80 45 work
+image TMP[3][1] rgba8 80 45 work
+image TMP[3][2] rgba8 80 45 work
+image TMP[3][3] rgba8 80 45 work
+image TMP[3][4] rgba8 80 45 work
+image TMP[3][5] rgba8 80 45 work
+image TMP[4][6] rgba8 40 23 work
+image TMP[4][7] rgba8 40 23 work
+image FEAT[0][3][0] rgba8 40 23 work
+image FEAT[0][3][1] rgba8 40 23 work
+image FEAT[0][3][2] rgba8 40 23 work
+image FEAT[0][3][3] rgba8 40 23 work
+image TMP[2][0] rgba8 160 90 work
+image TMP[2][1] rgba8 160 90 work
+image TMP[2][2] rgba8 160 90 work
+image TMP[2][3] rgba8 160 90 work
+image TMP[2][4] rgba8 160 90 work
+image TMP[2][5] rgba8 160 90 work
+image TMP[3][6] rgba8 80 45 work
+image TMP[3][7] rgba8 80 45 work
+image FEAT[0][2][0] rgba8 80 45 work
+image FEAT[0][2][1] rgba8 80 45 work
+image FEAT[0][2][2] rgba8 80 45 work
+image FEAT[0][2][3] rgba8 80 45 work
+image TMP[1][0] rgba8 320 180 work
+image TMP[1][1] rgba8 320 180 work
+image TMP[1][2] rgba8 320 180 work
+image TMP[1][3] rgba8 320 180 work
+image TMP[1][4] rgba8 320 180 work
+image TMP[1][5] rgba8 320 180 work
+image TMP[2][6] rgba8 160 90 work
+image TMP[2][7] rgba8 160 90 work
+image FEAT[0][1][0] rgba8 160 90 work
+image FEAT[0][1][1] rgba8 160 90 work
+image FEAT[0][1][2] rgba8 160 90 work
+image FEAT[0][1][3] rgba8 160 90 work
+image TMP[0][0] rgba8 640 360 work
+image TMP[0][1] rgba8 640 360 work
+image TMP[0][2] rgba8 640 360 work
+image TMP[0][3] rgba8 640 360 work
+image HH[0][0] rgba8 640 360 work
+image HH[0][1] rgba8 640 360 work
+image TMP[1][6] rgba8 320 180 work
+image TMP[1][7] rgba8 320 180 work
+image FEAT[0][0][0] rgba8 320 180 work
+image FEAT[0][0][1] rgba8 320 180 work
+image FEAT[0][0][2] rgba8 320 180 work
+image FEAT[0][0][3] rgba8 320 180 work
+image HH[1][0] rgba8 640 360 work
+image HH[1][1] rgba8 640 360 work
+image UIS r16f 640 360 work
+image UIM r8 640 360 work
+image FEAT[1][7][0] rgba8 3 2 work
+image FEAT[1][7][1] rgba8 3 2 work
+image FEAT[1][7][2] rgba8 3 2 work
+image FEAT[1][7][3] rgba8 3 2 work
+image ZERO rgba8 1 1 work
+image TMP[9][0] rgba8 2 1 work
+image TMP[9][1] rgba8 2 1 work
+image TMP[9][2] rgba8 2 1 work
+image TMP[9][3] rgba8 2 1 work
+image TMP[9][4] rgba8 2 1 work
+image TMP[9][5] rgba8 2 1 work
+image TMP[9][6] rgba8 2 1 work
+image TMP[9][7] rgba8 2 1 work
+image FLOW_A[7] rg16f 3 2 work
+image FLOW_B[7] rg16f 3 2 work
+image SINK0.rgba8.3x2 rgba8 3 2 work
+image SINK1.rgba8.3x2 rgba8 3 2 work
+image MASK_E[7] r16f 3 2 work
+image MASK_G[7] r16f 3 2 work
+image MASK_F[7] r16f 3 2 work
+image MASK_H[7] r16f 3 2 work
+image FEAT[1][6][0] rgba8 5 3 work
+image FEAT[1][6][1] rgba8 5 3 work
+image FEAT[1][6][2] rgba8 5 3 work
+image FEAT[1][6][3] rgba8 5 3 work
+image FLOW_A[6] rg16f 5 3 work
+image FLOW_B[6] rg16f 5 3 work
+image SINK0.rgba8.5x3 rgba8 5 3 work
+image SINK1.rgba8.5x3 rgba8 5 3 work
+image MASK_E[6] r16f 5 3 work
+image MASK_G[6] r16f 5 3 work
+image MASK_F[6] r16f 5 3 work
+image MASK_H[6] r16f 5 3 work
+image FEAT[1][5][0] rgba8 10 6 work
+image FEAT[1][5][1] rgba8 10 6 work
+image FEAT[1][5][2] rgba8 10 6 work
+image FEAT[1][5][3] rgba8 10 6 work
+image FLOW_A[5] rg16f 10 6 work
+image FLOW_B[5] rg16f 10 6 work
+image MASK_E[5] r16f 10 6 work
+image MASK_G[5] r16f 10 6 work
+image MASK_F[5] r16f 10 6 work
+image MASK_H[5] r16f 10 6 work
+image FEAT[1][4][0] rgba8 20 12 work
+image FEAT[1][4][1] rgba8 20 12 work
+image FEAT[1][4][2] rgba8 20 12 work
+image FEAT[1][4][3] rgba8 20 12 work
+image FLOW_A[4] rg16f 20 12 work
+image FLOW_B[4] rg16f 20 12 work
+image SINK0.rgba8.20x12 rgba8 20 12 work
+image SINK1.rgba8.20x12 rgba8 20 12 work
+image MASK_E[4] r16f 20 12 work
+image MASK_G[4] r16f 20 12 work
+image MASK_F[4] r16f 20 12 work
+image MASK_H[4] r16f 20 12 work
+image FEAT[1][3][0] rgba8 40 23 work
+image FEAT[1][3][1] rgba8 40 23 work
+image FEAT[1][3][2] rgba8 40 23 work
+image FEAT[1][3][3] rgba8 40 23 work
+image FLOW_A[3] rg16f 40 23 work
+image FLOW_B[3] rg16f 40 23 work
+image SINK0.rgba8.40x23 rgba8 40 23 work
+image SINK1.rgba8.40x23 rgba8 40 23 work
+image MASK_E[3] r16f 40 23 work
+image MASK_G[3] r16f 40 23 work
+image MASK_F[3] r16f 40 23 work
+image MASK_H[3] r16f 40 23 work
+image FEAT[1][2][0] rgba8 80 45 work
+image FEAT[1][2][1] rgba8 80 45 work
+image FEAT[1][2][2] rgba8 80 45 work
+image FEAT[1][2][3] rgba8 80 45 work
+image FLOW_A[2] rg16f 80 45 work
+image FLOW_B[2] rg16f 80 45 work
+image FLOW_C[2] rg16f 80 45 work
+image FLOW_D[2] rg16f 80 45 work
+image SINK0.rgba8.80x45 rgba8 80 45 work
+image SINK1.rgba8.80x45 rgba8 80 45 work
+image MASK_E[2] r16f 80 45 work
+image MASK_G[2] r16f 80 45 work
+image MASK_F[2] r16f 80 45 work
+image MASK_H[2] r16f 80 45 work
+image FEAT[1][1][0] rgba8 160 90 work
+image FEAT[1][1][1] rgba8 160 90 work
+image FEAT[1][1][2] rgba8 160 90 work
+image FEAT[1][1][3] rgba8 160 90 work
+image FLOW_A[1] rg16f 160 90 work
+image FLOW_B[1] rg16f 160 90 work
+image FLOW_C[1] rg16f 160 90 work
+image FLOW_D[1] rg16f 160 90 work
+image SINK0.rgba8.160x90 rgba8 160 90 work
+image SINK1.rgba8.160x90 rgba8 160 90 work
+image MASK_E[1] r16f 160 90 work
+image MASK_G[1] r16f 160 90 work
+image MASK_F[1] r16f 160 90 work
+image MASK_H[1] r16f 160 90 work
+image FEAT[1][0][0] rgba8 320 180 work
+image FEAT[1][0][1] rgba8 320 180 work
+image FEAT[1][0][2] rgba8 320 180 work
+image FEAT[1][0][3] rgba8 320 180 work
+image FLOW_A[0] rg16f 320 180 work
+image FLOW_B[0] rg16f 320 180 work
+image FLOW_C[0] rg16f 320 180 work
+image FLOW_D[0] rg16f 320 180 work
+image SINK0.rgba8.320x180 rgba8 320 180 work
+image SINK1.rgba8.320x180 rgba8 320 180 work
+image MASK_E[0] r16f 320 180 work
+image MASK_G[0] r16f 320 180 work
+image MASK_F[0] r16f 320 180 work
+image MASK_H[0] r16f 320 180 work
+image WG r16f 320 180 work
+image WH r16f 320 180 work
+image OLDER rgba8 2560 1440 older
+image ADDED rgba8 2560 1440 added
+shader s401 lsfg_401 32 32 1
+shader s402 lsfg_402 8 8 1
+shader s416 lsfg_416 8 8 1
+shader s417 lsfg_417 8 8 1
+shader s418 lsfg_418 8 8 1
+shader s419 lsfg_419 8 8 1
+shader s420 lsfg_420 8 8 1
+shader s421 lsfg_421 8 8 1
+shader s427 lsfg_427 8 8 1
+shader s428 lsfg_428 8 8 1
+shader s429 lsfg_429 8 8 1
+shader s430 lsfg_430 8 8 1
+shader s431 lsfg_431 8 8 1
+shader s405 lsfg_405 8 4 1
+shader s406 lsfg_406 8 4 1
+shader s407 lsfg_407 8 4 1
+shader s408 lsfg_408 8 4 1
+shader s409 lsfg_409 8 4 1
+shader s432 lsfg_432 8 4 1
+shader s410 lsfg_410 8 4 1
+shader s422 lsfg_422 8 4 1
+shader s423 lsfg_423 8 4 1
+shader s424 lsfg_424 8 4 1
+shader s425 lsfg_425 8 4 1
+shader s426 lsfg_426 8 4 1
+shader s411 lsfg_411 8 4 1
+shader s412 lsfg_412 8 4 1
+shader s413 lsfg_413 8 4 1
+shader s414 lsfg_414 8 4 1
+shader s415 lsfg_415 8 4 1
+shader s403 lsfg_403 16 16 1
+shader s404 lsfg_404 16 16 1
+list real 0
+pass s401 40 23
+bind 0 block
+bind 1 read NEWER clamp linear
+bind 2 write SCRATCH
+bind 3 write PYR[0]
+bind 4 write PYR[1]
+bind 5 write PYR[2]
+bind 6 write PYR[3]
+bind 7 write PYR[4]
+bind 8 write PYR[5]
+bind 9 write PYR[6]
+pass s402 3 2
+bind 1 read PYR[6] clamp linear
+bind 2 write PYR[7]
+bind 3 write SINK0.rgba8.10x6
+bind 4 write SINK1.rgba8.10x6
+pass s416 1 1
+bind 1 read PYR[7] zero linear
+bind 2 write TMP[7][0]
+bind 3 write TMP[7][1]
+pass s417 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[7][2]
+bind 4 write TMP[7][3]
+pass s418 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+pass s419 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+bind 5 write TMP[8][2]
+bind 6 write TMP[8][3]
+pass s420 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[8][0] zero linear
+bind 4 read TMP[8][1] zero linear
+bind 5 read TMP[8][2] zero linear
+bind 6 read TMP[8][3] zero linear
+bind 7 write TMP[8][4]
+bind 8 write TMP[8][5]
+bind 9 write TMP[8][6]
+bind 10 write TMP[8][7]
+pass s421 1 1
+bind 1 read TMP[8][4] zero linear
+bind 2 read TMP[8][5] zero linear
+bind 3 read TMP[8][6] zero linear
+bind 4 read TMP[8][7] zero linear
+bind 5 write FEAT[0][7][0]
+bind 6 write FEAT[0][7][1]
+bind 7 write FEAT[0][7][2]
+bind 8 write FEAT[0][7][3]
+pass s416 2 1
+bind 1 read PYR[6] zero linear
+bind 2 write TMP[6][0]
+bind 3 write TMP[6][1]
+pass s417 2 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[6][2]
+bind 4 write TMP[6][3]
+pass s418 2 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+pass s419 1 1
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+bind 5 write TMP[7][2]
+bind 6 write TMP[7][3]
+pass s420 1 1
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[7][0] zero linear
+bind 4 read TMP[7][1] zero linear
+bind 5 read TMP[7][2] zero linear
+bind 6 read TMP[7][3] zero linear
+bind 7 write TMP[7][4]
+bind 8 write TMP[7][5]
+bind 9 write TMP[7][6]
+bind 10 write TMP[7][7]
+pass s421 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[7][6] zero linear
+bind 4 read TMP[7][7] zero linear
+bind 5 write FEAT[0][6][0]
+bind 6 write FEAT[0][6][1]
+bind 7 write FEAT[0][6][2]
+bind 8 write FEAT[0][6][3]
+pass s416 3 2
+bind 1 read PYR[5] zero linear
+bind 2 write TMP[5][0]
+bind 3 write TMP[5][1]
+pass s417 3 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[5][2]
+bind 4 write TMP[5][3]
+pass s418 3 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+pass s419 2 1
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+bind 5 write TMP[6][2]
+bind 6 write TMP[6][3]
+pass s420 2 1
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[6][0] zero linear
+bind 4 read TMP[6][1] zero linear
+bind 5 read TMP[6][2] zero linear
+bind 6 read TMP[6][3] zero linear
+bind 7 write TMP[6][4]
+bind 8 write TMP[6][5]
+bind 9 write TMP[6][6]
+bind 10 write TMP[6][7]
+pass s421 2 1
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[6][6] zero linear
+bind 4 read TMP[6][7] zero linear
+bind 5 write FEAT[0][5][0]
+bind 6 write FEAT[0][5][1]
+bind 7 write FEAT[0][5][2]
+bind 8 write FEAT[0][5][3]
+pass s416 5 3
+bind 1 read PYR[4] zero linear
+bind 2 write TMP[4][0]
+bind 3 write TMP[4][1]
+pass s417 5 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[4][2]
+bind 4 write TMP[4][3]
+pass s418 5 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+pass s419 3 2
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+bind 5 write TMP[5][2]
+bind 6 write TMP[5][3]
+pass s420 3 2
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[5][0] zero linear
+bind 4 read TMP[5][1] zero linear
+bind 5 read TMP[5][2] zero linear
+bind 6 read TMP[5][3] zero linear
+bind 7 write TMP[5][4]
+bind 8 write TMP[5][5]
+bind 9 write TMP[5][6]
+bind 10 write TMP[5][7]
+pass s421 3 2
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[5][6] zero linear
+bind 4 read TMP[5][7] zero linear
+bind 5 write FEAT[0][4][0]
+bind 6 write FEAT[0][4][1]
+bind 7 write FEAT[0][4][2]
+bind 8 write FEAT[0][4][3]
+pass s416 10 6
+bind 1 read PYR[3] zero linear
+bind 2 write TMP[3][0]
+bind 3 write TMP[3][1]
+pass s417 10 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[3][2]
+bind 4 write TMP[3][3]
+pass s418 10 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+pass s419 5 3
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+bind 5 write TMP[4][2]
+bind 6 write TMP[4][3]
+pass s420 5 3
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[4][0] zero linear
+bind 4 read TMP[4][1] zero linear
+bind 5 read TMP[4][2] zero linear
+bind 6 read TMP[4][3] zero linear
+bind 7 write TMP[4][4]
+bind 8 write TMP[4][5]
+bind 9 write TMP[4][6]
+bind 10 write TMP[4][7]
+pass s421 5 3
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write FEAT[0][3][0]
+bind 6 write FEAT[0][3][1]
+bind 7 write FEAT[0][3][2]
+bind 8 write FEAT[0][3][3]
+pass s416 20 12
+bind 1 read PYR[2] zero linear
+bind 2 write TMP[2][0]
+bind 3 write TMP[2][1]
+pass s417 20 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[2][2]
+bind 4 write TMP[2][3]
+pass s418 20 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+pass s419 10 6
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+bind 5 write TMP[3][2]
+bind 6 write TMP[3][3]
+pass s420 10 6
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[3][0] zero linear
+bind 4 read TMP[3][1] zero linear
+bind 5 read TMP[3][2] zero linear
+bind 6 read TMP[3][3] zero linear
+bind 7 write TMP[3][4]
+bind 8 write TMP[3][5]
+bind 9 write TMP[3][6]
+bind 10 write TMP[3][7]
+pass s421 10 6
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write FEAT[0][2][0]
+bind 6 write FEAT[0][2][1]
+bind 7 write FEAT[0][2][2]
+bind 8 write FEAT[0][2][3]
+pass s416 40 23
+bind 1 read PYR[1] zero linear
+bind 2 write TMP[1][0]
+bind 3 write TMP[1][1]
+pass s417 40 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[1][2]
+bind 4 write TMP[1][3]
+pass s418 40 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 write TMP[1][4]
+bind 6 write TMP[1][5]
+pass s419 20 12
+bind 1 read TMP[1][4] zero linear
+bind 2 read TMP[1][5] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+bind 5 write TMP[2][2]
+bind 6 write TMP[2][3]
+pass s420 20 12
+bind 1 read TMP[1][4] zero linear
+bind 2 read TMP[1][5] zero linear
+bind 3 read TMP[2][0] zero linear
+bind 4 read TMP[2][1] zero linear
+bind 5 read TMP[2][2] zero linear
+bind 6 read TMP[2][3] zero linear
+bind 7 write TMP[2][4]
+bind 8 write TMP[2][5]
+bind 9 write TMP[2][6]
+bind 10 write TMP[2][7]
+pass s421 20 12
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write FEAT[0][1][0]
+bind 6 write FEAT[0][1][1]
+bind 7 write FEAT[0][1][2]
+bind 8 write FEAT[0][1][3]
+pass s416 80 45
+bind 1 read PYR[0] zero linear
+bind 2 write TMP[0][0]
+bind 3 write TMP[0][1]
+pass s417 80 45
+bind 1 read TMP[0][0] zero linear
+bind 2 read TMP[0][1] zero linear
+bind 3 write TMP[0][2]
+bind 4 write TMP[0][3]
+pass s418 80 45
+bind 1 read TMP[0][0] zero linear
+bind 2 read TMP[0][1] zero linear
+bind 3 read TMP[0][2] zero linear
+bind 4 read TMP[0][3] zero linear
+bind 5 write HH[0][0]
+bind 6 write HH[0][1]
+pass s419 40 23
+bind 1 read HH[0][0] zero linear
+bind 2 read HH[0][1] zero linear
+bind 3 write TMP[1][0]
+bind 4 write TMP[1][1]
+bind 5 write TMP[1][2]
+bind 6 write TMP[1][3]
+pass s420 40 23
+bind 1 read HH[0][0] zero linear
+bind 2 read HH[0][1] zero linear
+bind 3 read TMP[1][0] zero linear
+bind 4 read TMP[1][1] zero linear
+bind 5 read TMP[1][2] zero linear
+bind 6 read TMP[1][3] zero linear
+bind 7 write TMP[1][4]
+bind 8 write TMP[1][5]
+bind 9 write TMP[1][6]
+bind 10 write TMP[1][7]
+pass s421 40 23
+bind 1 read TMP[1][4] zero linear
+bind 2 read TMP[1][5] zero linear
+bind 3 read TMP[1][6] zero linear
+bind 4 read TMP[1][7] zero linear
+bind 5 write FEAT[0][0][0]
+bind 6 write FEAT[0][0][1]
+bind 7 write FEAT[0][0][2]
+bind 8 write FEAT[0][0][3]
+pass s427 80 45
+bind 1 read HH[1][0] zero linear
+bind 2 read HH[1][1] zero linear
+bind 3 read HH[0][0] zero linear
+bind 4 read HH[0][1] zero linear
+bind 5 write TMP[0][0]
+bind 6 write TMP[0][1]
+pass s428 40 23
+bind 1 read TMP[0][0] zero linear
+bind 2 read TMP[0][1] zero linear
+bind 3 read UIS zero linear
+bind 4 write TMP[1][2]
+bind 5 write TMP[1][3]
+pass s429 40 23
+bind 1 read TMP[1][2] zero linear
+bind 2 read TMP[1][3] zero linear
+bind 3 write TMP[1][0]
+bind 4 write TMP[1][1]
+pass s430 40 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[1][2]
+bind 4 write TMP[1][3]
+pass s431 80 45
+bind 1 read TMP[1][2] zero linear
+bind 2 read TMP[1][3] zero linear
+bind 3 write UIM
+bind 4 write UIS
+pass s405 1 1
+bind 1 read FEAT[1][7][0] zero linear
+bind 2 read FEAT[1][7][1] zero linear
+bind 3 read FEAT[1][7][2] zero linear
+bind 4 read FEAT[1][7][3] zero linear
+bind 5 read FEAT[0][7][0] zero linear
+bind 6 read FEAT[0][7][1] zero linear
+bind 7 read FEAT[0][7][2] zero linear
+bind 8 read FEAT[0][7][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[8][0]
+bind 11 write TMP[8][1]
+bind 12 write TMP[8][2]
+pass s406 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 write TMP[9][0]
+bind 5 write TMP[9][1]
+bind 6 write TMP[9][2]
+bind 7 write TMP[9][3]
+pass s407 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s408 1 1
+bind 1 read TMP[9][4] zero linear
+bind 2 read TMP[9][5] zero linear
+bind 3 read TMP[9][6] zero linear
+bind 4 read TMP[9][7] zero linear
+bind 5 write TMP[9][0]
+bind 6 write TMP[9][1]
+bind 7 write TMP[9][2]
+bind 8 write TMP[9][3]
+pass s409 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s432 1 1
+bind 1 read TMP[9][4] clamp linear
+bind 2 read TMP[9][5] clamp linear
+bind 3 read TMP[9][6] clamp linear
+bind 4 read TMP[9][7] clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s410 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_A[7]
+pass s405 1 1
+bind 1 read FEAT[0][7][0] zero linear
+bind 2 read FEAT[0][7][1] zero linear
+bind 3 read FEAT[0][7][2] zero linear
+bind 4 read FEAT[0][7][3] zero linear
+bind 5 read FEAT[1][7][0] zero linear
+bind 6 read FEAT[1][7][1] zero linear
+bind 7 read FEAT[1][7][2] zero linear
+bind 8 read FEAT[1][7][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[8][0]
+bind 11 write TMP[8][1]
+bind 12 write TMP[8][2]
+pass s406 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 write TMP[9][0]
+bind 5 write TMP[9][1]
+bind 6 write TMP[9][2]
+bind 7 write TMP[9][3]
+pass s407 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s408 1 1
+bind 1 read TMP[9][4] zero linear
+bind 2 read TMP[9][5] zero linear
+bind 3 read TMP[9][6] zero linear
+bind 4 read TMP[9][7] zero linear
+bind 5 write TMP[9][0]
+bind 6 write TMP[9][1]
+bind 7 write TMP[9][2]
+bind 8 write TMP[9][3]
+pass s409 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s432 1 1
+bind 1 read TMP[9][4] clamp linear
+bind 2 read TMP[9][5] clamp linear
+bind 3 read TMP[9][6] clamp linear
+bind 4 read TMP[9][7] clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s410 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_B[7]
+pass s422 1 1
+bind 1 read FEAT[1][7][0] zero linear
+bind 2 read FEAT[1][7][1] zero linear
+bind 3 read FEAT[1][7][2] zero linear
+bind 4 read FEAT[1][7][3] zero linear
+bind 5 read FEAT[0][7][0] zero linear
+bind 6 read FEAT[0][7][1] zero linear
+bind 7 read FEAT[0][7][2] zero linear
+bind 8 read FEAT[0][7][3] zero linear
+bind 9 read FLOW_A[7] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[8][0]
+bind 12 write TMP[8][1]
+pass s423 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s424 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 write TMP[9][2]
+bind 4 write TMP[9][3]
+pass s425 1 1
+bind 1 read TMP[9][2] zero linear
+bind 2 read TMP[9][3] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s432 1 1
+bind 1 read TMP[9][0] clamp linear
+bind 2 read TMP[9][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write SINK0.rgba8.3x2
+bind 8 write SINK1.rgba8.3x2
+pass s426 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write MASK_E[7]
+bind 6 write MASK_G[7]
+pass s422 1 1
+bind 1 read FEAT[0][7][0] zero linear
+bind 2 read FEAT[0][7][1] zero linear
+bind 3 read FEAT[0][7][2] zero linear
+bind 4 read FEAT[0][7][3] zero linear
+bind 5 read FEAT[1][7][0] zero linear
+bind 6 read FEAT[1][7][1] zero linear
+bind 7 read FEAT[1][7][2] zero linear
+bind 8 read FEAT[1][7][3] zero linear
+bind 9 read FLOW_B[7] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[8][0]
+bind 12 write TMP[8][1]
+pass s423 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s424 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 write TMP[9][2]
+bind 4 write TMP[9][3]
+pass s425 1 1
+bind 1 read TMP[9][2] zero linear
+bind 2 read TMP[9][3] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s432 1 1
+bind 1 read TMP[9][0] clamp linear
+bind 2 read TMP[9][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write SINK0.rgba8.3x2
+bind 8 write SINK1.rgba8.3x2
+pass s426 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write MASK_F[7]
+bind 6 write MASK_H[7]
+pass s405 1 1
+bind 1 read FEAT[1][6][0] zero linear
+bind 2 read FEAT[1][6][1] zero linear
+bind 3 read FEAT[1][6][2] zero linear
+bind 4 read FEAT[1][6][3] zero linear
+bind 5 read FEAT[0][6][0] zero linear
+bind 6 read FEAT[0][6][1] zero linear
+bind 7 read FEAT[0][6][2] zero linear
+bind 8 read FEAT[0][6][3] zero linear
+bind 9 read FLOW_A[7] clamp linear
+bind 10 write TMP[7][0]
+bind 11 write TMP[7][1]
+bind 12 write TMP[7][2]
+pass s406 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 write TMP[8][0]
+bind 5 write TMP[8][1]
+bind 6 write TMP[8][2]
+bind 7 write TMP[8][3]
+pass s407 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s408 1 1
+bind 1 read TMP[8][4] zero linear
+bind 2 read TMP[8][5] zero linear
+bind 3 read TMP[8][6] zero linear
+bind 4 read TMP[8][7] zero linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s409 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s432 1 1
+bind 1 read TMP[8][4] clamp linear
+bind 2 read TMP[8][5] clamp linear
+bind 3 read TMP[8][6] clamp linear
+bind 4 read TMP[8][7] clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s410 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 read FLOW_A[7] clamp linear
+bind 6 write FLOW_A[6]
+pass s405 1 1
+bind 1 read FEAT[0][6][0] zero linear
+bind 2 read FEAT[0][6][1] zero linear
+bind 3 read FEAT[0][6][2] zero linear
+bind 4 read FEAT[0][6][3] zero linear
+bind 5 read FEAT[1][6][0] zero linear
+bind 6 read FEAT[1][6][1] zero linear
+bind 7 read FEAT[1][6][2] zero linear
+bind 8 read FEAT[1][6][3] zero linear
+bind 9 read FLOW_B[7] clamp linear
+bind 10 write TMP[7][0]
+bind 11 write TMP[7][1]
+bind 12 write TMP[7][2]
+pass s406 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 write TMP[8][0]
+bind 5 write TMP[8][1]
+bind 6 write TMP[8][2]
+bind 7 write TMP[8][3]
+pass s407 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s408 1 1
+bind 1 read TMP[8][4] zero linear
+bind 2 read TMP[8][5] zero linear
+bind 3 read TMP[8][6] zero linear
+bind 4 read TMP[8][7] zero linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s409 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s432 1 1
+bind 1 read TMP[8][4] clamp linear
+bind 2 read TMP[8][5] clamp linear
+bind 3 read TMP[8][6] clamp linear
+bind 4 read TMP[8][7] clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s410 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 read FLOW_B[7] clamp linear
+bind 6 write FLOW_B[6]
+pass s422 1 1
+bind 1 read FEAT[1][6][0] zero linear
+bind 2 read FEAT[1][6][1] zero linear
+bind 3 read FEAT[1][6][2] zero linear
+bind 4 read FEAT[1][6][3] zero linear
+bind 5 read FEAT[0][6][0] zero linear
+bind 6 read FEAT[0][6][1] zero linear
+bind 7 read FEAT[0][6][2] zero linear
+bind 8 read FEAT[0][6][3] zero linear
+bind 9 read FLOW_A[6] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[7][0]
+bind 12 write TMP[7][1]
+pass s423 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s424 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[8][2]
+bind 4 write TMP[8][3]
+pass s425 1 1
+bind 1 read TMP[8][2] zero linear
+bind 2 read TMP[8][3] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s432 1 1
+bind 1 read TMP[8][0] clamp linear
+bind 2 read TMP[8][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write SINK0.rgba8.5x3
+bind 8 write SINK1.rgba8.5x3
+pass s426 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read MASK_E[7] clamp linear
+bind 4 read MASK_G[7] clamp linear
+bind 5 write MASK_E[6]
+bind 6 write MASK_G[6]
+pass s422 1 1
+bind 1 read FEAT[0][6][0] zero linear
+bind 2 read FEAT[0][6][1] zero linear
+bind 3 read FEAT[0][6][2] zero linear
+bind 4 read FEAT[0][6][3] zero linear
+bind 5 read FEAT[1][6][0] zero linear
+bind 6 read FEAT[1][6][1] zero linear
+bind 7 read FEAT[1][6][2] zero linear
+bind 8 read FEAT[1][6][3] zero linear
+bind 9 read FLOW_B[6] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[7][0]
+bind 12 write TMP[7][1]
+pass s423 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s424 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[8][2]
+bind 4 write TMP[8][3]
+pass s425 1 1
+bind 1 read TMP[8][2] zero linear
+bind 2 read TMP[8][3] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s432 1 1
+bind 1 read TMP[8][0] clamp linear
+bind 2 read TMP[8][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write SINK0.rgba8.5x3
+bind 8 write SINK1.rgba8.5x3
+pass s426 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read MASK_F[7] clamp linear
+bind 4 read MASK_H[7] clamp linear
+bind 5 write MASK_F[6]
+bind 6 write MASK_H[6]
+pass s405 2 2
+bind 1 read FEAT[1][5][0] zero linear
+bind 2 read FEAT[1][5][1] zero linear
+bind 3 read FEAT[1][5][2] zero linear
+bind 4 read FEAT[1][5][3] zero linear
+bind 5 read FEAT[0][5][0] zero linear
+bind 6 read FEAT[0][5][1] zero linear
+bind 7 read FEAT[0][5][2] zero linear
+bind 8 read FEAT[0][5][3] zero linear
+bind 9 read FLOW_A[6] clamp linear
+bind 10 write TMP[6][0]
+bind 11 write TMP[6][1]
+bind 12 write TMP[6][2]
+pass s406 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 write TMP[7][0]
+bind 5 write TMP[7][1]
+bind 6 write TMP[7][2]
+bind 7 write TMP[7][3]
+pass s407 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s408 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[7][6] zero linear
+bind 4 read TMP[7][7] zero linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s409 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s432 2 2
+bind 1 read TMP[7][4] clamp linear
+bind 2 read TMP[7][5] clamp linear
+bind 3 read TMP[7][6] clamp linear
+bind 4 read TMP[7][7] clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s410 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 read FLOW_A[6] clamp linear
+bind 6 write FLOW_A[5]
+pass s405 2 2
+bind 1 read FEAT[0][5][0] zero linear
+bind 2 read FEAT[0][5][1] zero linear
+bind 3 read FEAT[0][5][2] zero linear
+bind 4 read FEAT[0][5][3] zero linear
+bind 5 read FEAT[1][5][0] zero linear
+bind 6 read FEAT[1][5][1] zero linear
+bind 7 read FEAT[1][5][2] zero linear
+bind 8 read FEAT[1][5][3] zero linear
+bind 9 read FLOW_B[6] clamp linear
+bind 10 write TMP[6][0]
+bind 11 write TMP[6][1]
+bind 12 write TMP[6][2]
+pass s406 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 write TMP[7][0]
+bind 5 write TMP[7][1]
+bind 6 write TMP[7][2]
+bind 7 write TMP[7][3]
+pass s407 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s408 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[7][6] zero linear
+bind 4 read TMP[7][7] zero linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s409 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s432 2 2
+bind 1 read TMP[7][4] clamp linear
+bind 2 read TMP[7][5] clamp linear
+bind 3 read TMP[7][6] clamp linear
+bind 4 read TMP[7][7] clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s410 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 read FLOW_B[6] clamp linear
+bind 6 write FLOW_B[5]
+pass s422 2 2
+bind 1 read FEAT[1][5][0] zero linear
+bind 2 read FEAT[1][5][1] zero linear
+bind 3 read FEAT[1][5][2] zero linear
+bind 4 read FEAT[1][5][3] zero linear
+bind 5 read FEAT[0][5][0] zero linear
+bind 6 read FEAT[0][5][1] zero linear
+bind 7 read FEAT[0][5][2] zero linear
+bind 8 read FEAT[0][5][3] zero linear
+bind 9 read FLOW_A[5] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[6][0]
+bind 12 write TMP[6][1]
+pass s423 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s424 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[7][2]
+bind 4 write TMP[7][3]
+pass s425 1 1
+bind 1 read TMP[7][2] zero linear
+bind 2 read TMP[7][3] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s432 2 2
+bind 1 read TMP[7][0] clamp linear
+bind 2 read TMP[7][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write SINK0.rgba8.10x6
+bind 8 write SINK1.rgba8.10x6
+pass s426 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read MASK_E[6] clamp linear
+bind 4 read MASK_G[6] clamp linear
+bind 5 write MASK_E[5]
+bind 6 write MASK_G[5]
+pass s422 2 2
+bind 1 read FEAT[0][5][0] zero linear
+bind 2 read FEAT[0][5][1] zero linear
+bind 3 read FEAT[0][5][2] zero linear
+bind 4 read FEAT[0][5][3] zero linear
+bind 5 read FEAT[1][5][0] zero linear
+bind 6 read FEAT[1][5][1] zero linear
+bind 7 read FEAT[1][5][2] zero linear
+bind 8 read FEAT[1][5][3] zero linear
+bind 9 read FLOW_B[5] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[6][0]
+bind 12 write TMP[6][1]
+pass s423 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s424 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[7][2]
+bind 4 write TMP[7][3]
+pass s425 1 1
+bind 1 read TMP[7][2] zero linear
+bind 2 read TMP[7][3] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s432 2 2
+bind 1 read TMP[7][0] clamp linear
+bind 2 read TMP[7][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write SINK0.rgba8.10x6
+bind 8 write SINK1.rgba8.10x6
+pass s426 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read MASK_F[6] clamp linear
+bind 4 read MASK_H[6] clamp linear
+bind 5 write MASK_F[5]
+bind 6 write MASK_H[5]
+pass s405 3 3
+bind 1 read FEAT[1][4][0] zero linear
+bind 2 read FEAT[1][4][1] zero linear
+bind 3 read FEAT[1][4][2] zero linear
+bind 4 read FEAT[1][4][3] zero linear
+bind 5 read FEAT[0][4][0] zero linear
+bind 6 read FEAT[0][4][1] zero linear
+bind 7 read FEAT[0][4][2] zero linear
+bind 8 read FEAT[0][4][3] zero linear
+bind 9 read FLOW_A[5] clamp linear
+bind 10 write TMP[5][0]
+bind 11 write TMP[5][1]
+bind 12 write TMP[5][2]
+pass s406 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 write TMP[6][0]
+bind 5 write TMP[6][1]
+bind 6 write TMP[6][2]
+bind 7 write TMP[6][3]
+pass s407 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s408 2 2
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[6][6] zero linear
+bind 4 read TMP[6][7] zero linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s409 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s432 3 3
+bind 1 read TMP[6][4] clamp linear
+bind 2 read TMP[6][5] clamp linear
+bind 3 read TMP[6][6] clamp linear
+bind 4 read TMP[6][7] clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s410 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 read FLOW_A[5] clamp linear
+bind 6 write FLOW_A[4]
+pass s405 3 3
+bind 1 read FEAT[0][4][0] zero linear
+bind 2 read FEAT[0][4][1] zero linear
+bind 3 read FEAT[0][4][2] zero linear
+bind 4 read FEAT[0][4][3] zero linear
+bind 5 read FEAT[1][4][0] zero linear
+bind 6 read FEAT[1][4][1] zero linear
+bind 7 read FEAT[1][4][2] zero linear
+bind 8 read FEAT[1][4][3] zero linear
+bind 9 read FLOW_B[5] clamp linear
+bind 10 write TMP[5][0]
+bind 11 write TMP[5][1]
+bind 12 write TMP[5][2]
+pass s406 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 write TMP[6][0]
+bind 5 write TMP[6][1]
+bind 6 write TMP[6][2]
+bind 7 write TMP[6][3]
+pass s407 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s408 2 2
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[6][6] zero linear
+bind 4 read TMP[6][7] zero linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s409 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s432 3 3
+bind 1 read TMP[6][4] clamp linear
+bind 2 read TMP[6][5] clamp linear
+bind 3 read TMP[6][6] clamp linear
+bind 4 read TMP[6][7] clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s410 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 read FLOW_B[5] clamp linear
+bind 6 write FLOW_B[4]
+pass s422 3 3
+bind 1 read FEAT[1][4][0] zero linear
+bind 2 read FEAT[1][4][1] zero linear
+bind 3 read FEAT[1][4][2] zero linear
+bind 4 read FEAT[1][4][3] zero linear
+bind 5 read FEAT[0][4][0] zero linear
+bind 6 read FEAT[0][4][1] zero linear
+bind 7 read FEAT[0][4][2] zero linear
+bind 8 read FEAT[0][4][3] zero linear
+bind 9 read FLOW_A[4] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[5][0]
+bind 12 write TMP[5][1]
+pass s423 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s424 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[6][2]
+bind 4 write TMP[6][3]
+pass s425 2 2
+bind 1 read TMP[6][2] zero linear
+bind 2 read TMP[6][3] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s432 3 3
+bind 1 read TMP[6][0] clamp linear
+bind 2 read TMP[6][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write SINK0.rgba8.20x12
+bind 8 write SINK1.rgba8.20x12
+pass s426 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read MASK_E[5] clamp linear
+bind 4 read MASK_G[5] clamp linear
+bind 5 write MASK_E[4]
+bind 6 write MASK_G[4]
+pass s422 3 3
+bind 1 read FEAT[0][4][0] zero linear
+bind 2 read FEAT[0][4][1] zero linear
+bind 3 read FEAT[0][4][2] zero linear
+bind 4 read FEAT[0][4][3] zero linear
+bind 5 read FEAT[1][4][0] zero linear
+bind 6 read FEAT[1][4][1] zero linear
+bind 7 read FEAT[1][4][2] zero linear
+bind 8 read FEAT[1][4][3] zero linear
+bind 9 read FLOW_B[4] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[5][0]
+bind 12 write TMP[5][1]
+pass s423 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s424 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[6][2]
+bind 4 write TMP[6][3]
+pass s425 2 2
+bind 1 read TMP[6][2] zero linear
+bind 2 read TMP[6][3] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s432 3 3
+bind 1 read TMP[6][0] clamp linear
+bind 2 read TMP[6][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write SINK0.rgba8.20x12
+bind 8 write SINK1.rgba8.20x12
+pass s426 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read MASK_F[5] clamp linear
+bind 4 read MASK_H[5] clamp linear
+bind 5 write MASK_F[4]
+bind 6 write MASK_H[4]
+pass s405 5 6
+bind 1 read FEAT[1][3][0] zero linear
+bind 2 read FEAT[1][3][1] zero linear
+bind 3 read FEAT[1][3][2] zero linear
+bind 4 read FEAT[1][3][3] zero linear
+bind 5 read FEAT[0][3][0] zero linear
+bind 6 read FEAT[0][3][1] zero linear
+bind 7 read FEAT[0][3][2] zero linear
+bind 8 read FEAT[0][3][3] zero linear
+bind 9 read FLOW_A[4] clamp linear
+bind 10 write TMP[4][0]
+bind 11 write TMP[4][1]
+bind 12 write TMP[4][2]
+pass s406 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 write TMP[5][0]
+bind 5 write TMP[5][1]
+bind 6 write TMP[5][2]
+bind 7 write TMP[5][3]
+pass s407 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s408 3 3
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[5][6] zero linear
+bind 4 read TMP[5][7] zero linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s409 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s432 5 6
+bind 1 read TMP[5][4] clamp linear
+bind 2 read TMP[5][5] clamp linear
+bind 3 read TMP[5][6] clamp linear
+bind 4 read TMP[5][7] clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s410 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 read FLOW_A[4] clamp linear
+bind 6 write FLOW_A[3]
+pass s405 5 6
+bind 1 read FEAT[0][3][0] zero linear
+bind 2 read FEAT[0][3][1] zero linear
+bind 3 read FEAT[0][3][2] zero linear
+bind 4 read FEAT[0][3][3] zero linear
+bind 5 read FEAT[1][3][0] zero linear
+bind 6 read FEAT[1][3][1] zero linear
+bind 7 read FEAT[1][3][2] zero linear
+bind 8 read FEAT[1][3][3] zero linear
+bind 9 read FLOW_B[4] clamp linear
+bind 10 write TMP[4][0]
+bind 11 write TMP[4][1]
+bind 12 write TMP[4][2]
+pass s406 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 write TMP[5][0]
+bind 5 write TMP[5][1]
+bind 6 write TMP[5][2]
+bind 7 write TMP[5][3]
+pass s407 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s408 3 3
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[5][6] zero linear
+bind 4 read TMP[5][7] zero linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s409 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s432 5 6
+bind 1 read TMP[5][4] clamp linear
+bind 2 read TMP[5][5] clamp linear
+bind 3 read TMP[5][6] clamp linear
+bind 4 read TMP[5][7] clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s410 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 read FLOW_B[4] clamp linear
+bind 6 write FLOW_B[3]
+pass s422 5 6
+bind 1 read FEAT[1][3][0] zero linear
+bind 2 read FEAT[1][3][1] zero linear
+bind 3 read FEAT[1][3][2] zero linear
+bind 4 read FEAT[1][3][3] zero linear
+bind 5 read FEAT[0][3][0] zero linear
+bind 6 read FEAT[0][3][1] zero linear
+bind 7 read FEAT[0][3][2] zero linear
+bind 8 read FEAT[0][3][3] zero linear
+bind 9 read FLOW_A[3] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[4][0]
+bind 12 write TMP[4][1]
+pass s423 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s424 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[5][2]
+bind 4 write TMP[5][3]
+pass s425 3 3
+bind 1 read TMP[5][2] zero linear
+bind 2 read TMP[5][3] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s432 5 6
+bind 1 read TMP[5][0] clamp linear
+bind 2 read TMP[5][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write SINK0.rgba8.40x23
+bind 8 write SINK1.rgba8.40x23
+pass s426 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read MASK_E[4] clamp linear
+bind 4 read MASK_G[4] clamp linear
+bind 5 write MASK_E[3]
+bind 6 write MASK_G[3]
+pass s422 5 6
+bind 1 read FEAT[0][3][0] zero linear
+bind 2 read FEAT[0][3][1] zero linear
+bind 3 read FEAT[0][3][2] zero linear
+bind 4 read FEAT[0][3][3] zero linear
+bind 5 read FEAT[1][3][0] zero linear
+bind 6 read FEAT[1][3][1] zero linear
+bind 7 read FEAT[1][3][2] zero linear
+bind 8 read FEAT[1][3][3] zero linear
+bind 9 read FLOW_B[3] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[4][0]
+bind 12 write TMP[4][1]
+pass s423 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s424 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[5][2]
+bind 4 write TMP[5][3]
+pass s425 3 3
+bind 1 read TMP[5][2] zero linear
+bind 2 read TMP[5][3] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s432 5 6
+bind 1 read TMP[5][0] clamp linear
+bind 2 read TMP[5][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write SINK0.rgba8.40x23
+bind 8 write SINK1.rgba8.40x23
+pass s426 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read MASK_F[4] clamp linear
+bind 4 read MASK_H[4] clamp linear
+bind 5 write MASK_F[3]
+bind 6 write MASK_H[3]
+pass s405 10 12
+bind 1 read FEAT[1][2][0] zero linear
+bind 2 read FEAT[1][2][1] zero linear
+bind 3 read FEAT[1][2][2] zero linear
+bind 4 read FEAT[1][2][3] zero linear
+bind 5 read FEAT[0][2][0] zero linear
+bind 6 read FEAT[0][2][1] zero linear
+bind 7 read FEAT[0][2][2] zero linear
+bind 8 read FEAT[0][2][3] zero linear
+bind 9 read FLOW_A[3] clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+pass s406 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 write TMP[4][0]
+bind 5 write TMP[4][1]
+bind 6 write TMP[4][2]
+bind 7 write TMP[4][3]
+pass s407 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s408 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s409 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s432 10 12
+bind 1 read TMP[4][4] clamp linear
+bind 2 read TMP[4][5] clamp linear
+bind 3 read TMP[4][6] clamp linear
+bind 4 read TMP[4][7] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s410 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read FLOW_A[3] clamp linear
+bind 6 write FLOW_A[2]
+pass s405 10 12
+bind 1 read FEAT[0][2][0] zero linear
+bind 2 read FEAT[0][2][1] zero linear
+bind 3 read FEAT[0][2][2] zero linear
+bind 4 read FEAT[0][2][3] zero linear
+bind 5 read FEAT[1][2][0] zero linear
+bind 6 read FEAT[1][2][1] zero linear
+bind 7 read FEAT[1][2][2] zero linear
+bind 8 read FEAT[1][2][3] zero linear
+bind 9 read FLOW_B[3] clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+pass s406 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 write TMP[4][0]
+bind 5 write TMP[4][1]
+bind 6 write TMP[4][2]
+bind 7 write TMP[4][3]
+pass s407 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s408 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s409 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s432 10 12
+bind 1 read TMP[4][4] clamp linear
+bind 2 read TMP[4][5] clamp linear
+bind 3 read TMP[4][6] clamp linear
+bind 4 read TMP[4][7] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s410 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read FLOW_B[3] clamp linear
+bind 6 write FLOW_B[2]
+pass s411 10 12
+bind 1 read FEAT[1][2][0] zero linear
+bind 2 read FEAT[1][2][1] zero linear
+bind 3 read FEAT[1][2][2] zero linear
+bind 4 read FEAT[1][2][3] zero linear
+bind 5 read FEAT[0][2][0] zero linear
+bind 6 read FEAT[0][2][1] zero linear
+bind 7 read FEAT[0][2][2] zero linear
+bind 8 read FEAT[0][2][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+bind 13 write TMP[3][3]
+pass s412 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s413 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s414 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read TMP[4][2] clamp linear
+bind 4 read TMP[4][3] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s415 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_C[2]
+pass s411 10 12
+bind 1 read FEAT[0][2][0] zero linear
+bind 2 read FEAT[0][2][1] zero linear
+bind 3 read FEAT[0][2][2] zero linear
+bind 4 read FEAT[0][2][3] zero linear
+bind 5 read FEAT[1][2][0] zero linear
+bind 6 read FEAT[1][2][1] zero linear
+bind 7 read FEAT[1][2][2] zero linear
+bind 8 read FEAT[1][2][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+bind 13 write TMP[3][3]
+pass s412 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s413 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s414 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read TMP[4][2] clamp linear
+bind 4 read TMP[4][3] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s415 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_D[2]
+pass s422 10 12
+bind 1 read FEAT[1][2][0] zero linear
+bind 2 read FEAT[1][2][1] zero linear
+bind 3 read FEAT[1][2][2] zero linear
+bind 4 read FEAT[1][2][3] zero linear
+bind 5 read FEAT[0][2][0] zero linear
+bind 6 read FEAT[0][2][1] zero linear
+bind 7 read FEAT[0][2][2] zero linear
+bind 8 read FEAT[0][2][3] zero linear
+bind 9 read FLOW_A[2] clamp linear
+bind 10 read FLOW_C[2] clamp linear
+bind 11 write TMP[3][0]
+bind 12 write TMP[3][1]
+pass s423 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s424 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[4][2]
+bind 4 write TMP[4][3]
+pass s425 5 6
+bind 1 read TMP[4][2] zero linear
+bind 2 read TMP[4][3] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write SINK0.rgba8.80x45
+bind 8 write SINK1.rgba8.80x45
+pass s426 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read MASK_E[3] clamp linear
+bind 4 read MASK_G[3] clamp linear
+bind 5 write MASK_E[2]
+bind 6 write MASK_G[2]
+pass s422 10 12
+bind 1 read FEAT[0][2][0] zero linear
+bind 2 read FEAT[0][2][1] zero linear
+bind 3 read FEAT[0][2][2] zero linear
+bind 4 read FEAT[0][2][3] zero linear
+bind 5 read FEAT[1][2][0] zero linear
+bind 6 read FEAT[1][2][1] zero linear
+bind 7 read FEAT[1][2][2] zero linear
+bind 8 read FEAT[1][2][3] zero linear
+bind 9 read FLOW_B[2] clamp linear
+bind 10 read FLOW_D[2] clamp linear
+bind 11 write TMP[3][0]
+bind 12 write TMP[3][1]
+pass s423 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s424 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[4][2]
+bind 4 write TMP[4][3]
+pass s425 5 6
+bind 1 read TMP[4][2] zero linear
+bind 2 read TMP[4][3] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write SINK0.rgba8.80x45
+bind 8 write SINK1.rgba8.80x45
+pass s426 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read MASK_F[3] clamp linear
+bind 4 read MASK_H[3] clamp linear
+bind 5 write MASK_F[2]
+bind 6 write MASK_H[2]
+pass s405 20 23
+bind 1 read FEAT[1][1][0] zero linear
+bind 2 read FEAT[1][1][1] zero linear
+bind 3 read FEAT[1][1][2] zero linear
+bind 4 read FEAT[1][1][3] zero linear
+bind 5 read FEAT[0][1][0] zero linear
+bind 6 read FEAT[0][1][1] zero linear
+bind 7 read FEAT[0][1][2] zero linear
+bind 8 read FEAT[0][1][3] zero linear
+bind 9 read FLOW_A[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+pass s406 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 write TMP[3][0]
+bind 5 write TMP[3][1]
+bind 6 write TMP[3][2]
+bind 7 write TMP[3][3]
+pass s407 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s408 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s409 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s432 20 23
+bind 1 read TMP[3][4] clamp linear
+bind 2 read TMP[3][5] clamp linear
+bind 3 read TMP[3][6] clamp linear
+bind 4 read TMP[3][7] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s410 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_A[2] clamp linear
+bind 6 write FLOW_A[1]
+pass s405 20 23
+bind 1 read FEAT[0][1][0] zero linear
+bind 2 read FEAT[0][1][1] zero linear
+bind 3 read FEAT[0][1][2] zero linear
+bind 4 read FEAT[0][1][3] zero linear
+bind 5 read FEAT[1][1][0] zero linear
+bind 6 read FEAT[1][1][1] zero linear
+bind 7 read FEAT[1][1][2] zero linear
+bind 8 read FEAT[1][1][3] zero linear
+bind 9 read FLOW_B[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+pass s406 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 write TMP[3][0]
+bind 5 write TMP[3][1]
+bind 6 write TMP[3][2]
+bind 7 write TMP[3][3]
+pass s407 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s408 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s409 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s432 20 23
+bind 1 read TMP[3][4] clamp linear
+bind 2 read TMP[3][5] clamp linear
+bind 3 read TMP[3][6] clamp linear
+bind 4 read TMP[3][7] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s410 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_B[2] clamp linear
+bind 6 write FLOW_B[1]
+pass s411 20 23
+bind 1 read FEAT[1][1][0] zero linear
+bind 2 read FEAT[1][1][1] zero linear
+bind 3 read FEAT[1][1][2] zero linear
+bind 4 read FEAT[1][1][3] zero linear
+bind 5 read FEAT[0][1][0] zero linear
+bind 6 read FEAT[0][1][1] zero linear
+bind 7 read FEAT[0][1][2] zero linear
+bind 8 read FEAT[0][1][3] zero linear
+bind 9 read FLOW_C[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+bind 13 write TMP[2][3]
+pass s412 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s413 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s414 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read TMP[3][2] clamp linear
+bind 4 read TMP[3][3] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s415 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_C[2] clamp linear
+bind 6 write FLOW_C[1]
+pass s411 20 23
+bind 1 read FEAT[0][1][0] zero linear
+bind 2 read FEAT[0][1][1] zero linear
+bind 3 read FEAT[0][1][2] zero linear
+bind 4 read FEAT[0][1][3] zero linear
+bind 5 read FEAT[1][1][0] zero linear
+bind 6 read FEAT[1][1][1] zero linear
+bind 7 read FEAT[1][1][2] zero linear
+bind 8 read FEAT[1][1][3] zero linear
+bind 9 read FLOW_D[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+bind 13 write TMP[2][3]
+pass s412 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s413 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s414 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read TMP[3][2] clamp linear
+bind 4 read TMP[3][3] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s415 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_D[2] clamp linear
+bind 6 write FLOW_D[1]
+pass s422 20 23
+bind 1 read FEAT[1][1][0] zero linear
+bind 2 read FEAT[1][1][1] zero linear
+bind 3 read FEAT[1][1][2] zero linear
+bind 4 read FEAT[1][1][3] zero linear
+bind 5 read FEAT[0][1][0] zero linear
+bind 6 read FEAT[0][1][1] zero linear
+bind 7 read FEAT[0][1][2] zero linear
+bind 8 read FEAT[0][1][3] zero linear
+bind 9 read FLOW_A[1] clamp linear
+bind 10 read FLOW_C[1] clamp linear
+bind 11 write TMP[2][0]
+bind 12 write TMP[2][1]
+pass s423 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s424 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[3][2]
+bind 4 write TMP[3][3]
+pass s425 10 12
+bind 1 read TMP[3][2] zero linear
+bind 2 read TMP[3][3] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write SINK0.rgba8.160x90
+bind 8 write SINK1.rgba8.160x90
+pass s426 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read MASK_E[2] clamp linear
+bind 4 read MASK_G[2] clamp linear
+bind 5 write MASK_E[1]
+bind 6 write MASK_G[1]
+pass s422 20 23
+bind 1 read FEAT[0][1][0] zero linear
+bind 2 read FEAT[0][1][1] zero linear
+bind 3 read FEAT[0][1][2] zero linear
+bind 4 read FEAT[0][1][3] zero linear
+bind 5 read FEAT[1][1][0] zero linear
+bind 6 read FEAT[1][1][1] zero linear
+bind 7 read FEAT[1][1][2] zero linear
+bind 8 read FEAT[1][1][3] zero linear
+bind 9 read FLOW_B[1] clamp linear
+bind 10 read FLOW_D[1] clamp linear
+bind 11 write TMP[2][0]
+bind 12 write TMP[2][1]
+pass s423 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s424 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[3][2]
+bind 4 write TMP[3][3]
+pass s425 10 12
+bind 1 read TMP[3][2] zero linear
+bind 2 read TMP[3][3] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write SINK0.rgba8.160x90
+bind 8 write SINK1.rgba8.160x90
+pass s426 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read MASK_F[2] clamp linear
+bind 4 read MASK_H[2] clamp linear
+bind 5 write MASK_F[1]
+bind 6 write MASK_H[1]
+pass s405 40 45
+bind 1 read FEAT[1][0][0] zero linear
+bind 2 read FEAT[1][0][1] zero linear
+bind 3 read FEAT[1][0][2] zero linear
+bind 4 read FEAT[1][0][3] zero linear
+bind 5 read FEAT[0][0][0] zero linear
+bind 6 read FEAT[0][0][1] zero linear
+bind 7 read FEAT[0][0][2] zero linear
+bind 8 read FEAT[0][0][3] zero linear
+bind 9 read FLOW_A[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+pass s406 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 write TMP[2][0]
+bind 5 write TMP[2][1]
+bind 6 write TMP[2][2]
+bind 7 write TMP[2][3]
+pass s407 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s408 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s409 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s432 40 45
+bind 1 read TMP[2][4] clamp linear
+bind 2 read TMP[2][5] clamp linear
+bind 3 read TMP[2][6] clamp linear
+bind 4 read TMP[2][7] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s410 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_A[1] clamp linear
+bind 6 write FLOW_A[0]
+pass s405 40 45
+bind 1 read FEAT[0][0][0] zero linear
+bind 2 read FEAT[0][0][1] zero linear
+bind 3 read FEAT[0][0][2] zero linear
+bind 4 read FEAT[0][0][3] zero linear
+bind 5 read FEAT[1][0][0] zero linear
+bind 6 read FEAT[1][0][1] zero linear
+bind 7 read FEAT[1][0][2] zero linear
+bind 8 read FEAT[1][0][3] zero linear
+bind 9 read FLOW_B[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+pass s406 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 write TMP[2][0]
+bind 5 write TMP[2][1]
+bind 6 write TMP[2][2]
+bind 7 write TMP[2][3]
+pass s407 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s408 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s409 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s432 40 45
+bind 1 read TMP[2][4] clamp linear
+bind 2 read TMP[2][5] clamp linear
+bind 3 read TMP[2][6] clamp linear
+bind 4 read TMP[2][7] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s410 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_B[1] clamp linear
+bind 6 write FLOW_B[0]
+pass s411 40 45
+bind 1 read FEAT[1][0][0] zero linear
+bind 2 read FEAT[1][0][1] zero linear
+bind 3 read FEAT[1][0][2] zero linear
+bind 4 read FEAT[1][0][3] zero linear
+bind 5 read FEAT[0][0][0] zero linear
+bind 6 read FEAT[0][0][1] zero linear
+bind 7 read FEAT[0][0][2] zero linear
+bind 8 read FEAT[0][0][3] zero linear
+bind 9 read FLOW_C[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+bind 13 write TMP[1][3]
+pass s412 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s413 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s414 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read TMP[2][2] clamp linear
+bind 4 read TMP[2][3] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s415 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_C[1] clamp linear
+bind 6 write FLOW_C[0]
+pass s411 40 45
+bind 1 read FEAT[0][0][0] zero linear
+bind 2 read FEAT[0][0][1] zero linear
+bind 3 read FEAT[0][0][2] zero linear
+bind 4 read FEAT[0][0][3] zero linear
+bind 5 read FEAT[1][0][0] zero linear
+bind 6 read FEAT[1][0][1] zero linear
+bind 7 read FEAT[1][0][2] zero linear
+bind 8 read FEAT[1][0][3] zero linear
+bind 9 read FLOW_D[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+bind 13 write TMP[1][3]
+pass s412 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s413 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s414 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read TMP[2][2] clamp linear
+bind 4 read TMP[2][3] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s415 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_D[1] clamp linear
+bind 6 write FLOW_D[0]
+pass s422 40 45
+bind 1 read FEAT[1][0][0] zero linear
+bind 2 read FEAT[1][0][1] zero linear
+bind 3 read FEAT[1][0][2] zero linear
+bind 4 read FEAT[1][0][3] zero linear
+bind 5 read FEAT[0][0][0] zero linear
+bind 6 read FEAT[0][0][1] zero linear
+bind 7 read FEAT[0][0][2] zero linear
+bind 8 read FEAT[0][0][3] zero linear
+bind 9 read FLOW_A[0] clamp linear
+bind 10 read FLOW_C[0] clamp linear
+bind 11 write TMP[1][0]
+bind 12 write TMP[1][1]
+pass s423 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s424 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[2][2]
+bind 4 write TMP[2][3]
+pass s425 20 23
+bind 1 read TMP[2][2] zero linear
+bind 2 read TMP[2][3] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write SINK0.rgba8.320x180
+bind 8 write SINK1.rgba8.320x180
+pass s426 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read MASK_E[1] clamp linear
+bind 4 read MASK_G[1] clamp linear
+bind 5 write MASK_E[0]
+bind 6 write MASK_G[0]
+pass s422 40 45
+bind 1 read FEAT[0][0][0] zero linear
+bind 2 read FEAT[0][0][1] zero linear
+bind 3 read FEAT[0][0][2] zero linear
+bind 4 read FEAT[0][0][3] zero linear
+bind 5 read FEAT[1][0][0] zero linear
+bind 6 read FEAT[1][0][1] zero linear
+bind 7 read FEAT[1][0][2] zero linear
+bind 8 read FEAT[1][0][3] zero linear
+bind 9 read FLOW_B[0] clamp linear
+bind 10 read FLOW_D[0] clamp linear
+bind 11 write TMP[1][0]
+bind 12 write TMP[1][1]
+pass s423 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s424 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[2][2]
+bind 4 write TMP[2][3]
+pass s425 20 23
+bind 1 read TMP[2][2] zero linear
+bind 2 read TMP[2][3] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write SINK0.rgba8.320x180
+bind 8 write SINK1.rgba8.320x180
+pass s426 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read MASK_F[1] clamp linear
+bind 4 read MASK_H[1] clamp linear
+bind 5 write MASK_F[0]
+bind 6 write MASK_H[0]
+pass s403 40 23
+bind 1 read FLOW_C[0] clamp linear
+bind 2 read FLOW_D[0] clamp linear
+bind 3 read MASK_G[0] zero linear
+bind 4 read MASK_H[0] zero linear
+bind 5 write WG
+bind 6 write WH
+list added 0
+pass s404 160 90
+bind 0 block
+bind 1 read OLDER zero linear
+bind 2 read NEWER zero linear
+bind 3 read FLOW_A[0] clamp linear
+bind 4 read FLOW_B[0] clamp linear
+bind 5 read FLOW_C[0] clamp linear
+bind 6 read FLOW_D[0] clamp linear
+bind 7 read MASK_E[0] zero linear
+bind 8 read MASK_F[0] zero linear
+bind 9 read MASK_G[0] zero linear
+bind 10 read MASK_G[0] clamp linear
+bind 11 read MASK_H[0] zero linear
+bind 12 read MASK_H[0] clamp linear
+bind 13 read WG zero linear
+bind 14 read WH zero linear
+bind 15 read UIM clamp linear
+bind 16 write ADDED
+list real 1
+pass s401 40 23
+bind 0 block
+bind 1 read NEWER clamp linear
+bind 2 write SCRATCH
+bind 3 write PYR[0]
+bind 4 write PYR[1]
+bind 5 write PYR[2]
+bind 6 write PYR[3]
+bind 7 write PYR[4]
+bind 8 write PYR[5]
+bind 9 write PYR[6]
+pass s402 3 2
+bind 1 read PYR[6] clamp linear
+bind 2 write PYR[7]
+bind 3 write SINK0.rgba8.10x6
+bind 4 write SINK1.rgba8.10x6
+pass s416 1 1
+bind 1 read PYR[7] zero linear
+bind 2 write TMP[7][0]
+bind 3 write TMP[7][1]
+pass s417 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[7][2]
+bind 4 write TMP[7][3]
+pass s418 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+pass s419 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+bind 5 write TMP[8][2]
+bind 6 write TMP[8][3]
+pass s420 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[8][0] zero linear
+bind 4 read TMP[8][1] zero linear
+bind 5 read TMP[8][2] zero linear
+bind 6 read TMP[8][3] zero linear
+bind 7 write TMP[8][4]
+bind 8 write TMP[8][5]
+bind 9 write TMP[8][6]
+bind 10 write TMP[8][7]
+pass s421 1 1
+bind 1 read TMP[8][4] zero linear
+bind 2 read TMP[8][5] zero linear
+bind 3 read TMP[8][6] zero linear
+bind 4 read TMP[8][7] zero linear
+bind 5 write FEAT[1][7][0]
+bind 6 write FEAT[1][7][1]
+bind 7 write FEAT[1][7][2]
+bind 8 write FEAT[1][7][3]
+pass s416 2 1
+bind 1 read PYR[6] zero linear
+bind 2 write TMP[6][0]
+bind 3 write TMP[6][1]
+pass s417 2 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[6][2]
+bind 4 write TMP[6][3]
+pass s418 2 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+pass s419 1 1
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+bind 5 write TMP[7][2]
+bind 6 write TMP[7][3]
+pass s420 1 1
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[7][0] zero linear
+bind 4 read TMP[7][1] zero linear
+bind 5 read TMP[7][2] zero linear
+bind 6 read TMP[7][3] zero linear
+bind 7 write TMP[7][4]
+bind 8 write TMP[7][5]
+bind 9 write TMP[7][6]
+bind 10 write TMP[7][7]
+pass s421 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[7][6] zero linear
+bind 4 read TMP[7][7] zero linear
+bind 5 write FEAT[1][6][0]
+bind 6 write FEAT[1][6][1]
+bind 7 write FEAT[1][6][2]
+bind 8 write FEAT[1][6][3]
+pass s416 3 2
+bind 1 read PYR[5] zero linear
+bind 2 write TMP[5][0]
+bind 3 write TMP[5][1]
+pass s417 3 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[5][2]
+bind 4 write TMP[5][3]
+pass s418 3 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+pass s419 2 1
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+bind 5 write TMP[6][2]
+bind 6 write TMP[6][3]
+pass s420 2 1
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[6][0] zero linear
+bind 4 read TMP[6][1] zero linear
+bind 5 read TMP[6][2] zero linear
+bind 6 read TMP[6][3] zero linear
+bind 7 write TMP[6][4]
+bind 8 write TMP[6][5]
+bind 9 write TMP[6][6]
+bind 10 write TMP[6][7]
+pass s421 2 1
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[6][6] zero linear
+bind 4 read TMP[6][7] zero linear
+bind 5 write FEAT[1][5][0]
+bind 6 write FEAT[1][5][1]
+bind 7 write FEAT[1][5][2]
+bind 8 write FEAT[1][5][3]
+pass s416 5 3
+bind 1 read PYR[4] zero linear
+bind 2 write TMP[4][0]
+bind 3 write TMP[4][1]
+pass s417 5 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[4][2]
+bind 4 write TMP[4][3]
+pass s418 5 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+pass s419 3 2
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+bind 5 write TMP[5][2]
+bind 6 write TMP[5][3]
+pass s420 3 2
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[5][0] zero linear
+bind 4 read TMP[5][1] zero linear
+bind 5 read TMP[5][2] zero linear
+bind 6 read TMP[5][3] zero linear
+bind 7 write TMP[5][4]
+bind 8 write TMP[5][5]
+bind 9 write TMP[5][6]
+bind 10 write TMP[5][7]
+pass s421 3 2
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[5][6] zero linear
+bind 4 read TMP[5][7] zero linear
+bind 5 write FEAT[1][4][0]
+bind 6 write FEAT[1][4][1]
+bind 7 write FEAT[1][4][2]
+bind 8 write FEAT[1][4][3]
+pass s416 10 6
+bind 1 read PYR[3] zero linear
+bind 2 write TMP[3][0]
+bind 3 write TMP[3][1]
+pass s417 10 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[3][2]
+bind 4 write TMP[3][3]
+pass s418 10 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+pass s419 5 3
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+bind 5 write TMP[4][2]
+bind 6 write TMP[4][3]
+pass s420 5 3
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[4][0] zero linear
+bind 4 read TMP[4][1] zero linear
+bind 5 read TMP[4][2] zero linear
+bind 6 read TMP[4][3] zero linear
+bind 7 write TMP[4][4]
+bind 8 write TMP[4][5]
+bind 9 write TMP[4][6]
+bind 10 write TMP[4][7]
+pass s421 5 3
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write FEAT[1][3][0]
+bind 6 write FEAT[1][3][1]
+bind 7 write FEAT[1][3][2]
+bind 8 write FEAT[1][3][3]
+pass s416 20 12
+bind 1 read PYR[2] zero linear
+bind 2 write TMP[2][0]
+bind 3 write TMP[2][1]
+pass s417 20 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[2][2]
+bind 4 write TMP[2][3]
+pass s418 20 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+pass s419 10 6
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+bind 5 write TMP[3][2]
+bind 6 write TMP[3][3]
+pass s420 10 6
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[3][0] zero linear
+bind 4 read TMP[3][1] zero linear
+bind 5 read TMP[3][2] zero linear
+bind 6 read TMP[3][3] zero linear
+bind 7 write TMP[3][4]
+bind 8 write TMP[3][5]
+bind 9 write TMP[3][6]
+bind 10 write TMP[3][7]
+pass s421 10 6
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write FEAT[1][2][0]
+bind 6 write FEAT[1][2][1]
+bind 7 write FEAT[1][2][2]
+bind 8 write FEAT[1][2][3]
+pass s416 40 23
+bind 1 read PYR[1] zero linear
+bind 2 write TMP[1][0]
+bind 3 write TMP[1][1]
+pass s417 40 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[1][2]
+bind 4 write TMP[1][3]
+pass s418 40 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 write TMP[1][4]
+bind 6 write TMP[1][5]
+pass s419 20 12
+bind 1 read TMP[1][4] zero linear
+bind 2 read TMP[1][5] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+bind 5 write TMP[2][2]
+bind 6 write TMP[2][3]
+pass s420 20 12
+bind 1 read TMP[1][4] zero linear
+bind 2 read TMP[1][5] zero linear
+bind 3 read TMP[2][0] zero linear
+bind 4 read TMP[2][1] zero linear
+bind 5 read TMP[2][2] zero linear
+bind 6 read TMP[2][3] zero linear
+bind 7 write TMP[2][4]
+bind 8 write TMP[2][5]
+bind 9 write TMP[2][6]
+bind 10 write TMP[2][7]
+pass s421 20 12
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write FEAT[1][1][0]
+bind 6 write FEAT[1][1][1]
+bind 7 write FEAT[1][1][2]
+bind 8 write FEAT[1][1][3]
+pass s416 80 45
+bind 1 read PYR[0] zero linear
+bind 2 write TMP[0][0]
+bind 3 write TMP[0][1]
+pass s417 80 45
+bind 1 read TMP[0][0] zero linear
+bind 2 read TMP[0][1] zero linear
+bind 3 write TMP[0][2]
+bind 4 write TMP[0][3]
+pass s418 80 45
+bind 1 read TMP[0][0] zero linear
+bind 2 read TMP[0][1] zero linear
+bind 3 read TMP[0][2] zero linear
+bind 4 read TMP[0][3] zero linear
+bind 5 write HH[1][0]
+bind 6 write HH[1][1]
+pass s419 40 23
+bind 1 read HH[1][0] zero linear
+bind 2 read HH[1][1] zero linear
+bind 3 write TMP[1][0]
+bind 4 write TMP[1][1]
+bind 5 write TMP[1][2]
+bind 6 write TMP[1][3]
+pass s420 40 23
+bind 1 read HH[1][0] zero linear
+bind 2 read HH[1][1] zero linear
+bind 3 read TMP[1][0] zero linear
+bind 4 read TMP[1][1] zero linear
+bind 5 read TMP[1][2] zero linear
+bind 6 read TMP[1][3] zero linear
+bind 7 write TMP[1][4]
+bind 8 write TMP[1][5]
+bind 9 write TMP[1][6]
+bind 10 write TMP[1][7]
+pass s421 40 23
+bind 1 read TMP[1][4] zero linear
+bind 2 read TMP[1][5] zero linear
+bind 3 read TMP[1][6] zero linear
+bind 4 read TMP[1][7] zero linear
+bind 5 write FEAT[1][0][0]
+bind 6 write FEAT[1][0][1]
+bind 7 write FEAT[1][0][2]
+bind 8 write FEAT[1][0][3]
+pass s427 80 45
+bind 1 read HH[0][0] zero linear
+bind 2 read HH[0][1] zero linear
+bind 3 read HH[1][0] zero linear
+bind 4 read HH[1][1] zero linear
+bind 5 write TMP[0][0]
+bind 6 write TMP[0][1]
+pass s428 40 23
+bind 1 read TMP[0][0] zero linear
+bind 2 read TMP[0][1] zero linear
+bind 3 read UIS zero linear
+bind 4 write TMP[1][2]
+bind 5 write TMP[1][3]
+pass s429 40 23
+bind 1 read TMP[1][2] zero linear
+bind 2 read TMP[1][3] zero linear
+bind 3 write TMP[1][0]
+bind 4 write TMP[1][1]
+pass s430 40 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[1][2]
+bind 4 write TMP[1][3]
+pass s431 80 45
+bind 1 read TMP[1][2] zero linear
+bind 2 read TMP[1][3] zero linear
+bind 3 write UIM
+bind 4 write UIS
+pass s405 1 1
+bind 1 read FEAT[0][7][0] zero linear
+bind 2 read FEAT[0][7][1] zero linear
+bind 3 read FEAT[0][7][2] zero linear
+bind 4 read FEAT[0][7][3] zero linear
+bind 5 read FEAT[1][7][0] zero linear
+bind 6 read FEAT[1][7][1] zero linear
+bind 7 read FEAT[1][7][2] zero linear
+bind 8 read FEAT[1][7][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[8][0]
+bind 11 write TMP[8][1]
+bind 12 write TMP[8][2]
+pass s406 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 write TMP[9][0]
+bind 5 write TMP[9][1]
+bind 6 write TMP[9][2]
+bind 7 write TMP[9][3]
+pass s407 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s408 1 1
+bind 1 read TMP[9][4] zero linear
+bind 2 read TMP[9][5] zero linear
+bind 3 read TMP[9][6] zero linear
+bind 4 read TMP[9][7] zero linear
+bind 5 write TMP[9][0]
+bind 6 write TMP[9][1]
+bind 7 write TMP[9][2]
+bind 8 write TMP[9][3]
+pass s409 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s432 1 1
+bind 1 read TMP[9][4] clamp linear
+bind 2 read TMP[9][5] clamp linear
+bind 3 read TMP[9][6] clamp linear
+bind 4 read TMP[9][7] clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s410 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_A[7]
+pass s405 1 1
+bind 1 read FEAT[1][7][0] zero linear
+bind 2 read FEAT[1][7][1] zero linear
+bind 3 read FEAT[1][7][2] zero linear
+bind 4 read FEAT[1][7][3] zero linear
+bind 5 read FEAT[0][7][0] zero linear
+bind 6 read FEAT[0][7][1] zero linear
+bind 7 read FEAT[0][7][2] zero linear
+bind 8 read FEAT[0][7][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[8][0]
+bind 11 write TMP[8][1]
+bind 12 write TMP[8][2]
+pass s406 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 write TMP[9][0]
+bind 5 write TMP[9][1]
+bind 6 write TMP[9][2]
+bind 7 write TMP[9][3]
+pass s407 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s408 1 1
+bind 1 read TMP[9][4] zero linear
+bind 2 read TMP[9][5] zero linear
+bind 3 read TMP[9][6] zero linear
+bind 4 read TMP[9][7] zero linear
+bind 5 write TMP[9][0]
+bind 6 write TMP[9][1]
+bind 7 write TMP[9][2]
+bind 8 write TMP[9][3]
+pass s409 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 read TMP[9][2] zero linear
+bind 4 read TMP[9][3] zero linear
+bind 5 write TMP[9][4]
+bind 6 write TMP[9][5]
+bind 7 write TMP[9][6]
+bind 8 write TMP[9][7]
+pass s432 1 1
+bind 1 read TMP[9][4] clamp linear
+bind 2 read TMP[9][5] clamp linear
+bind 3 read TMP[9][6] clamp linear
+bind 4 read TMP[9][7] clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s410 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_B[7]
+pass s422 1 1
+bind 1 read FEAT[0][7][0] zero linear
+bind 2 read FEAT[0][7][1] zero linear
+bind 3 read FEAT[0][7][2] zero linear
+bind 4 read FEAT[0][7][3] zero linear
+bind 5 read FEAT[1][7][0] zero linear
+bind 6 read FEAT[1][7][1] zero linear
+bind 7 read FEAT[1][7][2] zero linear
+bind 8 read FEAT[1][7][3] zero linear
+bind 9 read FLOW_A[7] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[8][0]
+bind 12 write TMP[8][1]
+pass s423 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s424 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 write TMP[9][2]
+bind 4 write TMP[9][3]
+pass s425 1 1
+bind 1 read TMP[9][2] zero linear
+bind 2 read TMP[9][3] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s432 1 1
+bind 1 read TMP[9][0] clamp linear
+bind 2 read TMP[9][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write SINK0.rgba8.3x2
+bind 8 write SINK1.rgba8.3x2
+pass s426 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write MASK_E[7]
+bind 6 write MASK_G[7]
+pass s422 1 1
+bind 1 read FEAT[1][7][0] zero linear
+bind 2 read FEAT[1][7][1] zero linear
+bind 3 read FEAT[1][7][2] zero linear
+bind 4 read FEAT[1][7][3] zero linear
+bind 5 read FEAT[0][7][0] zero linear
+bind 6 read FEAT[0][7][1] zero linear
+bind 7 read FEAT[0][7][2] zero linear
+bind 8 read FEAT[0][7][3] zero linear
+bind 9 read FLOW_B[7] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[8][0]
+bind 12 write TMP[8][1]
+pass s423 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s424 1 1
+bind 1 read TMP[9][0] zero linear
+bind 2 read TMP[9][1] zero linear
+bind 3 write TMP[9][2]
+bind 4 write TMP[9][3]
+pass s425 1 1
+bind 1 read TMP[9][2] zero linear
+bind 2 read TMP[9][3] zero linear
+bind 3 write TMP[9][0]
+bind 4 write TMP[9][1]
+pass s432 1 1
+bind 1 read TMP[9][0] clamp linear
+bind 2 read TMP[9][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write SINK0.rgba8.3x2
+bind 8 write SINK1.rgba8.3x2
+pass s426 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write MASK_F[7]
+bind 6 write MASK_H[7]
+pass s405 1 1
+bind 1 read FEAT[0][6][0] zero linear
+bind 2 read FEAT[0][6][1] zero linear
+bind 3 read FEAT[0][6][2] zero linear
+bind 4 read FEAT[0][6][3] zero linear
+bind 5 read FEAT[1][6][0] zero linear
+bind 6 read FEAT[1][6][1] zero linear
+bind 7 read FEAT[1][6][2] zero linear
+bind 8 read FEAT[1][6][3] zero linear
+bind 9 read FLOW_A[7] clamp linear
+bind 10 write TMP[7][0]
+bind 11 write TMP[7][1]
+bind 12 write TMP[7][2]
+pass s406 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 write TMP[8][0]
+bind 5 write TMP[8][1]
+bind 6 write TMP[8][2]
+bind 7 write TMP[8][3]
+pass s407 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s408 1 1
+bind 1 read TMP[8][4] zero linear
+bind 2 read TMP[8][5] zero linear
+bind 3 read TMP[8][6] zero linear
+bind 4 read TMP[8][7] zero linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s409 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s432 1 1
+bind 1 read TMP[8][4] clamp linear
+bind 2 read TMP[8][5] clamp linear
+bind 3 read TMP[8][6] clamp linear
+bind 4 read TMP[8][7] clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s410 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 read FLOW_A[7] clamp linear
+bind 6 write FLOW_A[6]
+pass s405 1 1
+bind 1 read FEAT[1][6][0] zero linear
+bind 2 read FEAT[1][6][1] zero linear
+bind 3 read FEAT[1][6][2] zero linear
+bind 4 read FEAT[1][6][3] zero linear
+bind 5 read FEAT[0][6][0] zero linear
+bind 6 read FEAT[0][6][1] zero linear
+bind 7 read FEAT[0][6][2] zero linear
+bind 8 read FEAT[0][6][3] zero linear
+bind 9 read FLOW_B[7] clamp linear
+bind 10 write TMP[7][0]
+bind 11 write TMP[7][1]
+bind 12 write TMP[7][2]
+pass s406 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 write TMP[8][0]
+bind 5 write TMP[8][1]
+bind 6 write TMP[8][2]
+bind 7 write TMP[8][3]
+pass s407 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s408 1 1
+bind 1 read TMP[8][4] zero linear
+bind 2 read TMP[8][5] zero linear
+bind 3 read TMP[8][6] zero linear
+bind 4 read TMP[8][7] zero linear
+bind 5 write TMP[8][0]
+bind 6 write TMP[8][1]
+bind 7 write TMP[8][2]
+bind 8 write TMP[8][3]
+pass s409 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 read TMP[8][2] zero linear
+bind 4 read TMP[8][3] zero linear
+bind 5 write TMP[8][4]
+bind 6 write TMP[8][5]
+bind 7 write TMP[8][6]
+bind 8 write TMP[8][7]
+pass s432 1 1
+bind 1 read TMP[8][4] clamp linear
+bind 2 read TMP[8][5] clamp linear
+bind 3 read TMP[8][6] clamp linear
+bind 4 read TMP[8][7] clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s410 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 read FLOW_B[7] clamp linear
+bind 6 write FLOW_B[6]
+pass s422 1 1
+bind 1 read FEAT[0][6][0] zero linear
+bind 2 read FEAT[0][6][1] zero linear
+bind 3 read FEAT[0][6][2] zero linear
+bind 4 read FEAT[0][6][3] zero linear
+bind 5 read FEAT[1][6][0] zero linear
+bind 6 read FEAT[1][6][1] zero linear
+bind 7 read FEAT[1][6][2] zero linear
+bind 8 read FEAT[1][6][3] zero linear
+bind 9 read FLOW_A[6] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[7][0]
+bind 12 write TMP[7][1]
+pass s423 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s424 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[8][2]
+bind 4 write TMP[8][3]
+pass s425 1 1
+bind 1 read TMP[8][2] zero linear
+bind 2 read TMP[8][3] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s432 1 1
+bind 1 read TMP[8][0] clamp linear
+bind 2 read TMP[8][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write SINK0.rgba8.5x3
+bind 8 write SINK1.rgba8.5x3
+pass s426 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read MASK_E[7] clamp linear
+bind 4 read MASK_G[7] clamp linear
+bind 5 write MASK_E[6]
+bind 6 write MASK_G[6]
+pass s422 1 1
+bind 1 read FEAT[1][6][0] zero linear
+bind 2 read FEAT[1][6][1] zero linear
+bind 3 read FEAT[1][6][2] zero linear
+bind 4 read FEAT[1][6][3] zero linear
+bind 5 read FEAT[0][6][0] zero linear
+bind 6 read FEAT[0][6][1] zero linear
+bind 7 read FEAT[0][6][2] zero linear
+bind 8 read FEAT[0][6][3] zero linear
+bind 9 read FLOW_B[6] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[7][0]
+bind 12 write TMP[7][1]
+pass s423 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s424 1 1
+bind 1 read TMP[8][0] zero linear
+bind 2 read TMP[8][1] zero linear
+bind 3 write TMP[8][2]
+bind 4 write TMP[8][3]
+pass s425 1 1
+bind 1 read TMP[8][2] zero linear
+bind 2 read TMP[8][3] zero linear
+bind 3 write TMP[8][0]
+bind 4 write TMP[8][1]
+pass s432 1 1
+bind 1 read TMP[8][0] clamp linear
+bind 2 read TMP[8][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write SINK0.rgba8.5x3
+bind 8 write SINK1.rgba8.5x3
+pass s426 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read MASK_F[7] clamp linear
+bind 4 read MASK_H[7] clamp linear
+bind 5 write MASK_F[6]
+bind 6 write MASK_H[6]
+pass s405 2 2
+bind 1 read FEAT[0][5][0] zero linear
+bind 2 read FEAT[0][5][1] zero linear
+bind 3 read FEAT[0][5][2] zero linear
+bind 4 read FEAT[0][5][3] zero linear
+bind 5 read FEAT[1][5][0] zero linear
+bind 6 read FEAT[1][5][1] zero linear
+bind 7 read FEAT[1][5][2] zero linear
+bind 8 read FEAT[1][5][3] zero linear
+bind 9 read FLOW_A[6] clamp linear
+bind 10 write TMP[6][0]
+bind 11 write TMP[6][1]
+bind 12 write TMP[6][2]
+pass s406 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 write TMP[7][0]
+bind 5 write TMP[7][1]
+bind 6 write TMP[7][2]
+bind 7 write TMP[7][3]
+pass s407 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s408 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[7][6] zero linear
+bind 4 read TMP[7][7] zero linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s409 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s432 2 2
+bind 1 read TMP[7][4] clamp linear
+bind 2 read TMP[7][5] clamp linear
+bind 3 read TMP[7][6] clamp linear
+bind 4 read TMP[7][7] clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s410 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 read FLOW_A[6] clamp linear
+bind 6 write FLOW_A[5]
+pass s405 2 2
+bind 1 read FEAT[1][5][0] zero linear
+bind 2 read FEAT[1][5][1] zero linear
+bind 3 read FEAT[1][5][2] zero linear
+bind 4 read FEAT[1][5][3] zero linear
+bind 5 read FEAT[0][5][0] zero linear
+bind 6 read FEAT[0][5][1] zero linear
+bind 7 read FEAT[0][5][2] zero linear
+bind 8 read FEAT[0][5][3] zero linear
+bind 9 read FLOW_B[6] clamp linear
+bind 10 write TMP[6][0]
+bind 11 write TMP[6][1]
+bind 12 write TMP[6][2]
+pass s406 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 write TMP[7][0]
+bind 5 write TMP[7][1]
+bind 6 write TMP[7][2]
+bind 7 write TMP[7][3]
+pass s407 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s408 1 1
+bind 1 read TMP[7][4] zero linear
+bind 2 read TMP[7][5] zero linear
+bind 3 read TMP[7][6] zero linear
+bind 4 read TMP[7][7] zero linear
+bind 5 write TMP[7][0]
+bind 6 write TMP[7][1]
+bind 7 write TMP[7][2]
+bind 8 write TMP[7][3]
+pass s409 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 read TMP[7][2] zero linear
+bind 4 read TMP[7][3] zero linear
+bind 5 write TMP[7][4]
+bind 6 write TMP[7][5]
+bind 7 write TMP[7][6]
+bind 8 write TMP[7][7]
+pass s432 2 2
+bind 1 read TMP[7][4] clamp linear
+bind 2 read TMP[7][5] clamp linear
+bind 3 read TMP[7][6] clamp linear
+bind 4 read TMP[7][7] clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s410 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 read FLOW_B[6] clamp linear
+bind 6 write FLOW_B[5]
+pass s422 2 2
+bind 1 read FEAT[0][5][0] zero linear
+bind 2 read FEAT[0][5][1] zero linear
+bind 3 read FEAT[0][5][2] zero linear
+bind 4 read FEAT[0][5][3] zero linear
+bind 5 read FEAT[1][5][0] zero linear
+bind 6 read FEAT[1][5][1] zero linear
+bind 7 read FEAT[1][5][2] zero linear
+bind 8 read FEAT[1][5][3] zero linear
+bind 9 read FLOW_A[5] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[6][0]
+bind 12 write TMP[6][1]
+pass s423 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s424 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[7][2]
+bind 4 write TMP[7][3]
+pass s425 1 1
+bind 1 read TMP[7][2] zero linear
+bind 2 read TMP[7][3] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s432 2 2
+bind 1 read TMP[7][0] clamp linear
+bind 2 read TMP[7][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write SINK0.rgba8.10x6
+bind 8 write SINK1.rgba8.10x6
+pass s426 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read MASK_E[6] clamp linear
+bind 4 read MASK_G[6] clamp linear
+bind 5 write MASK_E[5]
+bind 6 write MASK_G[5]
+pass s422 2 2
+bind 1 read FEAT[1][5][0] zero linear
+bind 2 read FEAT[1][5][1] zero linear
+bind 3 read FEAT[1][5][2] zero linear
+bind 4 read FEAT[1][5][3] zero linear
+bind 5 read FEAT[0][5][0] zero linear
+bind 6 read FEAT[0][5][1] zero linear
+bind 7 read FEAT[0][5][2] zero linear
+bind 8 read FEAT[0][5][3] zero linear
+bind 9 read FLOW_B[5] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[6][0]
+bind 12 write TMP[6][1]
+pass s423 1 1
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s424 1 1
+bind 1 read TMP[7][0] zero linear
+bind 2 read TMP[7][1] zero linear
+bind 3 write TMP[7][2]
+bind 4 write TMP[7][3]
+pass s425 1 1
+bind 1 read TMP[7][2] zero linear
+bind 2 read TMP[7][3] zero linear
+bind 3 write TMP[7][0]
+bind 4 write TMP[7][1]
+pass s432 2 2
+bind 1 read TMP[7][0] clamp linear
+bind 2 read TMP[7][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write SINK0.rgba8.10x6
+bind 8 write SINK1.rgba8.10x6
+pass s426 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read MASK_F[6] clamp linear
+bind 4 read MASK_H[6] clamp linear
+bind 5 write MASK_F[5]
+bind 6 write MASK_H[5]
+pass s405 3 3
+bind 1 read FEAT[0][4][0] zero linear
+bind 2 read FEAT[0][4][1] zero linear
+bind 3 read FEAT[0][4][2] zero linear
+bind 4 read FEAT[0][4][3] zero linear
+bind 5 read FEAT[1][4][0] zero linear
+bind 6 read FEAT[1][4][1] zero linear
+bind 7 read FEAT[1][4][2] zero linear
+bind 8 read FEAT[1][4][3] zero linear
+bind 9 read FLOW_A[5] clamp linear
+bind 10 write TMP[5][0]
+bind 11 write TMP[5][1]
+bind 12 write TMP[5][2]
+pass s406 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 write TMP[6][0]
+bind 5 write TMP[6][1]
+bind 6 write TMP[6][2]
+bind 7 write TMP[6][3]
+pass s407 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s408 2 2
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[6][6] zero linear
+bind 4 read TMP[6][7] zero linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s409 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s432 3 3
+bind 1 read TMP[6][4] clamp linear
+bind 2 read TMP[6][5] clamp linear
+bind 3 read TMP[6][6] clamp linear
+bind 4 read TMP[6][7] clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s410 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 read FLOW_A[5] clamp linear
+bind 6 write FLOW_A[4]
+pass s405 3 3
+bind 1 read FEAT[1][4][0] zero linear
+bind 2 read FEAT[1][4][1] zero linear
+bind 3 read FEAT[1][4][2] zero linear
+bind 4 read FEAT[1][4][3] zero linear
+bind 5 read FEAT[0][4][0] zero linear
+bind 6 read FEAT[0][4][1] zero linear
+bind 7 read FEAT[0][4][2] zero linear
+bind 8 read FEAT[0][4][3] zero linear
+bind 9 read FLOW_B[5] clamp linear
+bind 10 write TMP[5][0]
+bind 11 write TMP[5][1]
+bind 12 write TMP[5][2]
+pass s406 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 write TMP[6][0]
+bind 5 write TMP[6][1]
+bind 6 write TMP[6][2]
+bind 7 write TMP[6][3]
+pass s407 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s408 2 2
+bind 1 read TMP[6][4] zero linear
+bind 2 read TMP[6][5] zero linear
+bind 3 read TMP[6][6] zero linear
+bind 4 read TMP[6][7] zero linear
+bind 5 write TMP[6][0]
+bind 6 write TMP[6][1]
+bind 7 write TMP[6][2]
+bind 8 write TMP[6][3]
+pass s409 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 read TMP[6][2] zero linear
+bind 4 read TMP[6][3] zero linear
+bind 5 write TMP[6][4]
+bind 6 write TMP[6][5]
+bind 7 write TMP[6][6]
+bind 8 write TMP[6][7]
+pass s432 3 3
+bind 1 read TMP[6][4] clamp linear
+bind 2 read TMP[6][5] clamp linear
+bind 3 read TMP[6][6] clamp linear
+bind 4 read TMP[6][7] clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s410 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 read FLOW_B[5] clamp linear
+bind 6 write FLOW_B[4]
+pass s422 3 3
+bind 1 read FEAT[0][4][0] zero linear
+bind 2 read FEAT[0][4][1] zero linear
+bind 3 read FEAT[0][4][2] zero linear
+bind 4 read FEAT[0][4][3] zero linear
+bind 5 read FEAT[1][4][0] zero linear
+bind 6 read FEAT[1][4][1] zero linear
+bind 7 read FEAT[1][4][2] zero linear
+bind 8 read FEAT[1][4][3] zero linear
+bind 9 read FLOW_A[4] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[5][0]
+bind 12 write TMP[5][1]
+pass s423 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s424 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[6][2]
+bind 4 write TMP[6][3]
+pass s425 2 2
+bind 1 read TMP[6][2] zero linear
+bind 2 read TMP[6][3] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s432 3 3
+bind 1 read TMP[6][0] clamp linear
+bind 2 read TMP[6][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write SINK0.rgba8.20x12
+bind 8 write SINK1.rgba8.20x12
+pass s426 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read MASK_E[5] clamp linear
+bind 4 read MASK_G[5] clamp linear
+bind 5 write MASK_E[4]
+bind 6 write MASK_G[4]
+pass s422 3 3
+bind 1 read FEAT[1][4][0] zero linear
+bind 2 read FEAT[1][4][1] zero linear
+bind 3 read FEAT[1][4][2] zero linear
+bind 4 read FEAT[1][4][3] zero linear
+bind 5 read FEAT[0][4][0] zero linear
+bind 6 read FEAT[0][4][1] zero linear
+bind 7 read FEAT[0][4][2] zero linear
+bind 8 read FEAT[0][4][3] zero linear
+bind 9 read FLOW_B[4] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[5][0]
+bind 12 write TMP[5][1]
+pass s423 2 2
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s424 2 2
+bind 1 read TMP[6][0] zero linear
+bind 2 read TMP[6][1] zero linear
+bind 3 write TMP[6][2]
+bind 4 write TMP[6][3]
+pass s425 2 2
+bind 1 read TMP[6][2] zero linear
+bind 2 read TMP[6][3] zero linear
+bind 3 write TMP[6][0]
+bind 4 write TMP[6][1]
+pass s432 3 3
+bind 1 read TMP[6][0] clamp linear
+bind 2 read TMP[6][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write SINK0.rgba8.20x12
+bind 8 write SINK1.rgba8.20x12
+pass s426 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read MASK_F[5] clamp linear
+bind 4 read MASK_H[5] clamp linear
+bind 5 write MASK_F[4]
+bind 6 write MASK_H[4]
+pass s405 5 6
+bind 1 read FEAT[0][3][0] zero linear
+bind 2 read FEAT[0][3][1] zero linear
+bind 3 read FEAT[0][3][2] zero linear
+bind 4 read FEAT[0][3][3] zero linear
+bind 5 read FEAT[1][3][0] zero linear
+bind 6 read FEAT[1][3][1] zero linear
+bind 7 read FEAT[1][3][2] zero linear
+bind 8 read FEAT[1][3][3] zero linear
+bind 9 read FLOW_A[4] clamp linear
+bind 10 write TMP[4][0]
+bind 11 write TMP[4][1]
+bind 12 write TMP[4][2]
+pass s406 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 write TMP[5][0]
+bind 5 write TMP[5][1]
+bind 6 write TMP[5][2]
+bind 7 write TMP[5][3]
+pass s407 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s408 3 3
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[5][6] zero linear
+bind 4 read TMP[5][7] zero linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s409 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s432 5 6
+bind 1 read TMP[5][4] clamp linear
+bind 2 read TMP[5][5] clamp linear
+bind 3 read TMP[5][6] clamp linear
+bind 4 read TMP[5][7] clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s410 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 read FLOW_A[4] clamp linear
+bind 6 write FLOW_A[3]
+pass s405 5 6
+bind 1 read FEAT[1][3][0] zero linear
+bind 2 read FEAT[1][3][1] zero linear
+bind 3 read FEAT[1][3][2] zero linear
+bind 4 read FEAT[1][3][3] zero linear
+bind 5 read FEAT[0][3][0] zero linear
+bind 6 read FEAT[0][3][1] zero linear
+bind 7 read FEAT[0][3][2] zero linear
+bind 8 read FEAT[0][3][3] zero linear
+bind 9 read FLOW_B[4] clamp linear
+bind 10 write TMP[4][0]
+bind 11 write TMP[4][1]
+bind 12 write TMP[4][2]
+pass s406 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 write TMP[5][0]
+bind 5 write TMP[5][1]
+bind 6 write TMP[5][2]
+bind 7 write TMP[5][3]
+pass s407 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s408 3 3
+bind 1 read TMP[5][4] zero linear
+bind 2 read TMP[5][5] zero linear
+bind 3 read TMP[5][6] zero linear
+bind 4 read TMP[5][7] zero linear
+bind 5 write TMP[5][0]
+bind 6 write TMP[5][1]
+bind 7 write TMP[5][2]
+bind 8 write TMP[5][3]
+pass s409 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 read TMP[5][2] zero linear
+bind 4 read TMP[5][3] zero linear
+bind 5 write TMP[5][4]
+bind 6 write TMP[5][5]
+bind 7 write TMP[5][6]
+bind 8 write TMP[5][7]
+pass s432 5 6
+bind 1 read TMP[5][4] clamp linear
+bind 2 read TMP[5][5] clamp linear
+bind 3 read TMP[5][6] clamp linear
+bind 4 read TMP[5][7] clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s410 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 read FLOW_B[4] clamp linear
+bind 6 write FLOW_B[3]
+pass s422 5 6
+bind 1 read FEAT[0][3][0] zero linear
+bind 2 read FEAT[0][3][1] zero linear
+bind 3 read FEAT[0][3][2] zero linear
+bind 4 read FEAT[0][3][3] zero linear
+bind 5 read FEAT[1][3][0] zero linear
+bind 6 read FEAT[1][3][1] zero linear
+bind 7 read FEAT[1][3][2] zero linear
+bind 8 read FEAT[1][3][3] zero linear
+bind 9 read FLOW_A[3] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[4][0]
+bind 12 write TMP[4][1]
+pass s423 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s424 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[5][2]
+bind 4 write TMP[5][3]
+pass s425 3 3
+bind 1 read TMP[5][2] zero linear
+bind 2 read TMP[5][3] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s432 5 6
+bind 1 read TMP[5][0] clamp linear
+bind 2 read TMP[5][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write SINK0.rgba8.40x23
+bind 8 write SINK1.rgba8.40x23
+pass s426 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read MASK_E[4] clamp linear
+bind 4 read MASK_G[4] clamp linear
+bind 5 write MASK_E[3]
+bind 6 write MASK_G[3]
+pass s422 5 6
+bind 1 read FEAT[1][3][0] zero linear
+bind 2 read FEAT[1][3][1] zero linear
+bind 3 read FEAT[1][3][2] zero linear
+bind 4 read FEAT[1][3][3] zero linear
+bind 5 read FEAT[0][3][0] zero linear
+bind 6 read FEAT[0][3][1] zero linear
+bind 7 read FEAT[0][3][2] zero linear
+bind 8 read FEAT[0][3][3] zero linear
+bind 9 read FLOW_B[3] clamp linear
+bind 10 read ZERO clamp linear
+bind 11 write TMP[4][0]
+bind 12 write TMP[4][1]
+pass s423 3 3
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s424 3 3
+bind 1 read TMP[5][0] zero linear
+bind 2 read TMP[5][1] zero linear
+bind 3 write TMP[5][2]
+bind 4 write TMP[5][3]
+pass s425 3 3
+bind 1 read TMP[5][2] zero linear
+bind 2 read TMP[5][3] zero linear
+bind 3 write TMP[5][0]
+bind 4 write TMP[5][1]
+pass s432 5 6
+bind 1 read TMP[5][0] clamp linear
+bind 2 read TMP[5][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write SINK0.rgba8.40x23
+bind 8 write SINK1.rgba8.40x23
+pass s426 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read MASK_F[4] clamp linear
+bind 4 read MASK_H[4] clamp linear
+bind 5 write MASK_F[3]
+bind 6 write MASK_H[3]
+pass s405 10 12
+bind 1 read FEAT[0][2][0] zero linear
+bind 2 read FEAT[0][2][1] zero linear
+bind 3 read FEAT[0][2][2] zero linear
+bind 4 read FEAT[0][2][3] zero linear
+bind 5 read FEAT[1][2][0] zero linear
+bind 6 read FEAT[1][2][1] zero linear
+bind 7 read FEAT[1][2][2] zero linear
+bind 8 read FEAT[1][2][3] zero linear
+bind 9 read FLOW_A[3] clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+pass s406 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 write TMP[4][0]
+bind 5 write TMP[4][1]
+bind 6 write TMP[4][2]
+bind 7 write TMP[4][3]
+pass s407 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s408 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s409 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s432 10 12
+bind 1 read TMP[4][4] clamp linear
+bind 2 read TMP[4][5] clamp linear
+bind 3 read TMP[4][6] clamp linear
+bind 4 read TMP[4][7] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s410 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read FLOW_A[3] clamp linear
+bind 6 write FLOW_A[2]
+pass s405 10 12
+bind 1 read FEAT[1][2][0] zero linear
+bind 2 read FEAT[1][2][1] zero linear
+bind 3 read FEAT[1][2][2] zero linear
+bind 4 read FEAT[1][2][3] zero linear
+bind 5 read FEAT[0][2][0] zero linear
+bind 6 read FEAT[0][2][1] zero linear
+bind 7 read FEAT[0][2][2] zero linear
+bind 8 read FEAT[0][2][3] zero linear
+bind 9 read FLOW_B[3] clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+pass s406 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 write TMP[4][0]
+bind 5 write TMP[4][1]
+bind 6 write TMP[4][2]
+bind 7 write TMP[4][3]
+pass s407 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s408 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s409 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s432 10 12
+bind 1 read TMP[4][4] clamp linear
+bind 2 read TMP[4][5] clamp linear
+bind 3 read TMP[4][6] clamp linear
+bind 4 read TMP[4][7] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s410 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read FLOW_B[3] clamp linear
+bind 6 write FLOW_B[2]
+pass s411 10 12
+bind 1 read FEAT[0][2][0] zero linear
+bind 2 read FEAT[0][2][1] zero linear
+bind 3 read FEAT[0][2][2] zero linear
+bind 4 read FEAT[0][2][3] zero linear
+bind 5 read FEAT[1][2][0] zero linear
+bind 6 read FEAT[1][2][1] zero linear
+bind 7 read FEAT[1][2][2] zero linear
+bind 8 read FEAT[1][2][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+bind 13 write TMP[3][3]
+pass s412 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s413 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s414 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read TMP[4][2] clamp linear
+bind 4 read TMP[4][3] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s415 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_C[2]
+pass s411 10 12
+bind 1 read FEAT[1][2][0] zero linear
+bind 2 read FEAT[1][2][1] zero linear
+bind 3 read FEAT[1][2][2] zero linear
+bind 4 read FEAT[1][2][3] zero linear
+bind 5 read FEAT[0][2][0] zero linear
+bind 6 read FEAT[0][2][1] zero linear
+bind 7 read FEAT[0][2][2] zero linear
+bind 8 read FEAT[0][2][3] zero linear
+bind 9 read ZERO clamp linear
+bind 10 write TMP[3][0]
+bind 11 write TMP[3][1]
+bind 12 write TMP[3][2]
+bind 13 write TMP[3][3]
+pass s412 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s413 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 read TMP[4][2] zero linear
+bind 4 read TMP[4][3] zero linear
+bind 5 write TMP[4][4]
+bind 6 write TMP[4][5]
+bind 7 write TMP[4][6]
+bind 8 write TMP[4][7]
+pass s414 5 6
+bind 1 read TMP[4][4] zero linear
+bind 2 read TMP[4][5] zero linear
+bind 3 read TMP[4][6] zero linear
+bind 4 read TMP[4][7] zero linear
+bind 5 write TMP[4][0]
+bind 6 write TMP[4][1]
+bind 7 write TMP[4][2]
+bind 8 write TMP[4][3]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read TMP[4][2] clamp linear
+bind 4 read TMP[4][3] clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s415 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 read ZERO clamp linear
+bind 6 write FLOW_D[2]
+pass s422 10 12
+bind 1 read FEAT[0][2][0] zero linear
+bind 2 read FEAT[0][2][1] zero linear
+bind 3 read FEAT[0][2][2] zero linear
+bind 4 read FEAT[0][2][3] zero linear
+bind 5 read FEAT[1][2][0] zero linear
+bind 6 read FEAT[1][2][1] zero linear
+bind 7 read FEAT[1][2][2] zero linear
+bind 8 read FEAT[1][2][3] zero linear
+bind 9 read FLOW_A[2] clamp linear
+bind 10 read FLOW_C[2] clamp linear
+bind 11 write TMP[3][0]
+bind 12 write TMP[3][1]
+pass s423 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s424 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[4][2]
+bind 4 write TMP[4][3]
+pass s425 5 6
+bind 1 read TMP[4][2] zero linear
+bind 2 read TMP[4][3] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write SINK0.rgba8.80x45
+bind 8 write SINK1.rgba8.80x45
+pass s426 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read MASK_E[3] clamp linear
+bind 4 read MASK_G[3] clamp linear
+bind 5 write MASK_E[2]
+bind 6 write MASK_G[2]
+pass s422 10 12
+bind 1 read FEAT[1][2][0] zero linear
+bind 2 read FEAT[1][2][1] zero linear
+bind 3 read FEAT[1][2][2] zero linear
+bind 4 read FEAT[1][2][3] zero linear
+bind 5 read FEAT[0][2][0] zero linear
+bind 6 read FEAT[0][2][1] zero linear
+bind 7 read FEAT[0][2][2] zero linear
+bind 8 read FEAT[0][2][3] zero linear
+bind 9 read FLOW_B[2] clamp linear
+bind 10 read FLOW_D[2] clamp linear
+bind 11 write TMP[3][0]
+bind 12 write TMP[3][1]
+pass s423 5 6
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s424 5 6
+bind 1 read TMP[4][0] zero linear
+bind 2 read TMP[4][1] zero linear
+bind 3 write TMP[4][2]
+bind 4 write TMP[4][3]
+pass s425 5 6
+bind 1 read TMP[4][2] zero linear
+bind 2 read TMP[4][3] zero linear
+bind 3 write TMP[4][0]
+bind 4 write TMP[4][1]
+pass s432 10 12
+bind 1 read TMP[4][0] clamp linear
+bind 2 read TMP[4][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write SINK0.rgba8.80x45
+bind 8 write SINK1.rgba8.80x45
+pass s426 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read MASK_F[3] clamp linear
+bind 4 read MASK_H[3] clamp linear
+bind 5 write MASK_F[2]
+bind 6 write MASK_H[2]
+pass s405 20 23
+bind 1 read FEAT[0][1][0] zero linear
+bind 2 read FEAT[0][1][1] zero linear
+bind 3 read FEAT[0][1][2] zero linear
+bind 4 read FEAT[0][1][3] zero linear
+bind 5 read FEAT[1][1][0] zero linear
+bind 6 read FEAT[1][1][1] zero linear
+bind 7 read FEAT[1][1][2] zero linear
+bind 8 read FEAT[1][1][3] zero linear
+bind 9 read FLOW_A[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+pass s406 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 write TMP[3][0]
+bind 5 write TMP[3][1]
+bind 6 write TMP[3][2]
+bind 7 write TMP[3][3]
+pass s407 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s408 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s409 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s432 20 23
+bind 1 read TMP[3][4] clamp linear
+bind 2 read TMP[3][5] clamp linear
+bind 3 read TMP[3][6] clamp linear
+bind 4 read TMP[3][7] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s410 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_A[2] clamp linear
+bind 6 write FLOW_A[1]
+pass s405 20 23
+bind 1 read FEAT[1][1][0] zero linear
+bind 2 read FEAT[1][1][1] zero linear
+bind 3 read FEAT[1][1][2] zero linear
+bind 4 read FEAT[1][1][3] zero linear
+bind 5 read FEAT[0][1][0] zero linear
+bind 6 read FEAT[0][1][1] zero linear
+bind 7 read FEAT[0][1][2] zero linear
+bind 8 read FEAT[0][1][3] zero linear
+bind 9 read FLOW_B[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+pass s406 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 write TMP[3][0]
+bind 5 write TMP[3][1]
+bind 6 write TMP[3][2]
+bind 7 write TMP[3][3]
+pass s407 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s408 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s409 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s432 20 23
+bind 1 read TMP[3][4] clamp linear
+bind 2 read TMP[3][5] clamp linear
+bind 3 read TMP[3][6] clamp linear
+bind 4 read TMP[3][7] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s410 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_B[2] clamp linear
+bind 6 write FLOW_B[1]
+pass s411 20 23
+bind 1 read FEAT[0][1][0] zero linear
+bind 2 read FEAT[0][1][1] zero linear
+bind 3 read FEAT[0][1][2] zero linear
+bind 4 read FEAT[0][1][3] zero linear
+bind 5 read FEAT[1][1][0] zero linear
+bind 6 read FEAT[1][1][1] zero linear
+bind 7 read FEAT[1][1][2] zero linear
+bind 8 read FEAT[1][1][3] zero linear
+bind 9 read FLOW_C[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+bind 13 write TMP[2][3]
+pass s412 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s413 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s414 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read TMP[3][2] clamp linear
+bind 4 read TMP[3][3] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s415 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_C[2] clamp linear
+bind 6 write FLOW_C[1]
+pass s411 20 23
+bind 1 read FEAT[1][1][0] zero linear
+bind 2 read FEAT[1][1][1] zero linear
+bind 3 read FEAT[1][1][2] zero linear
+bind 4 read FEAT[1][1][3] zero linear
+bind 5 read FEAT[0][1][0] zero linear
+bind 6 read FEAT[0][1][1] zero linear
+bind 7 read FEAT[0][1][2] zero linear
+bind 8 read FEAT[0][1][3] zero linear
+bind 9 read FLOW_D[2] clamp linear
+bind 10 write TMP[2][0]
+bind 11 write TMP[2][1]
+bind 12 write TMP[2][2]
+bind 13 write TMP[2][3]
+pass s412 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s413 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 read TMP[3][2] zero linear
+bind 4 read TMP[3][3] zero linear
+bind 5 write TMP[3][4]
+bind 6 write TMP[3][5]
+bind 7 write TMP[3][6]
+bind 8 write TMP[3][7]
+pass s414 10 12
+bind 1 read TMP[3][4] zero linear
+bind 2 read TMP[3][5] zero linear
+bind 3 read TMP[3][6] zero linear
+bind 4 read TMP[3][7] zero linear
+bind 5 write TMP[3][0]
+bind 6 write TMP[3][1]
+bind 7 write TMP[3][2]
+bind 8 write TMP[3][3]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read TMP[3][2] clamp linear
+bind 4 read TMP[3][3] clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s415 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 read FLOW_D[2] clamp linear
+bind 6 write FLOW_D[1]
+pass s422 20 23
+bind 1 read FEAT[0][1][0] zero linear
+bind 2 read FEAT[0][1][1] zero linear
+bind 3 read FEAT[0][1][2] zero linear
+bind 4 read FEAT[0][1][3] zero linear
+bind 5 read FEAT[1][1][0] zero linear
+bind 6 read FEAT[1][1][1] zero linear
+bind 7 read FEAT[1][1][2] zero linear
+bind 8 read FEAT[1][1][3] zero linear
+bind 9 read FLOW_A[1] clamp linear
+bind 10 read FLOW_C[1] clamp linear
+bind 11 write TMP[2][0]
+bind 12 write TMP[2][1]
+pass s423 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s424 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[3][2]
+bind 4 write TMP[3][3]
+pass s425 10 12
+bind 1 read TMP[3][2] zero linear
+bind 2 read TMP[3][3] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write SINK0.rgba8.160x90
+bind 8 write SINK1.rgba8.160x90
+pass s426 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read MASK_E[2] clamp linear
+bind 4 read MASK_G[2] clamp linear
+bind 5 write MASK_E[1]
+bind 6 write MASK_G[1]
+pass s422 20 23
+bind 1 read FEAT[1][1][0] zero linear
+bind 2 read FEAT[1][1][1] zero linear
+bind 3 read FEAT[1][1][2] zero linear
+bind 4 read FEAT[1][1][3] zero linear
+bind 5 read FEAT[0][1][0] zero linear
+bind 6 read FEAT[0][1][1] zero linear
+bind 7 read FEAT[0][1][2] zero linear
+bind 8 read FEAT[0][1][3] zero linear
+bind 9 read FLOW_B[1] clamp linear
+bind 10 read FLOW_D[1] clamp linear
+bind 11 write TMP[2][0]
+bind 12 write TMP[2][1]
+pass s423 10 12
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s424 10 12
+bind 1 read TMP[3][0] zero linear
+bind 2 read TMP[3][1] zero linear
+bind 3 write TMP[3][2]
+bind 4 write TMP[3][3]
+pass s425 10 12
+bind 1 read TMP[3][2] zero linear
+bind 2 read TMP[3][3] zero linear
+bind 3 write TMP[3][0]
+bind 4 write TMP[3][1]
+pass s432 20 23
+bind 1 read TMP[3][0] clamp linear
+bind 2 read TMP[3][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write SINK0.rgba8.160x90
+bind 8 write SINK1.rgba8.160x90
+pass s426 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read MASK_F[2] clamp linear
+bind 4 read MASK_H[2] clamp linear
+bind 5 write MASK_F[1]
+bind 6 write MASK_H[1]
+pass s405 40 45
+bind 1 read FEAT[0][0][0] zero linear
+bind 2 read FEAT[0][0][1] zero linear
+bind 3 read FEAT[0][0][2] zero linear
+bind 4 read FEAT[0][0][3] zero linear
+bind 5 read FEAT[1][0][0] zero linear
+bind 6 read FEAT[1][0][1] zero linear
+bind 7 read FEAT[1][0][2] zero linear
+bind 8 read FEAT[1][0][3] zero linear
+bind 9 read FLOW_A[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+pass s406 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 write TMP[2][0]
+bind 5 write TMP[2][1]
+bind 6 write TMP[2][2]
+bind 7 write TMP[2][3]
+pass s407 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s408 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s409 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s432 40 45
+bind 1 read TMP[2][4] clamp linear
+bind 2 read TMP[2][5] clamp linear
+bind 3 read TMP[2][6] clamp linear
+bind 4 read TMP[2][7] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s410 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_A[1] clamp linear
+bind 6 write FLOW_A[0]
+pass s405 40 45
+bind 1 read FEAT[1][0][0] zero linear
+bind 2 read FEAT[1][0][1] zero linear
+bind 3 read FEAT[1][0][2] zero linear
+bind 4 read FEAT[1][0][3] zero linear
+bind 5 read FEAT[0][0][0] zero linear
+bind 6 read FEAT[0][0][1] zero linear
+bind 7 read FEAT[0][0][2] zero linear
+bind 8 read FEAT[0][0][3] zero linear
+bind 9 read FLOW_B[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+pass s406 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 write TMP[2][0]
+bind 5 write TMP[2][1]
+bind 6 write TMP[2][2]
+bind 7 write TMP[2][3]
+pass s407 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s408 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s409 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s432 40 45
+bind 1 read TMP[2][4] clamp linear
+bind 2 read TMP[2][5] clamp linear
+bind 3 read TMP[2][6] clamp linear
+bind 4 read TMP[2][7] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s410 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_B[1] clamp linear
+bind 6 write FLOW_B[0]
+pass s411 40 45
+bind 1 read FEAT[0][0][0] zero linear
+bind 2 read FEAT[0][0][1] zero linear
+bind 3 read FEAT[0][0][2] zero linear
+bind 4 read FEAT[0][0][3] zero linear
+bind 5 read FEAT[1][0][0] zero linear
+bind 6 read FEAT[1][0][1] zero linear
+bind 7 read FEAT[1][0][2] zero linear
+bind 8 read FEAT[1][0][3] zero linear
+bind 9 read FLOW_C[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+bind 13 write TMP[1][3]
+pass s412 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s413 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s414 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read TMP[2][2] clamp linear
+bind 4 read TMP[2][3] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s415 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_C[1] clamp linear
+bind 6 write FLOW_C[0]
+pass s411 40 45
+bind 1 read FEAT[1][0][0] zero linear
+bind 2 read FEAT[1][0][1] zero linear
+bind 3 read FEAT[1][0][2] zero linear
+bind 4 read FEAT[1][0][3] zero linear
+bind 5 read FEAT[0][0][0] zero linear
+bind 6 read FEAT[0][0][1] zero linear
+bind 7 read FEAT[0][0][2] zero linear
+bind 8 read FEAT[0][0][3] zero linear
+bind 9 read FLOW_D[1] clamp linear
+bind 10 write TMP[1][0]
+bind 11 write TMP[1][1]
+bind 12 write TMP[1][2]
+bind 13 write TMP[1][3]
+pass s412 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s413 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 read TMP[2][2] zero linear
+bind 4 read TMP[2][3] zero linear
+bind 5 write TMP[2][4]
+bind 6 write TMP[2][5]
+bind 7 write TMP[2][6]
+bind 8 write TMP[2][7]
+pass s414 20 23
+bind 1 read TMP[2][4] zero linear
+bind 2 read TMP[2][5] zero linear
+bind 3 read TMP[2][6] zero linear
+bind 4 read TMP[2][7] zero linear
+bind 5 write TMP[2][0]
+bind 6 write TMP[2][1]
+bind 7 write TMP[2][2]
+bind 8 write TMP[2][3]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read TMP[2][2] clamp linear
+bind 4 read TMP[2][3] clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write TMP[1][2]
+bind 8 write TMP[1][3]
+pass s415 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read TMP[1][2] zero linear
+bind 4 read TMP[1][3] zero linear
+bind 5 read FLOW_D[1] clamp linear
+bind 6 write FLOW_D[0]
+pass s422 40 45
+bind 1 read FEAT[0][0][0] zero linear
+bind 2 read FEAT[0][0][1] zero linear
+bind 3 read FEAT[0][0][2] zero linear
+bind 4 read FEAT[0][0][3] zero linear
+bind 5 read FEAT[1][0][0] zero linear
+bind 6 read FEAT[1][0][1] zero linear
+bind 7 read FEAT[1][0][2] zero linear
+bind 8 read FEAT[1][0][3] zero linear
+bind 9 read FLOW_A[0] clamp linear
+bind 10 read FLOW_C[0] clamp linear
+bind 11 write TMP[1][0]
+bind 12 write TMP[1][1]
+pass s423 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s424 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[2][2]
+bind 4 write TMP[2][3]
+pass s425 20 23
+bind 1 read TMP[2][2] zero linear
+bind 2 read TMP[2][3] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write SINK0.rgba8.320x180
+bind 8 write SINK1.rgba8.320x180
+pass s426 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read MASK_E[1] clamp linear
+bind 4 read MASK_G[1] clamp linear
+bind 5 write MASK_E[0]
+bind 6 write MASK_G[0]
+pass s422 40 45
+bind 1 read FEAT[1][0][0] zero linear
+bind 2 read FEAT[1][0][1] zero linear
+bind 3 read FEAT[1][0][2] zero linear
+bind 4 read FEAT[1][0][3] zero linear
+bind 5 read FEAT[0][0][0] zero linear
+bind 6 read FEAT[0][0][1] zero linear
+bind 7 read FEAT[0][0][2] zero linear
+bind 8 read FEAT[0][0][3] zero linear
+bind 9 read FLOW_B[0] clamp linear
+bind 10 read FLOW_D[0] clamp linear
+bind 11 write TMP[1][0]
+bind 12 write TMP[1][1]
+pass s423 20 23
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s424 20 23
+bind 1 read TMP[2][0] zero linear
+bind 2 read TMP[2][1] zero linear
+bind 3 write TMP[2][2]
+bind 4 write TMP[2][3]
+pass s425 20 23
+bind 1 read TMP[2][2] zero linear
+bind 2 read TMP[2][3] zero linear
+bind 3 write TMP[2][0]
+bind 4 write TMP[2][1]
+pass s432 40 45
+bind 1 read TMP[2][0] clamp linear
+bind 2 read TMP[2][1] clamp linear
+bind 3 read ZERO clamp linear
+bind 4 read ZERO clamp linear
+bind 5 write TMP[1][0]
+bind 6 write TMP[1][1]
+bind 7 write SINK0.rgba8.320x180
+bind 8 write SINK1.rgba8.320x180
+pass s426 40 45
+bind 1 read TMP[1][0] zero linear
+bind 2 read TMP[1][1] zero linear
+bind 3 read MASK_F[1] clamp linear
+bind 4 read MASK_H[1] clamp linear
+bind 5 write MASK_F[0]
+bind 6 write MASK_H[0]
+pass s403 40 23
+bind 1 read FLOW_C[0] clamp linear
+bind 2 read FLOW_D[0] clamp linear
+bind 3 read MASK_G[0] zero linear
+bind 4 read MASK_H[0] zero linear
+bind 5 write WG
+bind 6 write WH
+list added 1
+pass s404 160 90
+bind 0 block
+bind 1 read OLDER zero linear
+bind 2 read NEWER zero linear
+bind 3 read FLOW_A[0] clamp linear
+bind 4 read FLOW_B[0] clamp linear
+bind 5 read FLOW_C[0] clamp linear
+bind 6 read FLOW_D[0] clamp linear
+bind 7 read MASK_E[0] zero linear
+bind 8 read MASK_F[0] zero linear
+bind 9 read MASK_G[0] zero linear
+bind 10 read MASK_G[0] clamp linear
+bind 11 read MASK_H[0] zero linear
+bind 12 read MASK_H[0] clamp linear
+bind 13 read WG zero linear
+bind 14 read WH zero linear
+bind 15 read UIM clamp linear
+bind 16 write ADDED
+end

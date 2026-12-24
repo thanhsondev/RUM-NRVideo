@@ -40,8 +40,7 @@ struct MetalPreviewSurface: NSViewRepresentable {
                 maximumFPS: maximumFPS, supportsVariableRefreshRate: view?.supportsVariableRefreshRate ?? false)
         }
         view.onDisplayEDRChange = {
-            [weak coordinator = context.coordinator, onDisplayEDRHeadroomChange] containerHeadroom, uiHeadroom in
-            coordinator?.setDisplayEDRHeadroom(containerHeadroom)
+            [onDisplayEDRHeadroomChange] _, uiHeadroom in
             onDisplayEDRHeadroomChange?(Double(uiHeadroom))
         }
         view.onDisplayIDChange = onDisplayIDChange
@@ -57,8 +56,7 @@ struct MetalPreviewSurface: NSViewRepresentable {
         view.onPointerMove = onPointerMove
         view.onDisplayIDChange = onDisplayIDChange
         view.onDisplayEDRChange = {
-            [weak coordinator = context.coordinator, onDisplayEDRHeadroomChange] containerHeadroom, uiHeadroom in
-            coordinator?.setDisplayEDRHeadroom(containerHeadroom)
+            [onDisplayEDRHeadroomChange] _, uiHeadroom in
             onDisplayEDRHeadroomChange?(Double(uiHeadroom))
         }
         // Change only the Metal layer's scanout policy. Keep event-driven
@@ -73,7 +71,7 @@ struct MetalPreviewSurface: NSViewRepresentable {
             maximumFPS: view.maximumFPS, supportsVariableRefreshRate: view.supportsVariableRefreshRate,
             presentationMode: presentationMode, direct: direct,
             prefersLateSelection: prefersLateSelection, immersive: immersive,
-            displayEDRHeadroom: view.displayEDRHeadroom, hdrDisplayStyle: hdrDisplayStyle,
+            hdrDisplayStyle: hdrDisplayStyle,
             colorAdjustments: colorAdjustments)
     }
     static func dismantleNSView(_ nsView: MetalPreviewView, coordinator: PreviewCoordinator) {
@@ -234,10 +232,9 @@ final class MetalPreviewView: NSView {
     }
     private func syncLayerColorContainer() {
         guard let layer = layer as? CAMetalLayer else { return }
-        let headroom = displayEDRHeadroom
         let refPQ = hdrDisplayStyle == .reference
         let desired = PreviewContainerPolicy.containerState(
-            hdr10Input: hdr10Active, displayEDRHeadroom: headroom, immersive: immersive, referencePQ: refPQ)
+            hdr10Input: hdr10Active, immersive: immersive, referencePQ: refPQ)
         containerController.applyOnMainThread(desired, to: layer, authoritative: true)
         reportEDRHeadroomIfNeeded()
     }
@@ -390,11 +387,10 @@ final class PreviewCoordinator {
         worker?.setScreenCapabilities(
             maximumFPS: maximumFPS, supportsVariableRefreshRate: supportsVariableRefreshRate)
     }
-    func setDisplayEDRHeadroom(_ headroom: CGFloat) { worker?.setDisplayEDRHeadroom(headroom) }
     func update(
         active: Bool, interval: Double, maximumFPS: Float, supportsVariableRefreshRate: Bool = true,
         presentationMode: PresentationMode, direct: Bool = false,
-        prefersLateSelection: Bool, immersive: Bool = false, displayEDRHeadroom: CGFloat = 1.0,
+        prefersLateSelection: Bool, immersive: Bool = false,
         hdrDisplayStyle: HDRDisplayStyle = .defaultStyle,
         colorAdjustments: ColorAdjustments = .neutral
     ) {
@@ -403,7 +399,7 @@ final class PreviewCoordinator {
             supportsVariableRefreshRate: supportsVariableRefreshRate, presentationMode: presentationMode,
             direct: direct,
             prefersLateSelection: prefersLateSelection, immersive: immersive,
-            displayEDRHeadroom: displayEDRHeadroom, hdrDisplayStyle: hdrDisplayStyle,
+            hdrDisplayStyle: hdrDisplayStyle,
             colorAdjustments: colorAdjustments)
     }
     func stop() {
@@ -498,7 +494,6 @@ private final class PreviewWorker: Sendable {
     private struct Control: Sendable {
         var active = false
         var immersive = false
-        var displayEDRHeadroom: CGFloat = 1.0
         var hdrDisplayStyle: HDRDisplayStyle = .defaultStyle
         var colorAdjustments: ColorAdjustments = .neutral
         var direct = false
@@ -542,7 +537,7 @@ private final class PreviewWorker: Sendable {
                         active: settings.active, direct: settings.direct,
                         frameRateRange: settings.timing.frameRateRange,
                         maximumFPS: settings.timing.maximumFPS, lateSelection: settings.timing.lateSelection,
-                        immersive: settings.immersive, displayEDRHeadroom: settings.displayEDRHeadroom,
+                        immersive: settings.immersive,
                         hdrDisplayStyle: settings.hdrDisplayStyle, colorAdjustments: settings.colorAdjustments)
                 }
                 if settings.active && settings.direct {
@@ -563,7 +558,7 @@ private final class PreviewWorker: Sendable {
     func update(
         active: Bool, interval: Double, maximumFPS: Float, supportsVariableRefreshRate: Bool = true,
         presentationMode: PresentationMode, direct: Bool = false,
-        prefersLateSelection: Bool, immersive: Bool = false, displayEDRHeadroom: CGFloat = 1.0,
+        prefersLateSelection: Bool, immersive: Bool = false,
         hdrDisplayStyle: HDRDisplayStyle = .defaultStyle,
         colorAdjustments: ColorAdjustments = .neutral
     ) {
@@ -578,14 +573,12 @@ private final class PreviewWorker: Sendable {
                 && state.timing.supportsVariableRefreshRate == nextTiming.supportsVariableRefreshRate
             guard
                 state.active != active || state.direct != direct || state.immersive != immersive
-                    || abs(state.displayEDRHeadroom - displayEDRHeadroom) > 0.001
                     || state.hdrDisplayStyle != hdrDisplayStyle
                     || state.colorAdjustments != colorAdjustments.clamped || !sameEffectiveTiming
             else { return false }
             state.active = active
             state.direct = direct
             state.immersive = immersive
-            state.displayEDRHeadroom = displayEDRHeadroom
             state.hdrDisplayStyle = hdrDisplayStyle
             state.colorAdjustments = colorAdjustments.clamped
             state.timing = nextTiming
@@ -610,15 +603,6 @@ private final class PreviewWorker: Sendable {
             }
             state.timing.maximumFPS = rate
             state.timing.supportsVariableRefreshRate = vrr
-            state.revision &+= 1
-            return true
-        }
-        if changed { signal.wake() }
-    }
-    func setDisplayEDRHeadroom(_ headroom: CGFloat) {
-        let changed = control.state.withLock { state -> Bool in
-            guard abs(state.displayEDRHeadroom - headroom) > 0.001 else { return false }
-            state.displayEDRHeadroom = headroom
             state.revision &+= 1
             return true
         }
@@ -669,7 +653,6 @@ private final class PreviewRenderer: NSObject, CAMetalDisplayLinkDelegate {
     private var lastLoggedLead: Double?
     private var lateSelection = false
     private var immersive = false
-    private var displayEDRHeadroom: CGFloat = 1.0
     private var referencePQ = PreviewImageRenderer.hdr10ReferencePQEnabled
     private let imageRenderer: PreviewImageRenderer?
     private var pacingLink: CAMetalDisplayLink?
@@ -700,11 +683,10 @@ private final class PreviewRenderer: NSObject, CAMetalDisplayLinkDelegate {
     func configure(
         active: Bool, direct: Bool, frameRateRange: PreviewFrameRateRange, maximumFPS: Float, lateSelection: Bool,
         immersive: Bool,
-        displayEDRHeadroom: CGFloat = 1.0, hdrDisplayStyle: HDRDisplayStyle = .defaultStyle,
+        hdrDisplayStyle: HDRDisplayStyle = .defaultStyle,
         colorAdjustments: ColorAdjustments = .neutral
     ) {
         self.lateSelection = lateSelection
-        self.displayEDRHeadroom = displayEDRHeadroom
         let nextColorAdjustments = colorAdjustments.clamped
         if self.colorAdjustments != nextColorAdjustments {
             self.colorAdjustments = nextColorAdjustments
@@ -759,7 +741,7 @@ private final class PreviewRenderer: NSObject, CAMetalDisplayLinkDelegate {
             if !active {
                 imageRenderer?.reset()
                 let idleContainer = PreviewContainerPolicy.containerState(
-                    hdr10Input: false, displayEDRHeadroom: displayEDRHeadroom, immersive: immersive,
+                    hdr10Input: false, immersive: immersive,
                     referencePQ: referencePQ)
                 _ = containerController.resolveDrawableEncoding(desired: idleContainer) { target in
                     let surface = self.surface
@@ -928,8 +910,7 @@ private final class PreviewRenderer: NSObject, CAMetalDisplayLinkDelegate {
         let wantsHDR10 =
             frame.hybridRecipe?.isHDR10PQ ?? frame.video.pixelBuffer.withUnsafeBuffer { PixelConverter.isHDR10PQ($0) }
         let desiredContainer = PreviewContainerPolicy.containerState(
-            hdr10Input: wantsHDR10, displayEDRHeadroom: displayEDRHeadroom,
-            immersive: immersive, referencePQ: referencePQ)
+            hdr10Input: wantsHDR10, immersive: immersive, referencePQ: referencePQ)
         // Encode this already-allocated drawable against the currently applied layer container and
         // dispatch any container transition asynchronously onto the main thread in a non-animated CATransaction.
         let drawableContainer = containerController.resolveDrawableEncoding(desired: desiredContainer) { target in
@@ -961,8 +942,8 @@ private final class PreviewRenderer: NSObject, CAMetalDisplayLinkDelegate {
         }
         // Match the actual allocated drawable pixel format so pre-transition .rgba16Float or UNORM drawables
         // are always encoded in their exact backing color space without clipping or washed-out gamma.
-        let effectiveLinearEDR = texture.pixelFormat == .rgba16Float
-        let effectivePQ = effectiveLinearEDR ? false : drawableContainer.pqActive
+        let (effectivePQ, effectiveLinearEDR) = drawableContainer.encoding(
+            for: texture.pixelFormat, replaced: containerController.replacedState)
         let actualRenderState = RenderedPresentationState(
             frameID: frame.id, compare: compare, drawableSize: actualSize, hdr10: wantsHDR10,
             pqOutput: effectivePQ, linearEDR: effectiveLinearEDR, referencePQ: drawableContainer.referencePQ,
@@ -974,14 +955,16 @@ private final class PreviewRenderer: NSObject, CAMetalDisplayLinkDelegate {
         }
         do {
             imageRenderer.hdr10ReferencePQOverride = drawableContainer.referencePQ
+            let correction = wantsHDR10 ? nil : mailbox.neural.prepare(frame, format: texture.pixelFormat)
+            imageRenderer.colorAdjustments = correction == nil ? colorAdjustments : colorAdjustments.sharpeningOnly
             let fallbacksBefore = imageRenderer.deferredHybridFallbacks
             let reused = try imageRenderer.encode(
                 frame, compare: compare, pqOutput: effectivePQ, linearEDROutput: effectiveLinearEDR, to: texture,
                 command: command)
-            if !wantsHDR10 {
+            if let correction {
                 mailbox.neural.encode(
-                    frame, target: texture, command: command, compare: compare,
-                    colorMode: effectiveLinearEDR ? 6 : (effectivePQ ? 2 : 0))
+                    correction, frame: frame, target: texture, command: command, compare: compare,
+                    colorMode: effectiveLinearEDR ? 6 : (effectivePQ ? 2 : 0), adjustments: colorAdjustments)
             }
             let fallbackDelta = imageRenderer.deferredHybridFallbacks - fallbacksBefore
             if fallbackDelta > 0 {

@@ -13,6 +13,8 @@
 		2666261D127CB3CD60908C3C /* WindowCaptureSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96BDE2D170B8B9D461477B33 /* WindowCaptureSource.swift */; };
 		27AF76B31BE25C5373FCDB21 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 829C8453FB3A6CE316A5D5F6 /* AVFoundation.framework */; };
 		28A8139805E4EEECC087502B /* SyntheticVideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E03EF26CF9C011E2C943FDF /* SyntheticVideoSource.swift */; };
+		28A8139805E4EEECC087F11E /* VideoFileSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E03EF26CF9C011E2C94F11E /* VideoFileSource.swift */; };
+		28A8139805E4EEECC087CA2D /* CaptureCardProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E03EF26CF9C011E2C94CA2D /* CaptureCardProfile.swift */; };
 		2F58678A4851054110FFBD5E /* ContentCadence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2C23BCCDB2CFCFF40E8C7 /* ContentCadence.swift */; };
 		307C2C7065EB36641924A4AF /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2CE0DABCB6CD50C1651DB3 /* WorkspaceView.swift */; };
 		A53B7E6FE3EC662AB3A7B9AD /* StudioDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62AE6B4AC99C8766C347AC2C /* StudioDock.swift */; };
@@ -21,6 +23,7 @@
 		00AE849F97F306F310BC2727 /* StudioChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DE879416BBF32D364316A35 /* StudioChrome.swift */; };
 		3E9F091B60DED5AF7B93F738 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53621D19BDAFEA4B29A8B4F9 /* QuartzCore.framework */; };
 		AE124F9180DF161549606291 /* BridgeInterpolator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE21A9231D7DB20853028EB1 /* BridgeInterpolator.swift */; };
+		AE124F9180DF16154960F4A4 /* LSFGInterpolator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE21A9231D7DB2085302F4A4 /* LSFGInterpolator.swift */; };
 		AE124F9180DF161549606292 /* RumBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = AE21A9231D7DB20853028EB2 /* RumBridge.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		40124F9180DF161549606292 /* FlowInterpolator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4521A9231D7DB20853028EB7 /* FlowInterpolator.swift */; };
 		43EA837368F94C53FA17286F /* SessionInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BFED8486CA93DFC57EBF5B /* SessionInspector.swift */; };
@@ -49,6 +52,7 @@
 		B75D6971BA0FAF423819F8E1 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8960D487544BFACFB7FC96 /* AppLanguage.swift */; };
 		B800DEF1365AE30173EEF70F /* PreviewImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C67C6DB26FC531369CBC89 /* PreviewImageRenderer.swift */; };
 		F9B395CADA141A389FBCA101 /* NeuralPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACF5FDB8B2731647C11AF6C /* NeuralPreview.swift */; };
+		F9B395CADA141A389FBC7A5F /* NeuralTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACF5FDB8B2731647C117A5F /* NeuralTransfer.swift */; };
 		C142B7B222712E6B106E5670 /* AppUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C22452ACB6665AD3EDFDC8 /* AppUpdate.swift */; };
 		C29A4F7305C0E31436A662E7 /* VideoToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E6DCE074D60C715A22F96C4C /* VideoToolbox.framework */; };
 		C59F822DD4CED36800F2E42C /* PipelineSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6AD9001F955862AB7BEAD81 /* PipelineSession.swift */; };
@@ -74,6 +78,7 @@
 		16E2C23BCCDB2CFCFF40E8C7 /* ContentCadence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentCadence.swift; sourceTree = "<group>"; };
 		21C67C6DB26FC531369CBC89 /* PreviewImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewImageRenderer.swift; sourceTree = "<group>"; };
 		CACF5FDB8B2731647C11AF6C /* NeuralPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeuralPreview.swift; sourceTree = "<group>"; };
+		CACF5FDB8B2731647C117A5F /* NeuralTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeuralTransfer.swift; sourceTree = "<group>"; };
 		22BFED8486CA93DFC57EBF5B /* SessionInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionInspector.swift; sourceTree = "<group>"; };
 		2388C73D9E41EC4AF8FB0BEA /* CaptureAudioMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureAudioMonitor.swift; sourceTree = "<group>"; };
 		325A6306576FAE8C9B289502 /* ScreenCaptureKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenCaptureKit.framework; path = System/Library/Frameworks/ScreenCaptureKit.framework; sourceTree = SDKROOT; };
@@ -82,6 +87,7 @@
 		3D76D243879A750855F59782 /* MetalPreviewSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPreviewSurface.swift; sourceTree = "<group>"; };
 		425C388A6968A90CC1467CCC /* VideoCaptureSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCaptureSource.swift; sourceTree = "<group>"; };
 		AE21A9231D7DB20853028EB1 /* BridgeInterpolator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeInterpolator.swift; sourceTree = "<group>"; };
+		AE21A9231D7DB2085302F4A4 /* LSFGInterpolator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LSFGInterpolator.swift; sourceTree = "<group>"; };
 		AE21A9231D7DB20853028EB2 /* RumBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = src/RumBridge/RumBridge.m; sourceTree = SOURCE_ROOT; };
 		4521A9231D7DB20853028EB7 /* FlowInterpolator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowInterpolator.swift; sourceTree = "<group>"; };
 		4545D9E929704C3953FD0C2C /* MetalLibraryLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalLibraryLoader.swift; sourceTree = "<group>"; };
@@ -90,6 +96,8 @@
 		53621D19BDAFEA4B29A8B4F9 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		5B33D0C79221B3130759D2B8 /* PixelBuffers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelBuffers.swift; sourceTree = "<group>"; };
 		6E03EF26CF9C011E2C943FDF /* SyntheticVideoSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticVideoSource.swift; sourceTree = "<group>"; };
+		6E03EF26CF9C011E2C94F11E /* VideoFileSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFileSource.swift; sourceTree = "<group>"; };
+		6E03EF26CF9C011E2C94CA2D /* CaptureCardProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureCardProfile.swift; sourceTree = "<group>"; };
 		71386ACD65C171A243022D47 /* HybridInterpolator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HybridInterpolator.swift; sourceTree = "<group>"; };
 		829C8453FB3A6CE316A5D5F6 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		84DC34E118F6D3D5814550BC /* RumApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RumApp.swift; sourceTree = "<group>"; };
@@ -144,6 +152,7 @@
 			children = (
 				0E6487882723574A0852D5AB /* FastPanPreSwitch.swift */,
 				AE21A9231D7DB20853028EB1 /* BridgeInterpolator.swift */,
+				AE21A9231D7DB2085302F4A4 /* LSFGInterpolator.swift */,
 				AE21A9231D7DB20853028EB2 /* RumBridge.m */,
 				4521A9231D7DB20853028EB7 /* FlowInterpolator.swift */,
 				71386ACD65C171A243022D47 /* HybridInterpolator.swift */,
@@ -276,6 +285,7 @@
 				3D76D243879A750855F59782 /* MetalPreviewSurface.swift */,
 				21C67C6DB26FC531369CBC89 /* PreviewImageRenderer.swift */,
 				CACF5FDB8B2731647C11AF6C /* NeuralPreview.swift */,
+				CACF5FDB8B2731647C117A5F /* NeuralTransfer.swift */,
 				DF3853606FF041D58A90A46D /* SystemDisplayHDRController.swift */,
 			);
 			path = Presentation;
@@ -296,6 +306,8 @@
 				8C194E383891639F8C5B9973 /* AVFoundationCaptureSource.swift */,
 				2388C73D9E41EC4AF8FB0BEA /* CaptureAudioMonitor.swift */,
 				6E03EF26CF9C011E2C943FDF /* SyntheticVideoSource.swift */,
+				6E03EF26CF9C011E2C94F11E /* VideoFileSource.swift */,
+				6E03EF26CF9C011E2C94CA2D /* CaptureCardProfile.swift */,
 				425C388A6968A90CC1467CCC /* VideoCaptureSource.swift */,
 				96BDE2D170B8B9D461477B33 /* WindowCaptureSource.swift */,
 			);
@@ -411,6 +423,7 @@
 				2F58678A4851054110FFBD5E /* ContentCadence.swift in Sources */,
 				183BC87DD1F0FA5EA31EEFF8 /* FastPanPreSwitch.swift in Sources */,
 				AE124F9180DF161549606291 /* BridgeInterpolator.swift in Sources */,
+				AE124F9180DF16154960F4A4 /* LSFGInterpolator.swift in Sources */,
 				AE124F9180DF161549606292 /* RumBridge.m in Sources */,
 				40124F9180DF161549606292 /* FlowInterpolator.swift in Sources */,
 				E535AE3AC2B58FD2D7163813 /* FrameMailbox.swift in Sources */,
@@ -427,10 +440,13 @@
 				44ED33E10B241C92EF563DAD /* PresentationLatency.swift in Sources */,
 				B800DEF1365AE30173EEF70F /* PreviewImageRenderer.swift in Sources */,
 				F9B395CADA141A389FBCA101 /* NeuralPreview.swift in Sources */,
+				F9B395CADA141A389FBC7A5F /* NeuralTransfer.swift in Sources */,
 				58A2602A12B3EF9C68F32FDE /* SessionDraft.swift in Sources */,
 				43EA837368F94C53FA17286F /* SessionInspector.swift in Sources */,
 				A0B8854F607FC6A3993EF811 /* SpatialUpscaler.swift in Sources */,
 				28A8139805E4EEECC087502B /* SyntheticVideoSource.swift in Sources */,
+				28A8139805E4EEECC087F11E /* VideoFileSource.swift in Sources */,
+				28A8139805E4EEECC087CA2D /* CaptureCardProfile.swift in Sources */,
 				FB1AB11FE85D64E7A89EC6B1 /* SystemDisplayHDRController.swift in Sources */,
 				FAC23B1E4FDA66EF9E12A079 /* VideoCaptureSource.swift in Sources */,
 				5ADBD5FB4087323C51935001 /* VideoFrame.swift in Sources */,
@@ -539,7 +555,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -559,7 +575,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -609,7 +625,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -623,7 +639,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "Rum - MACOS";

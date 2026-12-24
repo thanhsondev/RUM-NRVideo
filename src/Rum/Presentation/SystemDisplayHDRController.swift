@@ -28,30 +28,18 @@ enum PreviewSurfaceSizing {
 enum PreviewContainerPolicy {
     static let defaultPreviewPixelFormat: MTLPixelFormat = .bgr10a2Unorm
 
-    static func prefersPQContainer(
-        hdr10Input: Bool,
-        displayEDRHeadroom: CGFloat,
-        unifiedEnabled: Bool = true
-    ) -> Bool {
-        if hdr10Input { return true }
-        guard unifiedEnabled, displayEDRHeadroom.isFinite else { return false }
-        return displayEDRHeadroom > 1.001
-    }
-
     /// Selects Apple's documented `.rgba16Float` + `extendedLinearITUR_2020` EDR container for windowed
     /// HDR/EDR compositing (avoiding the macOS 27 WindowServer blackout of `.bgr10a2Unorm` `itur_2100_PQ`
     /// layers on external HDR displays), while keeping `.bgr10a2Unorm` + `itur_2100_PQ` in fullscreen to
     /// preserve 1-refresh (8.33 ms @ 120 Hz) Apple Silicon Direct-to-Display scanout.
     static func containerState(
         hdr10Input: Bool,
-        displayEDRHeadroom: CGFloat,
         immersive: Bool,
-        referencePQ: Bool,
-        unifiedEnabled: Bool = true
+        referencePQ: Bool
     ) -> PreviewLayerContainerState {
-        let wantsEDR = prefersPQContainer(
-            hdr10Input: hdr10Input, displayEDRHeadroom: displayEDRHeadroom, unifiedEnabled: unifiedEnabled)
-        guard wantsEDR else {
+        // SDR stays in a plain sRGB layer on every display. In an EDR layer macOS tone-maps it with the headroom of the
+        // moment: the picture dims when the window loses focus, and near-black turns gray around true black blocks.
+        guard hdr10Input else {
             return PreviewLayerContainerState(pqActive: false, linearEDR: false, referencePQ: referencePQ)
         }
         return PreviewLayerContainerState(pqActive: true, linearEDR: !immersive, referencePQ: referencePQ)
@@ -290,6 +278,13 @@ struct PreviewLayerContainerState: Sendable, Equatable {
             || current.linearEDR != target.linearEDR
             || (target.pqActive && current.referencePQ != target.referencePQ)
     }
+
+    /// How to encode a drawable. After a switch the layer still hands out drawables of the container it `replaced`.
+    /// Only the linear container uses `.rgba16Float`, so the pixel format tells which one a drawable belongs to.
+    func encoding(for format: MTLPixelFormat, replaced: Self) -> (pq: Bool, linearEDR: Bool) {
+        if format == .rgba16Float { return (false, true) }
+        return (linearEDR ? replaced.pqActive && !replaced.linearEDR : pqActive, false)
+    }
 }
 
 /// Single thread-safe source of truth for `CAMetalLayer` HDR/SDR color-container properties.
@@ -299,16 +294,18 @@ struct PreviewLayerContainerState: Sendable, Equatable {
 final class PreviewLayerContainerController: Sendable {
     private struct State: Sendable {
         var applied: PreviewLayerContainerState
+        var replaced: PreviewLayerContainerState
         var pending: PreviewLayerContainerState?
     }
 
     private let state: Mutex<State>
 
     init(initial: PreviewLayerContainerState = PreviewLayerContainerState()) {
-        state = Mutex(State(applied: initial, pending: nil))
+        state = Mutex(State(applied: initial, replaced: PreviewLayerContainerState(), pending: nil))
     }
 
     var appliedState: PreviewLayerContainerState { state.withLock(\.applied) }
+    var replacedState: PreviewLayerContainerState { state.withLock(\.replaced) }
 
     @MainActor
     func applyOnMainThread(
@@ -348,7 +345,10 @@ final class PreviewLayerContainerController: Sendable {
             layer.edrMetadata = nil
         }
         CATransaction.commit()
-        state.withLock { $0.applied = desired }
+        state.withLock {
+            $0.replaced = $0.applied
+            $0.applied = desired
+        }
     }
 
     func resolveDrawableEncoding(
@@ -375,6 +375,7 @@ final class PreviewLayerContainerController: Sendable {
     func commitPendingForTesting(_ target: PreviewLayerContainerState, authoritative: Bool = false) {
         state.withLock { state in
             let desired = authoritative ? target : (state.pending ?? target)
+            state.replaced = state.applied
             state.applied = desired
             state.pending = nil
         }

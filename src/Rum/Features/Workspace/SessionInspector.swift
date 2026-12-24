@@ -205,6 +205,46 @@ struct SessionInspector: View {
         }
     }
 
+    private func goalTitle(_ goal: CaptureCardProfile.Goal) -> String {
+        switch goal {
+        case .console: language.text("主机 60", "Console 60")
+        case .highRefresh: "120 Hz"
+        case .ultraHD: "4K"
+        }
+    }
+
+    @ViewBuilder private func cardSetup(_ profile: CaptureCardProfile) -> some View {
+        let goals = CaptureCardProfile.Goal.allCases.compactMap { goal in
+            profile.format(for: goal).map { (goal: goal, format: $0) }
+        }
+        if goals.count > 1 {
+            InspectorField(language.text("快速设置", "Quick Setup")) {
+                StudioSegmentedControl(
+                    selection: Binding(
+                        get: { goals.first { $0.format.id == model.draft.formatID }?.goal },
+                        set: { picked in
+                            if let format = goals.first(where: { $0.goal == picked })?.format {
+                                model.draft.formatID = format.id
+                            }
+                        }),
+                    options: goals.map { (Optional($0.goal), goalTitle($0.goal)) })
+            }
+            .help(
+                goals.map { "\(goalTitle($0.goal)): \($0.format.title.localized(in: language))" }.joined(
+                    separator: "\n"))
+        }
+        if let link = profile.linkTitle {
+            HStack {
+                Text(language.text("连接", "Connection")).foregroundStyle(.secondary)
+                Spacer()
+                Text(link).monospacedDigit()
+            }.font(.caption)
+        }
+        ForEach(Array(profile.advice(selected: model.selectedFormat).enumerated()), id: \.offset) { _, text in
+            note(text.localized(in: language))
+        }
+    }
+
     private var signalCard: some View {
         InspectorCard(title: language.text("视频输入", "Video input"), icon: "video") {
             if model.draft.source == .captureCard {
@@ -238,6 +278,7 @@ struct SessionInspector: View {
                     StudioMenuButton(title: selectedFormatLabel, options: formatMenuOptions).disabled(
                         model.formats.isEmpty)
                 }
+                if let profile = model.cardProfile { cardSetup(profile) }
 
             } else if model.draft.source == .window {
                 HStack(spacing: 8) {
@@ -304,6 +345,17 @@ struct SessionInspector: View {
                     }
                 }
             } else {
+                InspectorField(language.text("视频文件", "Video file")) {
+                    HStack(spacing: 8) {
+                        Button(language.text("打开视频…", "Open Video…")) { model.chooseVideo() }
+                        if let file = model.draft.videoFile {
+                            Text(file.lastPathComponent).font(.caption).lineLimit(1).truncationMode(.middle)
+                                .foregroundStyle(.secondary)
+                            Button(language.text("清除", "Clear")) { model.draft.videoFile = nil }
+                                .buttonStyle(.link)
+                        }
+                    }
+                }
                 InspectorField(language.text("原始尺寸", "Resolution")) {
                     StudioMenuButton(
                         title: model.draft.inputPreset.title.localized(in: language),
@@ -332,6 +384,35 @@ struct SessionInspector: View {
                 }
             }
         }
+    }
+
+    private var lsfgOptions: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            InspectorField(language.text("预设", "Preset")) {
+                StudioMenuButton(
+                    title: model.draft.bridge.lsfgQuality.title,
+                    options: LSFGQuality.allCases.map { item in
+                        StudioMenuOption(item.title, isSelected: model.draft.bridge.lsfgQuality == item) {
+                            model.draft.bridge.lsfgQuality = item
+                        }
+                    })
+            }
+            if !LSFGInterpolator.available {
+                note(
+                    language.text(
+                        "未找到 LSFG 4 数据包，正在使用 Rum 引擎。请先运行 scripts/make-lsfg4.sh。",
+                        "No LSFG 4 pack found, so the Rum engine runs. Run scripts/make-lsfg4.sh first."))
+            } else if model.effectiveHDR10Active {
+                note(language.text("HDR 使用 Rum 引擎。", "HDR uses the Rum engine."))
+            } else if model.active {
+                note(model.statistics.backend.localized(in: language))
+            } else {
+                note(
+                    language.text(
+                        "实验性 SDR 16:9 补帧。其他画面比例使用 Rum 引擎。",
+                        "Experimental, SDR 16:9 only. Other shapes use the Rum engine."))
+            }
+        }.font(.callout)
     }
 
     private var bridgeOptions: some View {
@@ -381,10 +462,12 @@ struct SessionInspector: View {
             {
                 InspectorField(language.text("补帧引擎", "Engine")) {
                     StudioSegmentedControl(
-                        selection: $model.draft.bridge.enabled,
-                        options: [(false, "Rum"), (true, "Bridgeplay")])
+                        selection: $model.draft.bridge.engine,
+                        options: [(.rum, "Rum"), (.bridgeplay, "Bridgeplay"), (.lsfg, "LSFG 4")])
                 }
-                if model.draft.usesBridge { bridgeOptions }
+                if model.draft.usesBridge {
+                    if model.draft.bridge.lsfg { lsfgOptions } else { bridgeOptions }
+                }
             }
             if model.draft.interpolation == .double && model.draft.backend == .automatic && !model.draft.usesBridge {
                 InspectorField(language.text("补帧档位", "Quality Preset")) {
@@ -491,6 +574,16 @@ struct SessionInspector: View {
                 .buttonStyle(.link)
                 .disabled(model.draft.colorAdjustments.isNeutral)
             }
+            InspectorField(language.text("画面风格", "Look")) {
+                StudioSegmentedControl(
+                    selection: $model.draft.colorAdjustments.look,
+                    options: PictureLook.allCases.map { ($0, $0.title.localized(in: language)) })
+            }
+            .help(language.text("仅用于 SDR 输出。", "Applies to SDR output."))
+            colorSlider(
+                title: language.text("锐度", "Sharpness"),
+                value: colorBinding(\.sharpness), range: 0...1,
+                display: String(format: "%.0f%%", model.draft.colorAdjustments.sharpness * 100))
             colorSlider(
                 title: language.text("亮度", "Brightness"),
                 value: colorBinding(\.brightness), range: -1...1,

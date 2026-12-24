@@ -47,3 +47,7 @@ id_ed25519
 /dist/
 *.dlssmodel/
 *.safetensors
+
+# LSFG 4 packs made from a user's own Lossless.dll
+*.rumlsfg/
+Lossless.dll

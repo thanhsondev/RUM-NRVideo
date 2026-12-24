@@ -109,7 +109,8 @@ struct StudioWelcome: View {
         switch model.draft.source {
         case .window:
             return language.text("选择一个窗口，在本机预览和补帧。", "Select a window to preview and enhance its video locally.")
-        case .testPattern: return model.draft.testSignal.title.localized(in: language)
+        case .testPattern:
+            return model.draft.videoFile?.lastPathComponent ?? model.draft.testSignal.title.localized(in: language)
         case .captureCard:
             if !needsDevice { return model.selectedFormat?.title.localized(in: language) ?? "" }
             if !model.devices.isEmpty {

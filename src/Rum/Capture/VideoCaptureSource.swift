@@ -20,6 +20,21 @@ struct CaptureFormatDescriptor: Identifiable, Sendable, Equatable {
         }
     }
     var isCompressed: Bool { Self.isCompressed(subtype: subtype) }
+    /// Bandwidth of the picture before any compression.
+    var rawBitsPerSecond: Double {
+        let bitsPerPixel: Double =
+            switch fourCC(subtype) {
+            case "420v", "420f": 12
+            case "x420", "xf20", "p010", "P010": 24
+            case "BGRA": 32
+            default: 16
+            }
+        return Double(size.pixels) * bitsPerPixel * fps
+    }
+    /// Names the format by what it is. A card's list order changes with the USB speed and with its firmware.
+    var signature: String {
+        "\(size.width)x\(size.height)@\(String(format: "%.2f", fps)):\(fourCC(subtype))"
+    }
     var title: AppText {
         let format = "\(size) · \(fps.formatted(.number.precision(.fractionLength(0...2)))) fps · \(fourCC(subtype))"
         guard isCompressed else { return AppText(verbatim: format) }
@@ -44,11 +59,16 @@ struct CaptureDeviceDescriptor: Identifiable, Sendable, Equatable {
     let name: String
     let formats: [CaptureFormatDescriptor]
     let hasBuiltInAudio: Bool
+    let linkBitsPerSecond: Double?
 
-    init(id: String, name: String, formats: [CaptureFormatDescriptor], hasBuiltInAudio: Bool = false) {
+    init(
+        id: String, name: String, formats: [CaptureFormatDescriptor], hasBuiltInAudio: Bool = false,
+        linkBitsPerSecond: Double? = nil
+    ) {
         self.id = id
         self.name = name
         self.hasBuiltInAudio = hasBuiltInAudio
+        self.linkBitsPerSecond = linkBitsPerSecond
         var unique: [CaptureFormatDescriptor] = []
         for candidate in formats.sorted(by: CaptureFormatDescriptor.precedes) {
             if !unique.contains(where: {

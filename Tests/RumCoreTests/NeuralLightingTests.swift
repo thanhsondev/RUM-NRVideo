@@ -97,6 +97,8 @@ struct NeuralLightingTests {
             encoder.setRenderPipelineState(pipeline)
             var bounds = SIMD4<Float>(0, 0, 1.0 / 64, 1.0 / 8)
             var options = SIMD2<Float>(0, 1)
+            var grade = [ColorAdjustments.neutral.shaderVector, SIMD4<Float>.zero]
+            encoder.setFragmentBytes(&grade, length: 32, index: 4)
             encoder.setFragmentBytes(&bounds, length: 16, index: 0)
             encoder.setFragmentBytes(&options, length: 8, index: 1)
             map.values.withUnsafeBytes { encoder.setFragmentBytes($0.baseAddress!, length: $0.count, index: 2) }
